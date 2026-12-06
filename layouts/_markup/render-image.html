@@ -1,0 +1,5 @@
+{{- /* Body images: the title text of ![alt](src "title") becomes the caption. */ -}}
+<figure class="fig">
+  <img src="{{ .Destination | relURL }}" alt="{{ .PlainText }}" loading="lazy">
+  {{- with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

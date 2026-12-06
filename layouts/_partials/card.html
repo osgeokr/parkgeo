@@ -1,0 +1,12 @@
+<article class="row">
+  <a class="row-img{{ if eq .Params.imageFit "contain" }} fit{{ end }}" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" . }}</a>
+  <div class="row-text">
+    <p class="kicker">
+      {{- with .Params.categories }}{{ T (printf "cat_%s" (index . 0)) }}{{ end }}
+      {{- if .Params.sample }} <span class="badge">{{ T "sample" }}</span>{{ end -}}
+    </p>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="dek">{{ .Params.summary | default .Summary | plainify | truncate 150 }}</p>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> <span aria-hidden="true">/</span> {{ .Params.author | default site.Params.author }}</p>
+  </div>
+</article>

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="river river-wide">
+  <h1 class="rule">
+    {{- if eq .Kind "term" }}{{ T (printf "cat_%s" .Data.Term) }}{{ else }}{{ .Title }}{{ end -}}
+  </h1>
+  {{- with .Pages }}
+  {{- range . }}
+  {{ partial "card.html" . }}
+  {{- end }}
+  {{- else }}
+  <p class="empty">{{ T "empty" }}</p>
+  {{- end }}
+</section>
+{{ end }}

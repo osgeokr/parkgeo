@@ -1,0 +1,39 @@
+{{- /* Article image, or a category-coloured placeholder when the article has no image. */ -}}
+{{- $cat := "geospatial" -}}
+{{- with .Params.categories }}{{ $cat = index . 0 }}{{ end -}}
+{{- with .Params.image -}}
+<img src="{{ . | relURL }}" alt="" loading="lazy">
+{{- else -}}
+<svg class="ph ph-{{ $cat }}" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="320" height="200" fill="var(--ph)"/>
+  {{- if eq $cat "geospatial" }}
+  <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2">
+    <path d="M-10 150c50-40 90-10 140-40s80-60 200-30"/>
+    <path d="M-10 120c50-40 90-10 140-40s80-60 200-30" stroke-opacity=".38"/>
+    <path d="M-10 90c50-40 90-10 140-40s80-60 200-30" stroke-opacity=".26"/>
+    <path d="M-10 180c50-40 90-10 140-40s80-60 200-30" stroke-opacity=".3"/>
+  </g>
+  <circle cx="214" cy="84" r="7" fill="#fff"/>
+  {{- else if eq $cat "opensource" }}
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8">
+    <path d="M128 70l-34 30 34 30M192 70l34 30-34 30"/>
+    <path d="M172 58l-24 84" stroke-opacity=".5"/>
+  </g>
+  {{- else if eq $cat "fieldtech" }}
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity=".75">
+    <path d="M132 128a40 40 0 0 1 56 0"/>
+    <path d="M112 108a68 68 0 0 1 96 0" stroke-opacity=".5"/>
+    <path d="M92 88a96 96 0 0 1 136 0" stroke-opacity=".3"/>
+  </g>
+  <circle cx="160" cy="146" r="7" fill="#fff"/>
+  {{- else }}
+  <g fill="#fff">
+    <rect x="112" y="52" width="96" height="10" rx="2" fill-opacity=".8"/>
+    <rect x="112" y="78" width="96" height="6" rx="2" fill-opacity=".45"/>
+    <rect x="112" y="96" width="96" height="6" rx="2" fill-opacity=".45"/>
+    <rect x="112" y="114" width="70" height="6" rx="2" fill-opacity=".45"/>
+    <rect x="112" y="138" width="40" height="10" rx="2" fill-opacity=".8"/>
+  </g>
+  {{- end }}
+</svg>
+{{- end -}}

@@ -1,0 +1,74 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with $posts }}
+{{- with index . 0 }}
+<section class="lead{{ if eq .Params.imageFit "contain" }} lead--full{{ end }}">
+  <a class="lead-img" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" . }}</a>
+  <div class="lead-text">
+    <p class="kicker">
+      {{- with .Params.categories }}{{ T (printf "cat_%s" (index . 0)) }}{{ end }}
+      {{- if .Params.sample }} <span class="badge">{{ T "sample" }}</span>{{ end -}}
+    </p>
+    <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+    <p class="dek">{{ .Params.summary | default .Summary | plainify }}</p>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> <span aria-hidden="true">/</span> {{ .Params.author | default site.Params.author }}</p>
+  </div>
+</section>
+{{- end }}
+{{- end }}
+<div class="cols">
+  <section class="river">
+    <h2 class="rule">{{ T "latest" }}</h2>
+    {{- with $posts }}
+    {{- range first 12 (after 1 .) }}
+    {{ partial "card.html" . }}
+    {{- end }}
+    {{- if le (len .) 1 }}
+    <p class="empty">{{ T "moreSoon" }}</p>
+    {{- end }}
+    {{- else }}
+    <p class="empty">{{ T "empty" }}</p>
+    {{- end }}
+  </section>
+  <aside class="side">
+    <section>
+      <h2 class="rule">{{ T "about" }}</h2>
+      <p>{{ T "siteDescription" }}</p>
+      <p><a class="more" href="{{ "about/" | relLangURL }}">{{ T "aboutMore" }}</a></p>
+    </section>
+    <section>
+      <h2 class="rule">{{ T "sections" }}</h2>
+      <ul class="side-list">
+        {{- range site.Params.categories }}
+        <li><a href="{{ printf "categories/%s/" . | relLangURL }}">{{ T (printf "cat_%s" .) }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+    <section>
+      <h2 class="rule">{{ T "follow" }}</h2>
+      <ul class="side-list">
+        {{- with site.Home.OutputFormats.Get "rss" }}
+        <li><a href="{{ .RelPermalink }}">RSS</a></li>
+        {{- end }}
+        <li><a href="mailto:{{ site.Params.contactEmail }}">{{ T "contact" }}</a></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+<section class="topics">
+  <h2 class="rule">{{ T "bySection" }}</h2>
+  <div class="topic-grid">
+    {{- range site.Params.categories }}
+    {{- $c := . }}
+    <div class="topic">
+      <h3><a href="{{ printf "categories/%s/" . | relLangURL }}">{{ T (printf "cat_%s" .) }}</a></h3>
+      <ul>
+        {{- range first 3 (where $posts "Params.categories" "intersect" (slice $c)) }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

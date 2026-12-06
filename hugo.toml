@@ -1,0 +1,51 @@
+baseURL = "https://parkgeo.org/"
+title = "ParkGeo"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+summaryLength = 40
+
+[params]
+  author = "Byeong-Hyeok Yu"
+  contactEmail = "contact@parkgeo.org"
+  categories = ["geospatial", "opensource", "fieldtech", "policy"]
+
+[taxonomies]
+  category = "categories"
+
+[permalinks]
+  [permalinks.page]
+    posts = "/:year/:month/:slug/"
+
+[languages]
+  [languages.en]
+    locale = "en"
+    label = "English"
+    weight = 1
+    [languages.en.params]
+      tagPre = "protected area"
+      tagHl = "tech news"
+      tagPost = ""
+
+# Google News sitemap: /news-sitemap.xml
+[mediaTypes]
+  [mediaTypes."application/xml"]
+    suffixes = ["xml"]
+
+[outputFormats]
+  [outputFormats.newssitemap]
+    mediaType = "application/xml"
+    baseName = "news-sitemap"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "newssitemap"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false

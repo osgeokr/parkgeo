@@ -1,11 +1,11 @@
-User-agent: *
-Allow: /
-
-# Link preview crawlers (Facebook asks for an explicit entry)
+# Link preview crawlers (Facebook asks for an explicit entry, placed first)
 User-agent: facebookexternalhit
 Allow: /
 
 User-agent: Facebot
+Allow: /
+
+User-agent: *
 Allow: /
 
 Sitemap: {{ "sitemap.xml" | absURL }}

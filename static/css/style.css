@@ -246,10 +246,15 @@ h1 a:hover, h3 a:hover { text-decoration: underline; text-decoration-color: var(
   @page { margin: 18mm 16mm; }
   body { font-size: 11pt; color: #000; background: #fff; }
   .skip, .site-header .sections, .share, .upnext, .site-footer nav, .side, .topics { display: none !important; }
-  .site-header { background: none; color: #000; border: 0; border-bottom: 1px solid #000; }
-  .site-header .brand { display: none; }
+  .site-header { background: none; color: var(--ink); border: 0; border-bottom: 2px solid var(--ink); }
   .site-header .bar { padding: 0 0 10px; }
-  .print-logo { display: block; width: 46mm; height: auto; }
+  .site-header .brand, .site-header .brand:hover { color: var(--ink); gap: 5px; }
+  .site-header .logo-word { font-size: 30px; }
+  .site-header .logo-cursor { width: 0; height: 22px; background: none; border-left: 7px solid var(--leaf); }
+  .site-header .logo-sub { color: var(--ink); font-size: 8.5px; }
+  .site-header .logo-sub .gt { color: var(--park); }
+  .site-header .logo-sub b { background: var(--ink); color: var(--signal); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kicker::before, .endmark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wrap { max-width: none; padding: 0; }
   .article { max-width: none; padding: 14px 0 0; }
   .article h1 { font-size: 22pt; }

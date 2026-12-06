@@ -78,7 +78,7 @@ def read_country(iso3):
     return props["data"]   # "wdpa": protected areas only, "wdpa_oecm": with OECMs
 ```
 
-Each of the two blocks has a `coverage` list with a `terrestrial` and a `marine` entry, holding `protected_percentage`, `protected_km2` and `total_km2`. A full walk-through, with the aggregation and the chart code, is on the author's blog (in Korean).
+Each of the two blocks has a `coverage` list with a `terrestrial` and a `marine` entry, holding `protected_percentage`, `protected_km2` and `total_km2`.
 
 For regular or large-scale use, Protected Planet provides an official API on request.
 

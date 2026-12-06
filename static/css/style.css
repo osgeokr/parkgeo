@@ -217,3 +217,18 @@ h1 a:hover, h3 a:hover { text-decoration: underline; text-decoration-color: var(
 .related-link:hover strong { text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .upnext { max-width: 720px; margin: 0 auto; padding: 0 0 56px; }
 @media (max-width: 760px) { .lead .lead-img, .lead--full .lead-img { margin-top: 16px; } .body a.related-link { grid-template-columns: 104px minmax(0, 1fr); } }
+
+/* v6: author page */
+.author-head { display: flex; align-items: center; gap: 26px; }
+.author-photo { width: 148px; height: 148px; flex: none; border-radius: 50%; object-fit: cover; background: var(--soft); }
+.author-head h1 { margin-bottom: 6px; }
+.author-role { margin: 0 0 10px; font: 500 13px/1.5 var(--mono); color: var(--muted); }
+.author-links { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 700 14px/1.5 var(--display); }
+.author-links a { color: var(--park); border-bottom: 2px solid var(--line); }
+.author-links a:hover { border-bottom-color: var(--leaf); }
+.meta a.byline { color: var(--ink); border-bottom: 1px solid var(--line); }
+.meta a.byline:hover { color: var(--park); border-bottom-color: var(--leaf); }
+@media (max-width: 560px) {
+  .author-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .author-photo { width: 112px; height: 112px; }
+}

@@ -16,7 +16,7 @@
     <p class="stamp">{{ T "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Lastmod | time.Format ":date_long" }}</time></p>
     {{- end }}
     <p class="meta">
-      {{ T "by" }} {{ .Params.author | default site.Params.author }}
+      {{ T "by" }} {{ partial "byline.html" . }}
       <span aria-hidden="true">/</span>
       {{ T "published" }} <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format ":date_long" }}</time>
       <span aria-hidden="true">/</span>

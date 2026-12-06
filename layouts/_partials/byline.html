@@ -1,0 +1,6 @@
+{{- $name := .Params.author | default site.Params.author -}}
+{{- with site.GetPage (printf "/authors/%s" (urlize $name)) -}}
+<a class="byline" href="{{ .RelPermalink }}" rel="author">{{ $name }}</a>
+{{- else -}}
+{{ $name }}
+{{- end -}}

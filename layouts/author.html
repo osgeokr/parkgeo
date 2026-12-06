@@ -1,0 +1,33 @@
+{{ define "main" }}
+<article class="article author">
+  <header class="author-head">
+    {{- with .Params.photo }}
+    <img class="author-photo" src="{{ . | relURL }}" alt="{{ $.Params.photoAlt | default $.Title }}" width="640" height="640">
+    {{- end }}
+    <div>
+      <p class="kicker">{{ T "author" }}</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.role }}<p class="author-role">{{ . }}</p>{{ end }}
+      {{- with .Params.links }}
+      <p class="author-links">
+        {{- range . }}
+        <a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="me noopener"{{ end }}>{{ .name }}</a>
+        {{- end }}
+      </p>
+      {{- end }}
+    </div>
+  </header>
+  <div class="body">
+    {{ .Content }}
+  </div>
+</article>
+{{- $posts := where (where site.RegularPages "Section" "posts") "Params.author" "eq" .Title }}
+{{- with $posts }}
+<section class="upnext">
+  <h2 class="rule">{{ T "articlesBy" }} {{ $.Title }}</h2>
+  {{- range . }}
+  {{ partial "card.html" . }}
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}

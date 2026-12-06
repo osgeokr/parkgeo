@@ -12,7 +12,7 @@ One original article every week, in English. Each article answers three question
 
 ## Who we are
 
-ParkGeo is edited by Byeong-Hyeok Yu. It is a personal, self-funded project and does not speak for any employer or institution.
+ParkGeo is edited by [Byeong-Hyeok Yu](/authors/byeong-hyeok-yu/). It is a personal, self-funded project and does not speak for any employer or institution.
 
 ## Contact
 

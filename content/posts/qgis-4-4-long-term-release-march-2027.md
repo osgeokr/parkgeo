@@ -77,7 +77,7 @@ The separate settings folder means QGIS 3.44 and QGIS 4.4 can sit on the same co
 - **Plan the change for April or later.** QGIS 3.44 keeps working after its last update, so there is no need to change on the day.
 - **Watch the road map.** The date has moved three times. It may move again.
 
-*Disclosure: the author is a contributor to QGIS and a charter member of OSGeo, the foundation of which QGIS is a project. This article is based on the project's published announcements. ParkGeo has not yet tested QGIS 4.4 itself.*
+*Disclosure: the author is a charter member of OSGeo, the foundation of which QGIS is a project. This article is based on the project's published announcements. ParkGeo has not yet tested QGIS 4.4 itself.*
 
 ## Sources
 

@@ -42,7 +42,6 @@
   <p class="update-note">{{ .Params.updateNote | default (T "updateNote") }}</p>
   {{- end }}
   <hr class="endmark">
-  {{ partial "share.html" . }}
   {{- end }}
 </article>
 {{- if $isPost }}

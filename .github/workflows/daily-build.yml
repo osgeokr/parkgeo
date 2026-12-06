@@ -1,0 +1,23 @@
+# Rebuild the site once a day so the news sitemap only lists articles from the last two days.
+# The deploy hook URL is kept in the repository secret CF_PAGES_DEPLOY_HOOK.
+name: Daily build
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC every day
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Cloudflare Pages to rebuild
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CF_PAGES_DEPLOY_HOOK is not set"; exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK" > /dev/null

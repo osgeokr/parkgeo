@@ -2,7 +2,7 @@
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 slug: "{{ .File.ContentBaseName }}"
 date: {{ .Date }}
-categories: ["geospatial"]   # geospatial | opensource | fieldtech | policy
+categories: ["data"]   # data | opensource | fieldtech | policy
 summary: ""
 author: "Byeong-Hyeok Yu"
 image: ""                    # /images/YYYY/MM/name.png (16:9 for charts)

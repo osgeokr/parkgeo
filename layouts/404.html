@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="article notfound">
+  <header>
+    <p class="kicker">404</p>
+    <h1>{{ T "notFound" }}</h1>
+    <p class="dek">{{ T "notFoundText" }}</p>
+  </header>
+  <p><a class="more" href="{{ site.Home.RelPermalink }}">{{ T "backHome" }}</a></p>
+</article>
+{{- with first 3 (where site.RegularPages "Section" "posts") }}
+<section class="upnext">
+  <h2 class="rule">{{ T "latest" }}</h2>
+  {{- range . }}
+  {{ partial "card.html" . }}
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}

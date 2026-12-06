@@ -1,12 +1,12 @@
 {{- /* Article image, or a category-coloured placeholder when the article has no image. */ -}}
-{{- $cat := "geospatial" -}}
+{{- $cat := "data" -}}
 {{- with .Params.categories }}{{ $cat = index . 0 }}{{ end -}}
 {{- with .Params.image -}}
-<img src="{{ . | relURL }}" alt="" loading="lazy">
+<img src="{{ . | relURL }}" alt="" loading="lazy"{{ partial "imgsize.html" . | safeHTMLAttr }}>
 {{- else -}}
 <svg class="ph ph-{{ $cat }}" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <rect width="320" height="200" fill="var(--ph)"/>
-  {{- if eq $cat "geospatial" }}
+  {{- if eq $cat "data" }}
   <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2">
     <path d="M-10 150c50-40 90-10 140-40s80-60 200-30"/>
     <path d="M-10 120c50-40 90-10 140-40s80-60 200-30" stroke-opacity=".38"/>

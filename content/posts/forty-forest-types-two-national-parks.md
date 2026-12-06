@@ -2,7 +2,7 @@
 title: "In Google's new forest type map, primary forest all but stops at the park boundary"
 slug: "forty-forest-types-two-national-parks"
 date: 2026-12-06T10:00:00-04:00
-categories: ["geospatial"]
+categories: ["data"]
 summary: "ParkGeo ran the open ForTy 2020 map over Jirisan in Korea and Valle Nuevo in the Dominican Republic. Primary forest covers 64% and 48% of the parks, and 8% and 6% of the first kilometre outside them. The map's own limits say that gap should be read with care."
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/forty-parks-hero.png"

@@ -27,7 +27,7 @@
   {{- if $isPost }}
   {{- with .Params.image }}
   <figure class="hero{{ if eq $.Params.imageFit "contain" }} fit{{ end }}">
-    <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default "" }}">
+    <img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt | default "" }}"{{ partial "imgsize.html" . | safeHTMLAttr }}>
     {{- if or $.Params.imageCaption $.Params.imageCredit }}
     <figcaption>{{ with $.Params.imageCaption }}{{ . }} {{ end }}{{ with $.Params.imageCredit }}<em>({{ . }})</em>{{ end }}</figcaption>
     {{- end }}
@@ -39,6 +39,7 @@
     {{ .Content }}
   </div>
   {{- if $isPost }}
+  <p class="print-only print-source">{{ site.Title }}: {{ T "tagline" }}. {{ .Permalink }}</p>
   {{- if $updated }}
   <p class="update-note">{{ .Params.updateNote | default (T "updateNote") }}</p>
   {{- end }}

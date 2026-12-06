@@ -1,0 +1,5 @@
+{{- /* width and height attributes for an image under static/, when the file exists */ -}}
+{{- $f := printf "static/%s" (strings.TrimPrefix "/" .) -}}
+{{- if fileExists $f -}}
+{{- with imageConfig $f }} width="{{ .Width }}" height="{{ .Height }}"{{ end -}}
+{{- end -}}

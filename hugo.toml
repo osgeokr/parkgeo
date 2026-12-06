@@ -8,7 +8,7 @@ summaryLength = 40
 [params]
   author = "Byeong-Hyeok Yu"
   contactEmail = "contact@parkgeo.org"
-  categories = ["geospatial", "opensource", "fieldtech", "policy"]
+  categories = ["data", "opensource", "fieldtech", "policy"]
 
 [taxonomies]
   category = "categories"

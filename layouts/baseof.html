@@ -7,6 +7,7 @@
 {{- $desc := T "siteDescription" -}}
 {{- if not .IsHome -}}{{- $desc = .Params.summary | default .Summary | default $desc | plainify | truncate 160 -}}{{- end }}
 <meta name="description" content="{{ $desc }}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}: {{ T "tagline" }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}: {{ T "tagline" }}{{ else }}{{ .Title }}{{ end }}">
@@ -40,8 +41,9 @@
   "inLanguage" site.Language.Lang
   "mainEntityOfPage" .Permalink
   "author" $author
-  "publisher" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL)
+  "publisher" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("images/brand/parkgeo-logo.png" | absURL)))
 }}
+{{- with .Params.image }}{{ $ld = merge $ld (dict "image" (slice (. | absURL))) }}{{ end }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- end }}
 </head>
@@ -84,7 +86,7 @@
   <p class="wrap copy">&copy; {{ now.Year }} ParkGeo. {{ T "license" }}</p>
 </footer>
 <script>
-document.addEventListener("click",function(e){var b=e.target.closest(".copy-link");if(!b)return;var t=b.textContent;navigator.clipboard.writeText(b.dataset.url).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},1600)})});
+document.addEventListener("click",function(e){if(e.target.closest(".print-link")){window.print();return}var b=e.target.closest(".copy-link");if(!b)return;var t=b.textContent;navigator.clipboard.writeText(b.dataset.url).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},1600)})});
 </script>
 </body>
 </html>

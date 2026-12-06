@@ -1,0 +1,25 @@
+<aside class="side">
+  <section>
+    <h2 class="rule">{{ T "about" }}</h2>
+    <p>{{ T "siteDescription" }}</p>
+    <p><a class="more" href="{{ "about/" | relLangURL }}">{{ T "aboutMore" }}</a></p>
+  </section>
+  <section>
+    <h2 class="rule">{{ T "sections" }}</h2>
+    <ul class="side-list">
+      {{- range site.Params.categories }}
+      {{- $u := printf "categories/%s/" . | relLangURL }}
+      <li><a href="{{ $u }}"{{ if eq $u $.RelPermalink }} aria-current="page"{{ end }}>{{ T (printf "cat_%s" .) }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  <section>
+    <h2 class="rule">{{ T "follow" }}</h2>
+    <ul class="side-list">
+      {{- with site.Home.OutputFormats.Get "rss" }}
+      <li><a href="{{ .RelPermalink }}">RSS</a></li>
+      {{- end }}
+      <li><a href="mailto:{{ site.Params.contactEmail }}">{{ T "contact" }}</a></li>
+    </ul>
+  </section>
+</aside>

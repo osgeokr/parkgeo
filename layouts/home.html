@@ -30,30 +30,7 @@
     <p class="empty">{{ T "empty" }}</p>
     {{- end }}
   </section>
-  <aside class="side">
-    <section>
-      <h2 class="rule">{{ T "about" }}</h2>
-      <p>{{ T "siteDescription" }}</p>
-      <p><a class="more" href="{{ "about/" | relLangURL }}">{{ T "aboutMore" }}</a></p>
-    </section>
-    <section>
-      <h2 class="rule">{{ T "sections" }}</h2>
-      <ul class="side-list">
-        {{- range site.Params.categories }}
-        <li><a href="{{ printf "categories/%s/" . | relLangURL }}">{{ T (printf "cat_%s" .) }}</a></li>
-        {{- end }}
-      </ul>
-    </section>
-    <section>
-      <h2 class="rule">{{ T "follow" }}</h2>
-      <ul class="side-list">
-        {{- with site.Home.OutputFormats.Get "rss" }}
-        <li><a href="{{ .RelPermalink }}">RSS</a></li>
-        {{- end }}
-        <li><a href="mailto:{{ site.Params.contactEmail }}">{{ T "contact" }}</a></li>
-      </ul>
-    </section>
-  </aside>
+  {{ partial "side.html" . }}
 </div>
 <section class="topics">
   <h2 class="rule">{{ T "bySection" }}</h2>
@@ -63,8 +40,12 @@
     <div class="topic">
       <h3><a href="{{ printf "categories/%s/" . | relLangURL }}">{{ T (printf "cat_%s" .) }}</a></h3>
       <ul>
-        {{- range first 3 (where $posts "Params.categories" "intersect" (slice $c)) }}
+        {{- with first 3 (where $posts "Params.categories" "intersect" (slice $c)) }}
+        {{- range . }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></li>
+        {{- end }}
+        {{- else }}
+        <li class="none">{{ T "emptySection" }}</li>
         {{- end }}
       </ul>
     </div>

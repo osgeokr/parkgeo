@@ -1,14 +1,17 @@
 {{ define "main" }}
-<section class="river river-wide">
-  <h1 class="rule">
-    {{- if eq .Kind "term" }}{{ T (printf "cat_%s" .Data.Term) }}{{ else }}{{ .Title }}{{ end -}}
-  </h1>
-  {{- with .Pages }}
-  {{- range . }}
-  {{ partial "card.html" . }}
-  {{- end }}
-  {{- else }}
-  <p class="empty">{{ T "empty" }}</p>
-  {{- end }}
-</section>
+{{- $term := "" }}
+{{- if eq .Kind "term" }}{{ $term = .Data.Term }}{{ end }}
+<div class="cols cols-list">
+  <section class="river">
+    <h1 class="rule">{{ .Title }}</h1>
+    {{- with .Pages }}
+    {{- range . }}
+    {{ partial "card.html" (dict "page" . "term" $term) }}
+    {{- end }}
+    {{- else }}
+    <p class="empty">{{ T "emptySection" }}</p>
+    {{- end }}
+  </section>
+  {{ partial "side.html" . }}
+</div>
 {{ end }}

@@ -1,0 +1,51 @@
+{
+ "instances": [
+  {
+   "filepath": "1_Data/test_images/african_elephants.jpg",
+   "country": "TZA"
+  },
+  {
+   "filepath": "1_Data/test_images/american_black_bear.jpg",
+   "country": "USA"
+  },
+  {
+   "filepath": "1_Data/test_images/blank.jpg",
+   "country": "USA"
+  },
+  {
+   "filepath": "1_Data/test_images/blank2.jpg",
+   "country": "NZL"
+  },
+  {
+   "filepath": "1_Data/test_images/blank3.jpg",
+   "country": "NZL"
+  },
+  {
+   "filepath": "1_Data/test_images/domestic_cattle.jpg",
+   "country": "USA"
+  },
+  {
+   "filepath": "1_Data/test_images/domestic_dog.jpg",
+   "country": "USA"
+  },
+  {
+   "filepath": "1_Data/test_images/gazelles_and_zebra.jpg",
+   "country": "TZA"
+  },
+  {
+   "filepath": "1_Data/test_images/human.jpg",
+   "country": "USA"
+  },
+  {
+   "filepath": "1_Data/test_images/human_and_dog.jpg",
+   "country": "USA"
+  },
+  {
+   "filepath": "1_Data/test_images/ocelot.jpg"
+  },
+  {
+   "filepath": "1_Data/test_images/vehicle.jpg",
+   "country": "USA"
+  }
+ ]
+}

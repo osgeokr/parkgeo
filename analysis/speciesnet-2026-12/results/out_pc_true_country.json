@@ -1,0 +1,762 @@
+{
+ "info": {
+  "format_version": "20261015"
+ },
+ "predictions": [
+  {
+   "filepath": "1_Data/test_images/african_elephants.jpg",
+   "country": "TZA",
+   "detections": [
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9353,
+     "bbox": [
+      0.7041,
+      0.4766,
+      0.1108,
+      0.125
+     ],
+     "raw_classifications": {
+      "classes": [
+       "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+       "dc5dbe17-a8ca-40a6-ac6a-3b6b1d63e6d6;mammalia;artiodactyla;bovidae;eudorcas;thomsonii;thomson's gazelle"
+      ],
+      "scores": [
+       0.9923,
+       0.0009
+      ]
+     },
+     "processed_classification": {
+      "class": "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+      "score": 0.9923,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9124,
+     "bbox": [
+      0.5645,
+      0.4219,
+      0.085,
+      0.1673
+     ],
+     "raw_classifications": {
+      "classes": [
+       "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank"
+      ],
+      "scores": [
+       0.996,
+       0.0008
+      ]
+     },
+     "processed_classification": {
+      "class": "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+      "score": 0.996,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.903,
+     "bbox": [
+      0.8291,
+      0.5111,
+      0.1045,
+      0.1107
+     ],
+     "raw_classifications": {
+      "classes": [
+       "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+       "dd39bbd5-077c-482e-9d33-bd176116c870;mammalia;perissodactyla;equidae;equus;quagga;plains zebra"
+      ],
+      "scores": [
+       0.942,
+       0.0093
+      ]
+     },
+     "processed_classification": {
+      "class": "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+      "score": 0.942,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8166,
+     "bbox": [
+      0.9419,
+      0.4674,
+      0.0581,
+      0.1673
+     ],
+     "raw_classifications": {
+      "classes": [
+       "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+       "09fbf931-bbf0-4959-9df6-1082db578281;mammalia;artiodactyla;bovidae;connochaetes;taurinus;common wildebeest"
+      ],
+      "scores": [
+       0.741,
+       0.0939
+      ]
+     },
+     "processed_classification": {
+      "class": "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+      "score": 0.741,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.7032,
+     "bbox": [
+      0.854,
+      0.4785,
+      0.0859,
+      0.0827
+     ],
+     "raw_classifications": {
+      "classes": [
+       "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank"
+      ],
+      "scores": [
+       0.9905,
+       0.0025
+      ]
+     },
+     "processed_classification": {
+      "class": "55631055-3e0e-4b7a-9612-dedebe9f78b0;mammalia;proboscidea;elephantidae;loxodonta;africana;african elephant",
+      "score": 0.9905,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.6361,
+     "bbox": [
+      0.3403,
+      0.4434,
+      0.0835,
+      0.0911
+     ],
+     "raw_classifications": {
+      "classes": [
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank",
+       "7b2cdc4b-95d8-47c2-b553-d864983b0a6f;mammalia;diprotodontia;macropodidae;macropus;agilis;agile wallaby"
+      ],
+      "scores": [
+       0.4106,
+       0.1739
+      ]
+     },
+     "processed_classification": {
+      "class": "1f689929-883d-4dae-958c-3d57ab5b6c16;;;;;;animal",
+      "score": 0.6361,
+      "source": "detector"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.1424,
+     "bbox": [
+      0.1021,
+      0.4056,
+      0.1118,
+      0.11
+     ],
+     "raw_classifications": {
+      "classes": [
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank",
+       "5c7ce479-8a45-40b3-ae21-7c97dfae22f5;mammalia;artiodactyla;cervidae;odocoileus;virginianus;white-tailed deer"
+      ],
+      "scores": [
+       0.9636,
+       0.0086
+      ]
+     },
+     "processed_classification": {
+      "class": "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank",
+      "score": 0.9636,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0799,
+     "bbox": [
+      0.3208,
+      0.4141,
+      0.0723,
+      0.1159
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0605,
+     "bbox": [
+      0.377,
+      0.444,
+      0.0469,
+      0.071
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0517,
+     "bbox": [
+      0.145,
+      0.4089,
+      0.0718,
+      0.0762
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0419,
+     "bbox": [
+      0.6406,
+      0.429,
+      0.0571,
+      0.054
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0175,
+     "bbox": [
+      0.3198,
+      0.4128,
+      0.0513,
+      0.056
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0136,
+     "bbox": [
+      0.6387,
+      0.4232,
+      0.0269,
+      0.0339
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0127,
+     "bbox": [
+      0.1416,
+      0.4082,
+      0.105,
+      0.1217
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0105,
+     "bbox": [
+      0.4863,
+      0.4466,
+      0.0439,
+      0.0996
+     ]
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/american_black_bear.jpg",
+   "country": "USA",
+   "detections": [
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9599,
+     "bbox": [
+      0.4331,
+      0.4284,
+      0.3232,
+      0.3223
+     ],
+     "raw_classifications": {
+      "classes": [
+       "436ddfdd-bc43-44c3-a25d-34671d3430a0;mammalia;carnivora;ursidae;ursus;americanus;american black bear",
+       "febff896-db40-4ac8-bcfe-5bb99a600950;mammalia;artiodactyla;cervidae;odocoileus;hemionus;mule deer"
+      ],
+      "scores": [
+       0.9899,
+       0.0039
+      ]
+     },
+     "processed_classification": {
+      "class": "436ddfdd-bc43-44c3-a25d-34671d3430a0;mammalia;carnivora;ursidae;ursus;americanus;american black bear",
+      "score": 0.9899,
+      "source": "classifier"
+     }
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/blank.jpg",
+   "country": "USA",
+   "detections": [],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/blank2.jpg",
+   "country": "NZL",
+   "detections": [],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/blank3.jpg",
+   "country": "NZL",
+   "detections": [
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0102,
+     "bbox": [
+      0.0009,
+      0.0,
+      0.996,
+      0.9571
+     ]
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/domestic_cattle.jpg",
+   "country": "USA",
+   "detections": [
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9542,
+     "bbox": [
+      0.3804,
+      0.4349,
+      0.1177,
+      0.1576
+     ],
+     "raw_classifications": {
+      "classes": [
+       "aca65aaa-8c6d-4b69-94de-842b08b13bd6;mammalia;artiodactyla;bovidae;bos;taurus;domestic cattle",
+       "ce2e0e86-5580-4ab4-974a-4970753a140f;aves;pelecaniformes;ardeidae;bubulcus;ibis;cattle egret"
+      ],
+      "scores": [
+       0.9998,
+       0.0001
+      ]
+     },
+     "processed_classification": {
+      "class": "aca65aaa-8c6d-4b69-94de-842b08b13bd6;mammalia;artiodactyla;bovidae;bos;taurus;domestic cattle",
+      "score": 0.9998,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9524,
+     "bbox": [
+      0.5791,
+      0.3724,
+      0.0762,
+      0.1296
+     ],
+     "raw_classifications": {
+      "classes": [
+       "aca65aaa-8c6d-4b69-94de-842b08b13bd6;mammalia;artiodactyla;bovidae;bos;taurus;domestic cattle",
+       "ce2e0e86-5580-4ab4-974a-4970753a140f;aves;pelecaniformes;ardeidae;bubulcus;ibis;cattle egret"
+      ],
+      "scores": [
+       0.9996,
+       0.0001
+      ]
+     },
+     "processed_classification": {
+      "class": "aca65aaa-8c6d-4b69-94de-842b08b13bd6;mammalia;artiodactyla;bovidae;bos;taurus;domestic cattle",
+      "score": 0.9996,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9429,
+     "bbox": [
+      0.8887,
+      0.4831,
+      0.1113,
+      0.1094
+     ],
+     "raw_classifications": {
+      "classes": [
+       "aca65aaa-8c6d-4b69-94de-842b08b13bd6;mammalia;artiodactyla;bovidae;bos;taurus;domestic cattle",
+       "d372cda5-a8ca-4b7b-97ed-4e4fab9c9b4b;mammalia;artiodactyla;suidae;sus;scrofa;wild boar"
+      ],
+      "scores": [
+       0.9898,
+       0.0048
+      ]
+     },
+     "processed_classification": {
+      "class": "aca65aaa-8c6d-4b69-94de-842b08b13bd6;mammalia;artiodactyla;bovidae;bos;taurus;domestic cattle",
+      "score": 0.9898,
+      "source": "classifier"
+     }
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/domestic_dog.jpg",
+   "country": "USA",
+   "detections": [
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9295,
+     "bbox": [
+      0.2378,
+      0.084,
+      0.5161,
+      0.6497
+     ],
+     "raw_classifications": {
+      "classes": [
+       "3d80f1d6-b1df-4966-9ff4-94053c7a902a;mammalia;carnivora;canidae;canis;familiaris;domestic dog",
+       "990ae9dd-7a59-4344-afcb-1b7b21368000;mammalia;primates;hominidae;homo;sapiens;human"
+      ],
+      "scores": [
+       0.9994,
+       0.0002
+      ]
+     },
+     "processed_classification": {
+      "class": "3d80f1d6-b1df-4966-9ff4-94053c7a902a;mammalia;carnivora;canidae;canis;familiaris;domestic dog",
+      "score": 0.9994,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0137,
+     "bbox": [
+      0.2402,
+      0.3092,
+      0.2549,
+      0.2109
+     ]
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/gazelles_and_zebra.jpg",
+   "country": "TZA",
+   "detections": [
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9559,
+     "bbox": [
+      0.2749,
+      0.4687,
+      0.2788,
+      0.3854
+     ],
+     "raw_classifications": {
+      "classes": [
+       "dc5dbe17-a8ca-40a6-ac6a-3b6b1d63e6d6;mammalia;artiodactyla;bovidae;eudorcas;thomsonii;thomson's gazelle",
+       "dd39bbd5-077c-482e-9d33-bd176116c870;mammalia;perissodactyla;equidae;equus;quagga;plains zebra"
+      ],
+      "scores": [
+       0.9948,
+       0.0015
+      ]
+     },
+     "processed_classification": {
+      "class": "dc5dbe17-a8ca-40a6-ac6a-3b6b1d63e6d6;mammalia;artiodactyla;bovidae;eudorcas;thomsonii;thomson's gazelle",
+      "score": 0.9948,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9295,
+     "bbox": [
+      0.1265,
+      0.4225,
+      0.0962,
+      0.2409
+     ],
+     "raw_classifications": {
+      "classes": [
+       "dc5dbe17-a8ca-40a6-ac6a-3b6b1d63e6d6;mammalia;artiodactyla;bovidae;eudorcas;thomsonii;thomson's gazelle",
+       "8c48ed75-e275-4188-a6b1-55929d298e85;mammalia;artiodactyla;bovidae;nanger;granti;grant's gazelle"
+      ],
+      "scores": [
+       0.9846,
+       0.0086
+      ]
+     },
+     "processed_classification": {
+      "class": "dc5dbe17-a8ca-40a6-ac6a-3b6b1d63e6d6;mammalia;artiodactyla;bovidae;eudorcas;thomsonii;thomson's gazelle",
+      "score": 0.9846,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8852,
+     "bbox": [
+      0.9678,
+      0.4538,
+      0.0322,
+      0.1029
+     ],
+     "raw_classifications": {
+      "classes": [
+       "dd39bbd5-077c-482e-9d33-bd176116c870;mammalia;perissodactyla;equidae;equus;quagga;plains zebra",
+       "09fbf931-bbf0-4959-9df6-1082db578281;mammalia;artiodactyla;bovidae;connochaetes;taurinus;common wildebeest"
+      ],
+      "scores": [
+       0.9797,
+       0.011
+      ]
+     },
+     "processed_classification": {
+      "class": "dd39bbd5-077c-482e-9d33-bd176116c870;mammalia;perissodactyla;equidae;equus;quagga;plains zebra",
+      "score": 0.9797,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0139,
+     "bbox": [
+      0.0342,
+      0.5007,
+      0.0137,
+      0.0273
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0132,
+     "bbox": [
+      0.1631,
+      0.5658,
+      0.0337,
+      0.0482
+     ]
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/human.jpg",
+   "country": "USA",
+   "detections": [
+    {
+     "category": "2",
+     "label": "human",
+     "conf": 0.9333,
+     "bbox": [
+      0.7116,
+      0.4977,
+      0.0664,
+      0.2425
+     ],
+     "raw_classifications": {
+      "classes": [
+       "990ae9dd-7a59-4344-afcb-1b7b21368000;mammalia;primates;hominidae;homo;sapiens;human",
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank"
+      ],
+      "scores": [
+       0.9996,
+       0.0002
+      ]
+     },
+     "processed_classification": {
+      "class": "990ae9dd-7a59-4344-afcb-1b7b21368000;mammalia;primates;hominidae;homo;sapiens;human",
+      "score": 0.9333,
+      "source": "detector"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0739,
+     "bbox": [
+      0.4105,
+      0.6707,
+      0.0947,
+      0.1238
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0118,
+     "bbox": [
+      0.0788,
+      0.64,
+      0.1071,
+      0.173
+     ]
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/human_and_dog.jpg",
+   "country": "USA",
+   "detections": [
+    {
+     "category": "2",
+     "label": "human",
+     "conf": 0.9431,
+     "bbox": [
+      0.6964,
+      0.3965,
+      0.0771,
+      0.2521
+     ],
+     "raw_classifications": {
+      "classes": [
+       "990ae9dd-7a59-4344-afcb-1b7b21368000;mammalia;primates;hominidae;homo;sapiens;human",
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank"
+      ],
+      "scores": [
+       0.9995,
+       0.0002
+      ]
+     },
+     "processed_classification": {
+      "class": "990ae9dd-7a59-4344-afcb-1b7b21368000;mammalia;primates;hominidae;homo;sapiens;human",
+      "score": 0.9431,
+      "source": "detector"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9053,
+     "bbox": [
+      0.5229,
+      0.5646,
+      0.1307,
+      0.0965
+     ],
+     "raw_classifications": {
+      "classes": [
+       "3d80f1d6-b1df-4966-9ff4-94053c7a902a;mammalia;carnivora;canidae;canis;familiaris;domestic dog",
+       "aca65aaa-8c6d-4b69-94de-842b08b13bd6;mammalia;artiodactyla;bovidae;bos;taurus;domestic cattle"
+      ],
+      "scores": [
+       0.9355,
+       0.0178
+      ]
+     },
+     "processed_classification": {
+      "class": "3d80f1d6-b1df-4966-9ff4-94053c7a902a;mammalia;carnivora;canidae;canis;familiaris;domestic dog",
+      "score": 0.9355,
+      "source": "classifier"
+     }
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/ocelot.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9712,
+     "bbox": [
+      0.0478,
+      0.5549,
+      0.521,
+      0.2743
+     ],
+     "raw_classifications": {
+      "classes": [
+       "22976d14-d424-4f18-a67a-d8e1689cefcc;mammalia;carnivora;felidae;leopardus;pardalis;ocelot",
+       "442208b3-d712-412e-bfd3-430688698aa0;mammalia;carnivora;felidae;leopardus;wiedii;margay"
+      ],
+      "scores": [
+       0.9938,
+       0.0033
+      ]
+     },
+     "processed_classification": {
+      "class": "22976d14-d424-4f18-a67a-d8e1689cefcc;mammalia;carnivora;felidae;leopardus;pardalis;ocelot",
+      "score": 0.9938,
+      "source": "classifier"
+     }
+    }
+   ],
+   "model_version": "4.0.3a"
+  },
+  {
+   "filepath": "1_Data/test_images/vehicle.jpg",
+   "country": "USA",
+   "detections": [
+    {
+     "category": "3",
+     "label": "vehicle",
+     "conf": 0.9774,
+     "bbox": [
+      0.0,
+      0.0208,
+      1.0,
+      0.6816
+     ],
+     "raw_classifications": {
+      "classes": [
+       "e2895ed5-780b-48f6-8a11-9e27cb594511;;;;;;vehicle",
+       "990ae9dd-7a59-4344-afcb-1b7b21368000;mammalia;primates;hominidae;homo;sapiens;human"
+      ],
+      "scores": [
+       1.0,
+       0.0
+      ]
+     },
+     "processed_classification": {
+      "class": "e2895ed5-780b-48f6-8a11-9e27cb594511;;;;;;vehicle",
+      "score": 0.9774,
+      "source": "detector"
+     }
+    }
+   ],
+   "model_version": "4.0.3a"
+  }
+ ]
+}

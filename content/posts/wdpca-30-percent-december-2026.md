@@ -2,7 +2,7 @@
 title: "Only 13 of 247 countries and territories top 30% protection on both land and sea"
 slug: "wdpca-30-percent-december-2026"
 date: 2026-12-05T22:00:00-04:00
-categories: ["policy", "opensource"]
+categories: ["policy"]
 summary: "A count from Protected Planet's December 2026 data: 48 places exceed 30% on land and 33 at sea, but few do both, and conserved areas outside protected areas still move the numbers in only a handful of countries."
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/wdpca-30x30-hero.png"

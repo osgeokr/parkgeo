@@ -14,9 +14,17 @@
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
-<meta property="og:locale" content="{{ site.Language.Lang }}">
+<meta property="og:locale" content="en_US">
 {{- with .Params.image }}
 <meta property="og:image" content="{{ . | absURL }}">
+{{- $f := printf "static/%s" (strings.TrimPrefix "/" .) }}
+{{- if fileExists $f }}{{ with imageConfig $f }}
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+{{- end }}{{ end }}
+{{- with $.Params.imageAlt }}
+<meta property="og:image:alt" content="{{ . }}">
+{{- end }}
 <meta name="twitter:card" content="summary_large_image">
 {{- end }}
 {{- with site.Home.OutputFormats.Get "rss" }}

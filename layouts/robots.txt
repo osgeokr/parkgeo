@@ -1,5 +1,12 @@
 User-agent: *
 Allow: /
 
+# Link preview crawlers (Facebook asks for an explicit entry)
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
 Sitemap: {{ "sitemap.xml" | absURL }}
 Sitemap: {{ "news-sitemap.xml" | absURL }}

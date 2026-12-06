@@ -31,7 +31,6 @@
     {{- end }}
   </figure>
   {{- end }}
-  {{ partial "share.html" . }}
   {{- end }}
   <div class="body">
     {{ .Content }}
@@ -42,6 +41,7 @@
   <p class="update-note">{{ .Params.updateNote | default (T "updateNote") }}</p>
   {{- end }}
   <hr class="endmark">
+  {{ partial "share.html" . }}
   {{- end }}
 </article>
 {{- if $isPost }}

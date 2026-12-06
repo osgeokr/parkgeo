@@ -1,0 +1,12 @@
+{{- /* In-body related article box. Usage: {{< related "posts/file-name" >}} */ -}}
+{{- with site.GetPage (.Get 0) }}
+<aside class="related">
+  <p class="related-label">{{ T "relatedArticle" }}</p>
+  <a class="related-link" href="{{ .RelPermalink }}">
+    <span class="related-img{{ if eq .Params.imageFit "contain" }} fit{{ end }}">{{ partial "thumb.html" . }}</span>
+    <span class="related-text"><strong>{{ .Title }}</strong><small>{{ .ReadingTime }} {{ T "minRead" }}</small></span>
+  </a>
+</aside>
+{{- else }}
+{{- warnf "related: page %q not found" (.Get 0) }}
+{{- end }}

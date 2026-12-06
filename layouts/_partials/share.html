@@ -1,0 +1,10 @@
+{{- /* Share row: plain links, no third-party scripts. */ -}}
+{{- $u := .Permalink -}}
+{{- $t := .Title -}}
+<ul class="share" aria-label="{{ T "share" }}">
+  <li><a href="mailto:?subject={{ $t | urlquery }}&amp;body={{ $u | urlquery }}">{{ T "shareEmail" }}</a></li>
+  <li><button type="button" class="copy-link" data-url="{{ $u }}" data-done="{{ T "shareCopied" }}">{{ T "shareCopy" }}</button></li>
+  <li><a href="https://x.com/intent/post?url={{ $u | urlquery }}&amp;text={{ $t | urlquery }}" target="_blank" rel="noopener">X</a></li>
+  <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ $u | urlquery }}" target="_blank" rel="noopener">Facebook</a></li>
+  <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $u | urlquery }}" target="_blank" rel="noopener">LinkedIn</a></li>
+</ul>

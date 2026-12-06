@@ -80,5 +80,8 @@
   </div>
   <p class="wrap copy">&copy; {{ now.Year }} ParkGeo. {{ T "license" }}</p>
 </footer>
+<script>
+document.addEventListener("click",function(e){var b=e.target.closest(".copy-link");if(!b)return;var t=b.textContent;navigator.clipboard.writeText(b.dataset.url).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},1600)})});
+</script>
 </body>
 </html>

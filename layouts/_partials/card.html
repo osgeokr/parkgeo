@@ -7,6 +7,6 @@
     </p>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p class="dek">{{ .Params.summary | default .Summary | plainify | truncate 150 }}</p>
-    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> <span aria-hidden="true">/</span> {{ .Params.author | default site.Params.author }}</p>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> <span aria-hidden="true">/</span> {{ .ReadingTime }} {{ T "minRead" }}</p>
   </div>
 </article>

@@ -12,6 +12,6 @@
     </p>
     <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
     <p class="dek">{{ $p.Params.summary | default $p.Summary | plainify | truncate 150 }}</p>
-    <p class="meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time> <span aria-hidden="true">/</span> {{ $p.ReadingTime }} {{ T "minRead" }}</p>
+    <p class="meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time></p>
   </div>
 </article>

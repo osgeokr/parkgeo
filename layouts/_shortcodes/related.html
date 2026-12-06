@@ -4,7 +4,7 @@
   <p class="related-label">{{ T "relatedArticle" }}</p>
   <a class="related-link" href="{{ .RelPermalink }}">
     <span class="related-img{{ if eq .Params.imageFit "contain" }} fit{{ end }}">{{ partial "thumb.html" . }}</span>
-    <span class="related-text"><strong>{{ .Title }}</strong><small>{{ .ReadingTime }} {{ T "minRead" }}</small></span>
+    <span class="related-text"><strong>{{ .Title }}</strong></span>
   </a>
 </aside>
 {{- else }}

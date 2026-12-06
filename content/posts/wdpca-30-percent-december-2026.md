@@ -10,6 +10,12 @@ imageFit: "contain"   # chart image: show whole, do not crop
 imageAlt: "Bar chart of the 13 countries and territories above 30% protection on both land and sea, and six above 30% on land with no marine area recorded"
 imageCaption: "Places above 30% on both land and sea, and six above 30% on land with no marine area recorded. Names as listed by Protected Planet."
 imageCredit: "Chart: ParkGeo. Data: UNEP-WCMC and IUCN, WDPCA, December 2026"
+socialImage: "/images/social/wdpca-30-percent-december-2026.jpg"
+socialText:
+  - "Only 13 of 247 countries and territories top 30% protection on both land and sea."
+  - "ParkGeo read all 247 country pages of Protected Planet's December 2026 data. 48 places are above 30% on land and 33 at sea, but few do both, and 12 of the 13 are small islands and territories. Worldwide, coverage stands at 18.68% of land and 10.01% of the ocean, four years before the 2030 deadline."
+socialCredit: "Data: Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026"
+socialTags: "#30x30 #protectedareas #ProtectedPlanet #biodiversity #KunmingMontreal #conservation #marineprotectedareas #OECM #conservationdata #opendata #nationalparks #GBF"
 ---
 
 Four years before the 2030 deadline, only 13 countries and territories have more than 30% of both their land and their sea in protected and conserved areas.

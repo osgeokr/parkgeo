@@ -10,6 +10,12 @@ imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Forest type maps of Jirisan National Park in Korea and Valle Nuevo National Park in the Dominican Republic, with a 5 km zone around each"
 imageCaption: "Forest types in and around Jirisan and Valle Nuevo national parks in 2020, from the ForTy map. Both parks are drawn to the same scale."
 imageCredit: "Map: ParkGeo. Data: ForTy 2020 v1, CC BY 4.0; Protected Planet, October 2026"
+socialImage: "/images/social/forty-forest-types-two-national-parks.jpg"
+socialText:
+  - "In Google's new forest type map, primary forest all but stops at the park boundary."
+  - "ParkGeo ran the open 10 m map ForTy 2020 over two national parks. Primary forest covers 64.5% of Jirisan in Korea and 48.1% of Valle Nuevo in the Dominican Republic, and only 8.4% and 6.0% of the first kilometre outside them. The map has known limits, so the gap should be read with care."
+socialCredit: "Data: Forest Typology (ForTy) 2020 v1, Neumann et al. 2026, CC BY 4.0. Park boundaries: Protected Planet"
+socialTags: "#remotesensing #forestmonitoring #protectedareas #nationalparks #primaryforest #earthobservation #GIS #QGIS #conservationtech #opendata #Jirisan #ValleNuevo"
 ---
 
 A global map released by Google in October sorts every forest on Earth into types, from primary forest to timber plantation. Applied to two national parks on opposite sides of the world, it shows the same pattern in both: primary forest fills much of the park and almost none of the land just outside.

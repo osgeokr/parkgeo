@@ -8,4 +8,14 @@
   <li><a href="https://x.com/intent/post?url={{ $u | urlquery }}&amp;text={{ $t | urlquery }}" target="_blank" rel="noopener">X</a></li>
   <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ $u | urlquery }}" target="_blank" rel="noopener">Facebook</a></li>
   <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $u | urlquery }}" target="_blank" rel="noopener">LinkedIn</a></li>
+  {{- /* Instagram has no share link for web pages. The button hands over the
+         article's news card and a ready caption instead. */ -}}
+  {{- with .Params.socialImage }}
+  {{- $parts := slice -}}
+  {{- range $.Params.socialText }}{{ $parts = $parts | append . }}{{ end -}}
+  {{- $parts = $parts | append (printf "Read it at %s" $u) -}}
+  {{- with $.Params.socialCredit }}{{ $parts = $parts | append . }}{{ end -}}
+  {{- with $.Params.socialTags }}{{ $parts = $parts | append . }}{{ end }}
+  <li><button type="button" class="ig-share" data-img="{{ . | relURL }}" data-file="parkgeo-{{ $.File.ContentBaseName }}.jpg" data-caption="{{ delimit $parts "\n\n" }}" data-done="{{ T "shareIgDone" }}">Instagram</button></li>
+  {{- end }}
 </ul>

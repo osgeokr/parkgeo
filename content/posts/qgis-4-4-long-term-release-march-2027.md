@@ -10,6 +10,12 @@ imageFit: "contain"   # chart image: show whole, do not crop
 imageAlt: "Timeline of QGIS 3.44 and QGIS 4.0 to 4.6 from mid 2025 to mid 2027, with the four target dates announced for the first QGIS 4 long-term release"
 imageCaption: "QGIS versions and their support status, with the target dates announced so far for the first QGIS 4 long-term release. Dates after 6 December 2026 are plans."
 imageCredit: "Chart: ParkGeo. Sources: QGIS road map, QGIS.org blog and changelogs"
+socialImage: "/images/social/qgis-4-4-long-term-release-march-2027.jpg"
+socialText:
+  - "QGIS 4.4 is out, but QGIS 3 stays the long-term release until March 2027."
+  - "The first long-term release of QGIS 4 has moved three times and is now set for 26 March 2027. Until then QGIS 3.44 remains the long-term release, and QGIS 4.4, released on 20 November 2026, is the candidate. For offices that rely on QGIS, the months until then are a window to test, not to switch."
+socialCredit: "Sources: QGIS road map, QGIS.org blog and changelogs. Later dates are plans and may change."
+socialTags: "#QGIS #QGIS4 #opensource #GIS #FOSS4G #OSGeo #geospatial #mapping #protectedareas #conservationtech #opensourcegis #spatialdata"
 ---
 
 QGIS 4.4 was released on 20 November, three weeks behind schedule. It is the version meant to become the first long-term release of QGIS 4, but it does not hold that status yet.

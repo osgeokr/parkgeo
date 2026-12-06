@@ -99,6 +99,17 @@
 </footer>
 <script>
 document.addEventListener("click",function(e){if(e.target.closest(".print-link")){window.print();return}var b=e.target.closest(".copy-link");if(!b)return;var t=b.textContent;navigator.clipboard.writeText(b.dataset.url).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},1600)})});
+/* Instagram: no web share link exists, so hand over the news card and the caption.
+   Phones get the system share sheet with the image; other devices get a download.
+   The caption is copied to the clipboard in both cases. */
+(function(){var b=document.querySelector(".ig-share");if(!b)return;var file=null;
+fetch(b.dataset.img).then(function(r){return r.blob()}).then(function(x){try{file=new File([x],b.dataset.file,{type:"image/jpeg"})}catch(_){}}).catch(function(){});
+b.addEventListener("click",function(){var t=b.textContent,cap=b.dataset.caption;
+function done(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2600)}
+if(navigator.clipboard)navigator.clipboard.writeText(cap).catch(function(){});
+var touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(done).catch(function(){});return}
+var a=document.createElement("a");a.href=b.dataset.img;a.download=b.dataset.file;document.body.appendChild(a);a.click();a.remove();done()})})();
 </script>
 </body>
 </html>

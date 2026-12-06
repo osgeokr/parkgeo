@@ -10,6 +10,13 @@ imageFit: "contain"   # figure with labels: show whole, do not crop
 imageAlt: "The same camera trap photo of two Thomson's gazelles and a zebra shown twice: labelled by species without a country code, and labelled only as bovidae family and equidae family with the country code for South Korea"
 imageCaption: "SpeciesNet's labels for one photo from the Serengeti, without a country code and with the code for South Korea, where neither species lives."
 imageCredit: "Figure: ParkGeo. Photo: Snapshot Serengeti, from the SpeciesNet test images (CDLA-Permissive-1.0)"
+socialImage: "/images/social/speciesnet-camera-trap-ai-laptop-test.jpg"
+socialText:
+  - "One country code changes what Google's wildlife AI will name."
+  - "ParkGeo ran SpeciesNet, Google's free camera trap model, on an ordinary laptop: 12 test photos in 53 seconds, no GPU. With no country given, it named a Thomson's gazelle and a plains zebra. Told the same photo came from South Korea, it dropped both species and answered \"bovidae family\" and \"equidae family\"."
+  - "The country code works as a filter: it removes species that do not live there. It protects against lookalikes from another continent, and it also erases correct answers if the code is wrong."
+socialCredit: "Photo: Snapshot Serengeti (CDLA-Permissive-1.0)"
+socialTags: "#cameratrap #cameratrapping #wildlifemonitoring #conservationtech #protectedareas #nationalparks #SpeciesNet #MegaDetector #AIforconservation #opensource #wildlifeconservation #biodiversity"
 ---
 
 SpeciesNet, the model Google released to identify animals in camera trap photos, can be installed with one command and run on an ordinary laptop with no graphics card.

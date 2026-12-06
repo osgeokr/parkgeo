@@ -1,0 +1,11 @@
+date,latest,long_term,note,source
+2025-06-20,3.44.0,,QGIS 3.44 released; last version of the 3.x series,https://changelog.qgis.org/en/qgis/version/3.44
+2026-03-06,4.0.0,3.44,QGIS 4.0 released; first version built on Qt6,https://qgis.org/project/visual-changelogs/visualchangelog40/
+2026-07-03,4.2.0,3.44,QGIS 4.2 released,https://www.qgis.org/project/visual-changelogs/visualchangelog42/
+2026-10-03,,,QGIS 4.2 will not be the long-term release; 4.4.4 anticipated on 2027-03-05,https://blog.qgis.org/2026/10/03/release-schedule-changes-for-next-qgis-ltr/
+2026-10-30,,,Original date for 4.4.0; not released,https://blog.qgis.org/2026/11/04/where-is-qgis-4.4.0/
+2026-11-20,4.4.0,3.44.16,QGIS 4.4 released as long-term release candidate,https://qgis.org/project/visual-changelogs/visualchangelog44/
+2026-12-18,4.4.1,3.44.17,planned,https://www.qgis.org/resources/roadmap/
+2027-01-15,4.4.2,3.44.18,planned,https://www.qgis.org/resources/roadmap/
+2027-02-12,4.4.3,3.44.19,planned; last 3.44 point release,https://www.qgis.org/resources/roadmap/
+2027-03-26,4.6.0,4.4.4,planned; 4.4 replaces 3.44 as the long-term release,https://www.qgis.org/resources/roadmap/

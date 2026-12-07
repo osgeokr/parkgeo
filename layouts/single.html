@@ -13,12 +13,12 @@
     {{- with .Params.summary }}<p class="dek">{{ . }}</p>{{ end }}
     {{- if $isPost }}
     {{- if $updated }}
-    <p class="stamp">{{ T "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Lastmod | time.Format ":date_long" }}</time></p>
+    <p class="stamp">{{ T "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Lastmod.Format "January 2, 2006, 3:04 PM" }} (UTC{{ .Lastmod.Format "-07:00" }})</time></p>
     {{- end }}
     <p class="meta">
       {{ T "by" }} {{ partial "byline.html" . }}
       <span aria-hidden="true">/</span>
-      {{ T "published" }} <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format ":date_long" }}</time>
+      {{ T "published" }} <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006, 3:04 PM" }} (UTC{{ .Date.Format "-07:00" }})</time>
     </p>
     {{- end }}
   </header>

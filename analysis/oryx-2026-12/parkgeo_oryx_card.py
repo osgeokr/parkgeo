@@ -2,7 +2,7 @@
 
 Usage: python parkgeo_oryx_card.py <project dir>
 
-Reads the same inputs as parkgeo_oryx_figures.py and writes figures/arabian-oryx-range-protected-areas.jpg.
+Reads the same inputs as parkgeo_oryx_figures.py (including the photo in data/photo/) and writes figures/arabian-oryx-range-protected-areas.jpg.
 The IUCN range polygons are only drawn, never written out.
 """
 import base64, io, sys
@@ -29,7 +29,7 @@ YLIM = (-1_225_000, 1_415_000)
 half = (YLIM[1] - YLIM[0]) * MAP_W / MAP_H / 2
 XLIM = (-70_000 - half, -70_000 + half)
 COUNTRY_LABELS = {"SAUDI ARABIA": (44.0, 25.4), "OMAN": (56.9, 21.3), "YEMEN": (47.3, 15.6), "IRAQ": (43.4, 32.9),
-                  "IRAN": (56.5, 30.5), "EGYPT": (30.0, 26.5), "SUDAN": (32.0, 18.5), "SYRIA": (38.6, 35.0)}
+                  "IRAN": (59.6, 27.2), "EGYPT": (30.0, 26.5), "SUDAN": (32.0, 18.5), "SYRIA": (38.6, 35.0)}
 
 sites = pd.read_csv(ROOT / "results" / "oryx_sites_protection.csv", encoding="utf-8-sig")
 rng = gpd.read_file(next((ROOT / "data" / "iucn" / "extracted").glob("*.gpkg"))).to_crs(PROJ)
@@ -76,6 +76,14 @@ def map_png():
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def photo_jpg(width=520):
+    im = Image.open(ROOT / "data" / "photo" / "Arabian_oryx_Charles_J_Sharp.jpg").convert("RGB")
+    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=90)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
 def font_faces():
     spec = [("Space Grotesk", 700, "space-grotesk-latin-700-normal.woff2"),
             ("JetBrains Mono", 500, "jetbrains-mono-latin-500-normal.woff2"),
@@ -107,6 +115,8 @@ h1{{font:700 59px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-
 .map{{margin-top:24px;position:relative}}
 .map img{{display:block}}
 .legend{{position:absolute;left:12px;bottom:12px;background:#fff;padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-size:17px;box-shadow:0 1px 5px rgba(12,42,32,.22)}}
+.photo{{position:absolute;top:12px;right:12px;background:#fff;padding:5px;box-shadow:0 1px 6px rgba(12,42,32,.28)}}
+.photo img{{width:240px;height:207px}}
 .sw{{display:inline-block;width:17px;height:17px;border-radius:3px;margin-right:8px;vertical-align:-2px}}
 .sw.pa{{background:{PA_FILL};border:1px solid {PA_EDGE}}}
 .sw.ring{{background:none;border:2.5px solid {INK};border-radius:50%}}
@@ -119,9 +129,9 @@ h1{{font:700 59px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-
 .arr{{font:700 30px/1 {FONT};color:{GREEN}}}
 .say{{font-size:27px;line-height:1.38;margin-top:20px}}
 .say b{{background:#e3f3ea;padding:1px 6px}}
-.foot{{margin-top:auto;border-top:2px solid {GRID};padding:15px 0 22px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}}
+.foot{{margin-top:auto;border-top:2px solid {GRID};padding:12px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:20px}}
 .cta{{font:700 19px/1 "JetBrains Mono",monospace;letter-spacing:0.08em;white-space:nowrap}}
-.cred{{font-size:14.5px;color:{MUTED};text-align:right}}
+.cred{{font-size:14.5px;line-height:1.4;color:{MUTED};text-align:right}}
 </style>
 <div class="bar"><div><div class="logo"><span class="logo-word">parkgeo</span><span class="logo-cursor"></span></div>
 <div class="logo-sub"><span class="gt">&gt;</span> protected area <b>tech news</b></div></div><div class="site">parkgeo.org</div></div>
@@ -129,6 +139,7 @@ h1{{font:700 59px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-
 <div class="meta"><i></i>DATA &amp; REMOTE SENSING<span>DECEMBER 9, 2026</span></div>
 <h1>The Arabian oryx is back in the wild, on 1% of its former range</h1>
 <div class="map"><img src="{map_png()}" width="{MAP_W}" height="{MAP_H}" alt="">
+  <div class="photo"><img src="{photo_jpg()}" alt=""></div>
   <div class="legend"><span><i class="sw" style="background:{GREEN}"></i>Current range</span>
   <span><i class="sw" style="background:{SAND}"></i>Former range</span>
   <span><i class="sw pa"></i>Protected areas</span></div></div>
@@ -139,7 +150,7 @@ h1{{font:700 59px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-
 </div>
 <div class="say">Every wild herd lives in one of seven sites. <b>{"Six" if n_full == 6 else n_full} of them lie entirely inside protected areas.</b></div>
 <div class="foot"><div class="cta">READ THE ANALYSIS AT PARKGEO.ORG</div>
-<div class="cred">Data: IUCN Red List 2026-2; Protected Planet, WDPCA December 2026</div></div>
+<div class="cred">Data: IUCN Red List 2026-2; Protected Planet, WDPCA December 2026<br>Photo: Charles J. Sharp, Wikimedia Commons (CC BY-SA 3.0)</div></div>
 </div>'''
 
 src = OUT / "_card.html"

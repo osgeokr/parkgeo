@@ -14,7 +14,7 @@ socialImage: "/images/social/arabian-oryx-range-protected-areas.jpg"
 socialText:
   - "The Arabian oryx has recovered on 1% of its former range, nearly all of it inside protected areas."
   - "IUCN moved the Arabian oryx from Vulnerable to Near Threatened this month. ParkGeo overlaid its Red List range on protected area boundaries: the animal lives in seven sites covering 25,825 km², about 1% of its former range, and 98% of that lies inside protected areas."
-socialCredit: "Data: IUCN Red List of Threatened Species 2026-2; Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026"
+socialCredit: "Data: IUCN Red List of Threatened Species 2026-2; Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026. Photo: Charles J. Sharp, Wikimedia Commons, CC BY-SA 3.0"
 socialTags: "#ArabianOryx #IUCNRedList #protectedareas #ProtectedPlanet #reintroduction #conservation #biodiversity #GIS #GeoPandas #opendata #conservationtech #wildlife"
 ---
 

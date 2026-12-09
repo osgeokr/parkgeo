@@ -17,8 +17,13 @@
 <meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="en_US">
 {{- with .Params.image }}
-<meta property="og:image" content="{{ . | absURL }}">
-{{- $f := printf "static/%s" (strings.TrimPrefix "/" .) }}
+{{- /* Messaging apps such as WhatsApp skip preview images over about 300 KB,
+     so a light JPEG copy in /images/og/ is used for sharing when it exists. */}}
+{{- $og := . }}
+{{- $light := printf "/images/og/%s.jpg" (path.BaseName .) }}
+{{- if fileExists (printf "static%s" $light) }}{{ $og = $light }}{{ end }}
+<meta property="og:image" content="{{ $og | absURL }}">
+{{- $f := printf "static/%s" (strings.TrimPrefix "/" $og) }}
 {{- if fileExists $f }}{{ with imageConfig $f }}
 <meta property="og:image:width" content="{{ .Width }}">
 <meta property="og:image:height" content="{{ .Height }}">

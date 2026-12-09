@@ -5,16 +5,16 @@ date: 2026-12-09T18:35:00-04:00
 categories: ["opensource"]
 summary: "The open-source satellite image processing toolbox released version 10.0.0 on 3 December, its first release since March 2025. It reads two more kinds of satellite data and two more compression formats. The breaking changes fall on developers, not on people who run it from QGIS."
 author: "Byeong-Hyeok Yu"
-image: "/images/2026/12/otb-10-release-summary.png"
+image: "/images/2026/12/otb-10-release-summary.jpg"
 imageFit: "contain"   # chart image: show whole, do not crop
-imageAlt: "Summary of Orfeo ToolBox 10.0.0 with the project logo: support for NISAR and Pléiades Neo data, LERC and ZSTD compression, breaking changes for developers in C++20, ITK 5 and CMake files, above a timeline from OTB 9.1.1 in March 2025 to OTB 10.0.0 in December 2026"
-imageCaption: "The changes listed in the Orfeo ToolBox 10.0.0 release announcement, and the time since the previous release."
-imageCredit: "Chart: ParkGeo. Sources: OTB release announcements (OSGeo, OTB forum). Logo: Orfeo ToolBox"
+imageAlt: "Summary of Orfeo ToolBox 10.0.0 with the project logo and a NISAR radar image of Mount Desert Island, Maine: support for NISAR and Pléiades Neo data, LERC and ZSTD compression, breaking changes for developers in C++20, ITK 5 and CMake files, above a timeline from OTB 9.1.1 in March 2025 to OTB 10.0.0 in December 2026"
+imageCaption: "The changes listed in the Orfeo ToolBox 10.0.0 release announcement, and the time since the previous release. The radar image is one of the first from NISAR, a satellite whose data OTB can now read."
+imageCredit: "Chart: ParkGeo. Sources: OTB release announcements (OSGeo, OTB forum). Image: NASA/JPL-Caltech. Logo: Orfeo ToolBox"
 socialImage: "/images/social/orfeo-toolbox-10-nisar-pleiades-neo.jpg"
 socialText:
   - "Orfeo ToolBox 10 adds NISAR and Pléiades Neo support after a 20-month gap."
   - "The open-source satellite image processing toolbox released version 10.0.0 on 3 December 2026, its first release since March 2025. It reads NISAR and Pléiades Neo data and handles LERC and ZSTD compression. The breaking changes fall on developers, not on people who run it from QGIS."
-socialCredit: "Sources: OTB release announcements (OSGeo, OTB forum). Logo: Orfeo ToolBox."
+socialCredit: "Sources: OTB release announcements (OSGeo, OTB forum). Image: NASA/JPL-Caltech. Logo: Orfeo ToolBox."
 socialTags: "#OrfeoToolBox #OTB #NISAR #PleiadesNeo #remotesensing #opensource #QGIS #OSGeo #FOSS4G #SAR #protectedareas #conservationtech"
 ---
 
@@ -36,7 +36,7 @@ It has no window of its own. OTB dropped its graphical programs, Monteverdi and 
 
 The release announcement lists four additions that users will notice.
 
-- **NISAR data.** NISAR is the radar satellite built by NASA and the Indian space agency ISRO, launched in July 2025. It carries a long-wavelength radar, which passes through leaves and thin cloud better than the shorter wavelength of Sentinel-1.
+- **NISAR data.** NISAR is the radar satellite built by NASA and the Indian space agency ISRO, launched in July 2025. It carries a long-wavelength radar, which passes through leaves and cloud better than the shorter wavelength of Sentinel-1. The image at the top of this article is one of its first, taken on 21 August 2025 over Mount Desert Island in Maine, the home of Acadia National Park. Forest shows as green, bare ground and buildings as magenta.
 - **Pléiades Neo data.** The announcement calls it PNEO. Pléiades Neo is a commercial constellation of very high resolution optical satellites operated by Airbus.
 - **LERC compression.** A format for storing raster data in less space.
 - **ZSTD compression.** A fast, lossless compression method now common in GeoTIFF files.
@@ -85,6 +85,7 @@ A release candidate was published on 18 September, so the final version follows 
 - Orfeo ToolBox forum (18 September 2026). [Release 10.0.0-rc1](https://forum.orfeo-toolbox.org/t/release-10-0-0-rc1/3446).
 - Orfeo ToolBox. [Project website and downloads](https://www.orfeo-toolbox.org/), read on 9 December 2026.
 - Orfeo ToolBox. [CookBook for version 10.0](https://www.orfeo-toolbox.org/CookBook-10.0/).
+- NASA (25 September 2025). [NASA-ISRO satellite sends first radar images of Earth's surface](https://www.nasa.gov/news-release/nasa-isro-satellite-sends-first-radar-images-of-earths-surface/). Image: [PIA26616](https://www.jpl.nasa.gov/images/pia26616-nasa-isro-radar-satellite-captures-first-image-of-mount-desert-island/), NASA/JPL-Caltech.
 - Zenodo (3 December 2026). [Orfeo ToolBox 10.0.0, source archive](https://zenodo.org/records/24787805).
 - OSGeo (25 March 2025). [OTB 9.1.1 is out](https://osgeo.org/foundation-news/otb-9-1-1-is-out).
-- Tables behind the chart: [github.com/osgeokr/parkgeo](https://github.com/osgeokr/parkgeo/tree/main/analysis/otb-10-2026-12)
+- Tables and code behind the chart: [github.com/osgeokr/parkgeo](https://github.com/osgeokr/parkgeo/tree/main/analysis/otb-10-2026-12)

@@ -1,0 +1,8 @@
+group,item,note
+New data support,NISAR,NASA-ISRO radar satellite
+New data support,Pléiades Neo (PNEO),very high resolution optical imagery
+New compression,LERC,compression and decompression
+New compression,ZSTD,compression and decompression
+Breaking for developers,C++20,language standard
+Breaking for developers,ITK 5,image processing library underneath OTB
+Breaking for developers,CMake files,remote modules affected; migration guide to come

@@ -5,10 +5,12 @@ Data and code behind [The Arabian oryx has recovered on 1% of its former range, 
 - `oryx_range_protected_areas.ipynb`: the analysis (read the Red List range, read and filter WDPCA protected areas, overlap by site, share of the former range that is protected). Notes inside are in Korean.
 - `results/`: result tables (CSV): one row per range site, the protected areas each site overlaps, and the headline numbers.
 - `parkgeo_oryx_figures.py`: draws the article figure from the data and `results/`.
-- `figures/`: the figure as published.
+- `parkgeo_oryx_card.py`: draws the Instagram news card.
+- `figures/`: the figure and the card as published.
 
 ```
 python parkgeo_oryx_figures.py .
+python parkgeo_oryx_card.py .
 ```
 
 The input data is not included.

@@ -10,6 +10,7 @@ imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Map of the Arabian Peninsula with the former range of the Arabian oryx, its seven current range sites and protected areas, beside a photo of an oryx and its Red List category moving from Vulnerable to Near Threatened"
 imageCaption: "Current and former range of the Arabian oryx on the IUCN Red List, with protected areas in the 12 states the range touches."
 imageCredit: "Map: ParkGeo. Data: IUCN Red List 2026-2; Protected Planet, WDPCA December 2026. Photo: Charles J. Sharp, CC BY-SA 3.0"
+socialImage: "/images/social/arabian-oryx-range-protected-areas.jpg"
 socialText:
   - "The Arabian oryx has recovered on 1% of its former range, nearly all of it inside protected areas."
   - "IUCN moved the Arabian oryx from Vulnerable to Near Threatened this month. ParkGeo overlaid its Red List range on protected area boundaries: the animal lives in seven sites covering 25,825 km², about 1% of its former range, and 98% of that lies inside protected areas."

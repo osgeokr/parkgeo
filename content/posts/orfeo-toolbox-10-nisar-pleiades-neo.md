@@ -3,7 +3,7 @@ title: "Orfeo ToolBox 10 adds NISAR and Pléiades Neo support after a 20-month g
 slug: "orfeo-toolbox-10-nisar-pleiades-neo"
 date: 2026-12-09T18:35:00-04:00
 categories: ["opensource"]
-summary: "The open-source satellite image processing toolbox released version 10.0.0 on 3 December, its first release since March 2025. It reads two more kinds of satellite data and two more compression formats. The breaking changes fall on developers, not on people who run it from QGIS."
+summary: "The open-source satellite image processing toolbox released version 10.0.0 on 3 December, its first stable release since March 2025. It reads two more kinds of satellite data and two more compression formats. The breaking changes fall on developers, not on people who run it from QGIS."
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/otb-10-release-summary.jpg"
 imageFit: "contain"   # chart image: show whole, do not crop
@@ -13,12 +13,12 @@ imageCredit: "Chart: ParkGeo. Sources: OTB release announcements (OSGeo, OTB for
 socialImage: "/images/social/orfeo-toolbox-10-nisar-pleiades-neo.jpg"
 socialText:
   - "Orfeo ToolBox 10 adds NISAR and Pléiades Neo support after a 20-month gap."
-  - "The open-source satellite image processing toolbox released version 10.0.0 on 3 December 2026, its first release since March 2025. It reads NISAR and Pléiades Neo data and handles LERC and ZSTD compression. The breaking changes fall on developers, not on people who run it from QGIS."
+  - "The open-source satellite image processing toolbox released version 10.0.0 on 3 December 2026, its first stable release since March 2025. It reads NISAR and Pléiades Neo data and handles LERC and ZSTD compression. The breaking changes fall on developers, not on people who run it from QGIS."
 socialCredit: "Sources: OTB release announcements (OSGeo, OTB forum). Image: NASA/JPL-Caltech. Logo: Orfeo ToolBox."
 socialTags: "#OrfeoToolBox #OTB #NISAR #PleiadesNeo #remotesensing #opensource #QGIS #OSGeo #FOSS4G #SAR #protectedareas #conservationtech"
 ---
 
-Orfeo ToolBox, the open-source software for processing satellite images, released version 10.0.0 on 3 December. It is the project's first release since version 9.1.1 on 25 March 2025, more than 20 months earlier.
+Orfeo ToolBox, the open-source software for processing satellite images, released version 10.0.0 on 3 December. It is the project's first stable release since version 9.1.1 on 25 March 2025, more than 20 months earlier. The announcement does not say why the interval was so long.
 
 The new version reads data from two more sources, NISAR and Pléiades Neo, and handles two more compression formats. Its breaking changes are in how the software is built, which matters to developers more than to people who use it for mapping.
 

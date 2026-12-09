@@ -156,7 +156,7 @@ h1{{font:700 34px/1.15 {FONT};letter-spacing:-0.01em}}
 </div>
 <div class="tl">
   <div class="axis"></div>{ticks}
-  <div class="gap"><span>{gap_months} months without a release</span></div>
+  <div class="gap"><span>{gap_months} months between stable releases</span></div>
   <div class="pt l" style="left:{x(PREV):.3f}%"><div><b>OTB 9.1.1</b>{fmt(PREV)}</div><i></i></div>
   <div class="pt rc r" style="left:{x(RC):.3f}%"><div><b>10.0.0-rc1</b>{fmt(RC)}</div><i></i></div>
   <div class="pt new l" style="left:{x(NEW):.3f}%"><div><b>OTB 10.0.0</b>{fmt(NEW)}</div><i></i></div>
@@ -214,7 +214,7 @@ h1{{font:700 59px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-
 <div class="meta"><i></i>OPEN-SOURCE TOOLS<span>DECEMBER 9, 2026</span></div>
 <h1>Orfeo ToolBox 10 adds NISAR and Pléiades Neo support</h1>
 <div class="ver"><div class="n"><img src="{OTB_LOGO}" alt="">10.0.0</div>
-  <div class="d"><b>{fmt(NEW).upper()}</b>first release in {gap_months} months</div></div>
+  <div class="d"><b>{fmt(NEW).upper()}</b>first stable release in {gap_months} months</div></div>
 <div class="pic"><img src="{jpg_uri(NISAR, 1400)}" alt="">
   <span>NISAR radar image, Maine, 21 August 2025. Green is forest.</span></div>
 <div class="rows">{rows}</div>

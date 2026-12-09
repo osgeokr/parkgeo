@@ -61,6 +61,13 @@ def map_png():
     for _, s in extant.iterrows():
         c = s.geometry.representative_point()
         ax.scatter([c.x], [c.y], s=900, facecolors="none", edgecolors=INK, linewidths=1.6, zorder=5)
+    # a line from the photo (top right corner of the map, see .photo in the CSS) to the place it was taken
+    shot = extant[extant["dist_comm"].str.startswith("Dubai Desert")].geometry.iloc[0].representative_point()
+    px, py = 800, 229   # a point on the bottom edge of the photo box, in map pixels
+    tx = XLIM[0] + px / MAP_W * (XLIM[1] - XLIM[0])
+    ty = YLIM[1] - py / MAP_H * (YLIM[1] - YLIM[0])
+    ax.plot([shot.x, tx], [shot.y, ty], color=INK, linewidth=1.6, zorder=6, solid_capstyle="round")
+    ax.scatter([shot.x], [shot.y], s=28, color=INK, zorder=7)
     for name, (lon, lat) in COUNTRY_LABELS.items():
         p = gpd.GeoSeries.from_xy([lon], [lat], crs=4326).to_crs(PROJ).iloc[0]
         under = LAND if name in ("IRAN", "EGYPT", "SUDAN") else SAND

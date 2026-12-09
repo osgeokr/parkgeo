@@ -3,7 +3,7 @@
 Usage: python parkgeo_otb_figures.py <fonts dir> <out dir>
 
 Writes two files to <out dir>:
-  otb-10-release-summary.jpg             article figure, 1600 x 900 (saved at 2x)
+  otb-10-nisar-summary.jpg             article figure, 1600 x 900 (saved at 2x)
   orfeo-toolbox-10-nisar-pleiades-neo.jpg  Instagram news card, 1080 x 1350
 
 Everything listed comes from the OTB release announcements in otb_releases.csv and
@@ -164,7 +164,7 @@ h1{{font:700 34px/1.15 {FONT};letter-spacing:-0.01em}}
 <div class="foot"><div class="src">Sources: OTB release announcements (OSGeo, OTB forum), read on 9 December 2026. Logo: Orfeo ToolBox.</div>{LOGO}</div>"""
 
 png = shoot(hero, "hero", 1600, 900, 2)
-name = "otb-10-release-summary"
+name = "otb-10-nisar-summary"
 Image.open(png).convert("RGB").save(OUT / f"{name}.jpg", quality=88, optimize=True, progressive=True)
 png.unlink()
 print(name, "ok")

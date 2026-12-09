@@ -5,7 +5,7 @@ date: 2026-12-09T18:35:00-04:00
 categories: ["opensource"]
 summary: "The open-source satellite image processing toolbox released version 10.0.0 on 3 December, its first stable release since March 2025. It reads two more kinds of satellite data and two more compression formats. The breaking changes fall on developers, not on people who run it from QGIS."
 author: "Byeong-Hyeok Yu"
-image: "/images/2026/12/otb-10-release-summary.jpg"
+image: "/images/2026/12/otb-10-nisar-summary.jpg"
 imageFit: "contain"   # chart image: show whole, do not crop
 imageAlt: "Summary of Orfeo ToolBox 10.0.0 with the project logo and a NISAR radar image of Mount Desert Island, Maine: support for NISAR and Pléiades Neo data, LERC and ZSTD compression, breaking changes for developers in C++20, ITK 5 and CMake files, above a timeline from OTB 9.1.1 in March 2025 to OTB 10.0.0 in December 2026"
 imageCaption: "The changes listed in the Orfeo ToolBox 10.0.0 release announcement, and the time since the previous release. The radar image is one of the first from NISAR, a satellite whose data OTB can now read."

@@ -51,6 +51,9 @@ def font_faces():
     return css
 
 
+OTB_LOGO = "data:image/png;base64," + base64.b64encode((HERE / "logo" / "otb-logo.png").read_bytes()).decode()
+
+
 def shoot(html, name, w, h, scale):
     src = OUT / f"_{name}.html"
     src.write_text(html, encoding="utf-8")
@@ -97,7 +100,8 @@ hero = f'''<!doctype html><meta charset="utf-8"><style>{font_faces()}
 body{{font-family:{FONT};color:{INK};background:#fff;width:1600px;height:900px;padding:30px 44px 26px;display:flex;flex-direction:column}}
 h1{{font:700 34px/1.15 {FONT};letter-spacing:-0.01em}}
 .sub{{font-size:17px;color:{MUTED};margin-top:5px}}
-.top{{border-bottom:2px solid {INK};padding-bottom:14px}}
+.top{{border-bottom:2px solid {INK};padding-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end}}
+.top img{{height:92px;margin:-8px 4px -2px 0}}
 .cols{{display:flex;gap:30px;margin-top:30px}}
 .col{{flex:1;border-top:6px solid var(--c);padding-top:14px}}
 .col h2{{font:700 26px/1.2 {FONT};color:var(--c)}}
@@ -128,8 +132,9 @@ h1{{font:700 34px/1.15 {FONT};letter-spacing:-0.01em}}
 .logo-sub .gt{{color:#18794e}}
 .logo-sub b{{font-weight:700;background:#0c2a20;color:#3ddc84;padding:1px 6px}}
 </style>
-<div class="top"><h1>What changes in Orfeo ToolBox 10.0.0</h1>
+<div class="top"><div><h1>What changes in Orfeo ToolBox 10.0.0</h1>
 <div class="sub">The changes listed in the release announcement of {fmt(NEW)}, and the gap since the previous release.</div></div>
+<img src="{OTB_LOGO}" alt=""></div>
 <div class="cols">{cols}</div>
 <div class="tl"><h3>Releases</h3>
   <div class="axis"></div>{ticks}
@@ -138,7 +143,7 @@ h1{{font:700 34px/1.15 {FONT};letter-spacing:-0.01em}}
   <div class="pt rc r" style="left:{x(RC):.3f}%"><div><b>10.0.0-rc1</b>{fmt(RC)}</div><i></i></div>
   <div class="pt new l" style="left:{x(NEW):.3f}%"><div><b>OTB 10.0.0</b>{fmt(NEW)}</div><i></i></div>
 </div>
-<div class="foot"><div class="src">Sources: OTB release announcements (OSGeo, OTB forum), read on 9 December 2026.</div>{LOGO}</div>'''
+<div class="foot"><div class="src">Sources: OTB release announcements (OSGeo, OTB forum), read on 9 December 2026. Logo: Orfeo ToolBox.</div>{LOGO}</div>'''
 
 png = shoot(hero, "hero", 1600, 900, 2)
 name = "otb-10-release-summary"
@@ -171,8 +176,9 @@ body{{width:1080px;height:1350px;font-family:{FONT};color:{INK};background:#fff;
 .meta span{{color:{MUTED};font-weight:500}}
 h1{{font:700 62px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-top:24px}}
 .ver{{margin-top:40px;background:{INK};color:#fff;padding:30px 36px;display:flex;align-items:center;justify-content:space-between}}
-.ver .n{{font:700 120px/0.9 "Space Grotesk",sans-serif;letter-spacing:-0.04em}}
-.ver .n small{{font-size:44px;color:#3ddc84;letter-spacing:0;margin-right:14px}}
+.ver .n{{font:700 104px/0.9 "Space Grotesk",sans-serif;letter-spacing:-0.04em}}
+.ver .n{{display:flex;align-items:center;gap:26px}}
+.ver .n img{{height:112px;background:#fff;border-radius:14px;padding:10px 12px}}
 .ver .d{{text-align:right;font-size:23px;line-height:1.4;color:#cfe3d9}}
 .ver .d b{{display:block;font:700 27px/1.3 "JetBrains Mono",monospace;color:#3ddc84}}
 .rows{{margin-top:44px}}
@@ -190,12 +196,12 @@ h1{{font:700 62px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-
 <div class="body">
 <div class="meta"><i></i>OPEN-SOURCE TOOLS<span>DECEMBER 9, 2026</span></div>
 <h1>Orfeo ToolBox 10 adds NISAR and Pléiades Neo support</h1>
-<div class="ver"><div class="n"><small>OTB</small>10.0.0</div>
+<div class="ver"><div class="n"><img src="{OTB_LOGO}" alt="">10.0.0</div>
   <div class="d"><b>{fmt(NEW).upper()}</b>first release in {gap_months} months</div></div>
 <div class="rows">{rows}</div>
 <div class="say">Free, open-source software for processing satellite images. <b>It runs from QGIS, Python or the command line.</b></div>
 <div class="foot"><div class="cta">READ MORE AT PARKGEO.ORG</div>
-<div class="cred">Sources: OTB release announcements<br>(OSGeo, OTB forum)</div></div>
+<div class="cred">Sources: OTB release announcements (OSGeo, OTB forum)<br>Logo: Orfeo ToolBox</div></div>
 </div>'''
 
 png = shoot(card, "card", 1080, 1350, 1)

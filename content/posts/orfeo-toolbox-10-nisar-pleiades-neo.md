@@ -7,14 +7,14 @@ summary: "The open-source satellite image processing toolbox released version 10
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/otb-10-release-summary.png"
 imageFit: "contain"   # chart image: show whole, do not crop
-imageAlt: "Summary of Orfeo ToolBox 10.0.0: support for NISAR and Pléiades Neo data, LERC and ZSTD compression, breaking changes for developers in C++20, ITK 5 and CMake files, above a timeline from OTB 9.1.1 in March 2025 to OTB 10.0.0 in December 2026"
+imageAlt: "Summary of Orfeo ToolBox 10.0.0 with the project logo: support for NISAR and Pléiades Neo data, LERC and ZSTD compression, breaking changes for developers in C++20, ITK 5 and CMake files, above a timeline from OTB 9.1.1 in March 2025 to OTB 10.0.0 in December 2026"
 imageCaption: "The changes listed in the Orfeo ToolBox 10.0.0 release announcement, and the time since the previous release."
-imageCredit: "Chart: ParkGeo. Sources: OTB release announcements (OSGeo, OTB forum)"
+imageCredit: "Chart: ParkGeo. Sources: OTB release announcements (OSGeo, OTB forum). Logo: Orfeo ToolBox"
 socialImage: "/images/social/orfeo-toolbox-10-nisar-pleiades-neo.jpg"
 socialText:
   - "Orfeo ToolBox 10 adds NISAR and Pléiades Neo support after a 20-month gap."
   - "The open-source satellite image processing toolbox released version 10.0.0 on 3 December 2026, its first release since March 2025. It reads NISAR and Pléiades Neo data and handles LERC and ZSTD compression. The breaking changes fall on developers, not on people who run it from QGIS."
-socialCredit: "Sources: OTB release announcements (OSGeo, OTB forum)."
+socialCredit: "Sources: OTB release announcements (OSGeo, OTB forum). Logo: Orfeo ToolBox."
 socialTags: "#OrfeoToolBox #OTB #NISAR #PleiadesNeo #remotesensing #opensource #QGIS #OSGeo #FOSS4G #SAR #protectedareas #conservationtech"
 ---
 

@@ -1,0 +1,33 @@
+{{- /* Sitemap with image entries: each article lists its lead figure and the figures in its body,
+     so image search can find them without waiting for a page crawl. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{{- range where .Pages "Sitemap.Disable" "ne" true }}
+{{- if .Permalink }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ safeHTML (.Lastmod.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
+    {{- end }}
+    {{- with .Sitemap.ChangeFreq }}
+    <changefreq>{{ . }}</changefreq>
+    {{- end }}
+    {{- if ge .Sitemap.Priority 0.0 }}
+    <priority>{{ .Sitemap.Priority }}</priority>
+    {{- end }}
+    {{- if and (eq .Section "posts") .IsPage }}
+    {{- $imgs := slice }}
+    {{- with .Params.image }}{{ $imgs = $imgs | append (. | absURL) }}{{ end }}
+    {{- range findRESubmatch `<img[^>]+src="([^"]+)"` .Content }}
+    {{- $imgs = $imgs | append (index . 1 | absURL) }}
+    {{- end }}
+    {{- range uniq $imgs }}
+    <image:image>
+      <image:loc>{{ . }}</image:loc>
+    </image:image>
+    {{- end }}
+    {{- end }}
+  </url>
+{{- end }}
+{{- end }}
+</urlset>

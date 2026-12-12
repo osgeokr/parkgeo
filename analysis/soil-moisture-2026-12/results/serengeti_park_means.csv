@@ -1,0 +1,5 @@
+layer,date,fill_date,park_mean_percent,park_coverage_percent,park_share_from_fill_date_percent
+SSM,2026-03-05,2026-03-02,75.7,100.0,3.4
+SSM,2026-08-15,2026-08-12,21.4,99.3,4.7
+SWI100,2026-03-05,,50.3,100.0,0.0
+SWI100,2026-08-15,,37.6,100.0,0.0

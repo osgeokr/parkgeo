@@ -13,7 +13,7 @@ imageCredit: "Maps: ParkGeo. Data: Copernicus Land Monitoring Service; Protected
 socialImage: "/images/social/copernicus-soil-moisture-global-serengeti.jpg"
 socialText:
   - "Copernicus soil moisture maps now cover the world at 1 km."
-  - "Surface Soil Moisture v2 and Soil Water Index 1 km v3 used to stop at Europe's edge. They went global on 7 December, daily, with a record from January 2015. ParkGeo opened both over Serengeti National Park for a wet date and a dry date in 2026: the surface layer fell 54 points, the slowest layer of the index 13."
+  - "Surface Soil Moisture v2 and Soil Water Index 1 km v3 used to stop at Europe's edge. They went global on 7 December, daily, with a record from January 2015. ParkGeo opened both over Serengeti National Park for a wet date and a dry date in 2026, from the surface layer down through all eight layers of the index."
 socialCredit: "Data: European Union's Copernicus Land Monitoring Service, Surface Soil Moisture 1 km v2 and Soil Water Index 1 km v3; Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026"
 socialTags: "#Copernicus #soilmoisture #Sentinel1 #Serengeti #protectedareas #remotesensing #earthobservation #drought #opendata #GIS #conservationtech #nationalparks"
 ---

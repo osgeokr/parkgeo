@@ -3,12 +3,12 @@ title: "Copernicus soil moisture maps now cover the world at 1 km: a test on the
 slug: "copernicus-soil-moisture-global-serengeti"
 date: 2026-12-12T20:10:00-04:00
 categories: ["data"]
-summary: "Two Copernicus soil moisture products that used to stop at Europe's edge went global on 7 December. ParkGeo opened them over Serengeti National Park for one wet date and one dry date in 2026: the surface layer fell 54 points between the two, the slowest layer of the Soil Water Index 13."
+summary: "Two Copernicus soil moisture products that used to stop at Europe's edge went global on 7 December, at about 1 km, daily, with a record from January 2015. ParkGeo opened both over Serengeti National Park to see what they show, from the surface layer down through the eight layers of the Soil Water Index."
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/serengeti-soil-moisture-hero.png"
 imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Four maps of Serengeti National Park: Surface Soil Moisture and the Soil Water Index at T = 100 days, each on 5 March 2026 and 15 August 2026, coloured from brown (dry) to blue (saturated)"
-imageCaption: "Surface Soil Moisture and the slowest layer of the Soil Water Index over Serengeti National Park on a wet date and a dry date in 2026. Colours outside the park are paler."
+imageCaption: "The two products over Serengeti National Park on a wet date and a dry date in 2026: Surface Soil Moisture and the slowest layer of the Soil Water Index. Colours outside the park are paler."
 imageCredit: "Maps: ParkGeo. Data: Copernicus Land Monitoring Service; Protected Planet, WDPCA December 2026"
 socialImage: "/images/social/copernicus-soil-moisture-global-serengeti.jpg"
 socialText:
@@ -22,7 +22,7 @@ Two Copernicus soil moisture products that used to stop at the edge of Europe no
 
 The Copernicus Land Monitoring Service announced the change on 7 December. Surface Soil Moisture (SSM) version 2 and Soil Water Index (SWI) 1 km version 3 are free, updated daily, and come with a reprocessed record that starts in January 2015.
 
-ParkGeo opened both over Serengeti National Park in Tanzania, for one wet date and one dry date in 2026. Averaged over the park, the surface layer fell from 76% to 21%. The slowest layer of the index fell from 50% to 38%.
+Any park in the world can now be looked up. ParkGeo opened both products over Serengeti National Park in Tanzania, for one wet date and one dry date in 2026, to see what they show and how to read them.
 
 ## Two products, one for the surface and one for what lies below
 

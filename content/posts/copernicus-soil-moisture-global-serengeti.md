@@ -1,7 +1,7 @@
 ---
 title: "Copernicus soil moisture maps now cover the world at 1 km: a test on the Serengeti"
 slug: "copernicus-soil-moisture-global-serengeti"
-date: 2026-12-12T20:14:00-04:00
+date: 2026-12-12T20:10:00-04:00
 categories: ["data"]
 summary: "Two Copernicus soil moisture products that used to stop at Europe's edge went global on 7 December. ParkGeo opened them over Serengeti National Park for one wet date and one dry date in 2026: the surface layer fell 54 points between the two, the slowest layer of the Soil Water Index 13."
 author: "Byeong-Hyeok Yu"

@@ -4,12 +4,14 @@ Data and code behind [Copernicus soil moisture maps now cover the world at 1 km:
 
 - `parkgeo_soil_moisture_figures.py`: draws the lead figure (Surface Soil Moisture and Soil Water Index at T = 100 days, wet date and dry date) and writes `serengeti_park_means.csv`.
 - `parkgeo_soil_moisture_layers.py`: draws the layer figure (surface layer and all eight Soil Water Index layers) and writes `serengeti_layer_means.csv`. It also writes a landscape version that the article does not use.
+- `parkgeo_soil_moisture_card.py`: draws the Instagram news card.
 - `results/`: park averages (CSV).
-- `figures/`: the figures as published, and the Copernicus Browser screenshot used in the article.
+- `figures/`: the figures and the card as published, and the Copernicus Browser screenshot used in the article.
 
 ```
 python parkgeo_soil_moisture_figures.py <data dir> <boundary shp> ../oryx-2026-12/fonts figures
 python parkgeo_soil_moisture_layers.py <data dir> <boundary shp> ../oryx-2026-12/fonts figures
+python parkgeo_soil_moisture_card.py <data dir> <boundary shp> ../oryx-2026-12/fonts figures
 ```
 
 The input data is not included.

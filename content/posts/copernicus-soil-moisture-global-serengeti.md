@@ -1,7 +1,7 @@
 ---
 title: "Copernicus soil moisture maps now cover the world at 1 km: a test on the Serengeti"
 slug: "copernicus-soil-moisture-global-serengeti"
-date: 2026-12-12T19:50:00-04:00
+date: 2026-12-12T20:14:00-04:00
 categories: ["data"]
 summary: "Two Copernicus soil moisture products that used to stop at Europe's edge went global on 7 December. ParkGeo opened them over Serengeti National Park for one wet date and one dry date in 2026: the surface layer fell 54 points between the two, the slowest layer of the Soil Water Index 13."
 author: "Byeong-Hyeok Yu"
@@ -10,6 +10,12 @@ imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Four maps of Serengeti National Park: Surface Soil Moisture and the Soil Water Index at T = 100 days, each on 5 March 2026 and 15 August 2026, coloured from brown (dry) to blue (saturated)"
 imageCaption: "Surface Soil Moisture and the slowest layer of the Soil Water Index over Serengeti National Park on a wet date and a dry date in 2026. Colours outside the park are paler."
 imageCredit: "Maps: ParkGeo. Data: Copernicus Land Monitoring Service; Protected Planet, WDPCA December 2026"
+socialImage: "/images/social/copernicus-soil-moisture-global-serengeti.jpg"
+socialText:
+  - "Copernicus soil moisture maps now cover the world at 1 km."
+  - "Surface Soil Moisture v2 and Soil Water Index 1 km v3 used to stop at Europe's edge. They went global on 7 December, daily, with a record from January 2015. ParkGeo opened both over Serengeti National Park for a wet date and a dry date in 2026: the surface layer fell 54 points, the slowest layer of the index 13."
+socialCredit: "Data: European Union's Copernicus Land Monitoring Service, Surface Soil Moisture 1 km v2 and Soil Water Index 1 km v3; Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026"
+socialTags: "#Copernicus #soilmoisture #Sentinel1 #Serengeti #protectedareas #remotesensing #earthobservation #drought #opendata #GIS #conservationtech #nationalparks"
 ---
 
 Two Copernicus soil moisture products that used to stop at the edge of Europe now cover the whole world, at a resolution of about 1 km.
@@ -22,31 +28,29 @@ ParkGeo opened both over Serengeti National Park in Tanzania, for one wet date a
 
 **Surface Soil Moisture** comes from the radar on the Copernicus Sentinel-1 satellites. It describes the top few centimetres of soil, and only where a satellite passed that day.
 
-**Soil Water Index** has no gaps. It blends the Sentinel-1 surface values with coarser but daily observations from the ASCAT instruments on the Metop weather satellites, then runs them through a simple model of how water moves down through soil. The result is eight layers a day, each standing for soil that reacts more slowly than the one before.
+**Soil Water Index** has no gaps. It blends the Sentinel-1 surface values with coarser but daily observations from the ASCAT instruments on the Metop weather satellites, then runs them through a simple model of how water moves down through soil. The result is eight layers a day, each reacting more slowly than the one before.
 
 Both are relative measures, in percent, and not the volume of water in the soil. The product manual for the index puts 0% at the wilting level and 100% at field capacity.
 
 According to the announcement, version 2 of the surface product is better at flagging radar readings that do not reflect soil moisture, above all in very dry regions. It also uses leaf area data to account for seasonal vegetation and gives an uncertainty estimate for every pixel.
 
-## What T means, and why it is not a depth
+## What T means
 
 The eight layers of the index are labelled with a number called T: 2, 5, 10, 15, 20, 40, 60 and 100 days.
 
 T is a length of time. Each layer is a weighted average of past surface readings, and T sets how fast the weight of an old reading fades. By the arithmetic of that weighting, a reading T days old counts about 37% as much as one from today.
 
-With T at 2 days, the index follows the last few days of weather. With T at 100 days, rain from three months ago still counts, and the value moves slowly.
+With T at 2 days, the index follows the last few days. With T at 100 days, readings from three months ago still count, and the value moves slowly.
 
-That slowness is why a large T is read as deeper soil: water takes time to soak down, and deep soil is slow to dry. The manual says the index describes the first metre of soil, and it also says the same T can match different depths in different soils. No layer comes with a depth in centimetres.
+The product manual links a larger T to water that has moved deeper into the soil, within the first metre. It does not turn T into a depth: the same T, it says, can match different depths in different soils. A validation report for an earlier version of the index gives only broad ranges by climate zone, and concludes that a clear relationship between T and soil depth cannot be provided.
 
 ## How the dates were chosen
 
 ParkGeo first looked at one pixel near Seronera, in the centre of the park, in Copernicus Browser. The daily index at T = 2 for the year to 15 August 2026 peaked on 6 March, at 87.5%, and stayed between 14% and 19% through the first half of August.
 
-![Copernicus Browser with a one-year chart of the Soil Water Index at T = 2 for a point in the central Serengeti, over a map of the index on 15 August 2026](/images/2026/12/serengeti-soil-moisture-browser.png "One year of the Soil Water Index at T = 2 for a pixel near Seronera, in Copernicus Browser. Surface Soil Moisture sits beside it in the same Soil Moisture group. *(Screenshot: Copernicus Browser. Data: Copernicus Land Monitoring Service)*")
+![Copernicus Browser with a one-year chart of the Soil Water Index at T = 2 for a point in the central Serengeti, over a map of the index on 15 August 2026](/images/2026/12/serengeti-soil-moisture-browser.png "One year of the Soil Water Index at T = 2 for a pixel near Seronera, in Copernicus Browser. Surface Soil Moisture sits beside it in the same Soil Moisture group. *(Screenshot: Copernicus Browser, Copernicus Data Space Ecosystem. Data: European Union's Copernicus Land Monitoring Service)*")
 
 Sentinel-1 passed over the park on 5 March and on 15 August. Those became the wet date and the dry date.
-
-A date picked from a calendar would have missed. The index at Seronera was down to 20.5% on 15 April 2026, in a month usually counted as wet.
 
 ## The surface swings widely, the slow layers hold
 
@@ -68,9 +72,9 @@ The index layers fill in what happens between the surface and the slowest layer.
 | SWI, T = 60 | 54.4% | 32.2% | -22.2 |
 | SWI, T = 100 | 50.3% | 37.6% | -12.7 |
 
-The order of the layers flips between the two dates. In March the values fall as T grows, from 82% to 50%: the recent rain shows most in the fast layers. In August they rise as T grows, from 18% to 38%: the fast layers have dried out, while the slow ones still carry the wet months.
+The order of the layers flips between the two dates. In March the values fall as T grows, from 82% to 50%: recent wet readings weigh most in the fast layers. In August they rise as T grows, from 18% to 38%: the fast layers reflect the dry weeks, while the slow ones still include readings from the wetter months before.
 
-Read the slow layers as memory more than as a measurement at depth. The T = 100 layer on 15 August is, by construction, an average that still includes rain from April and May.
+The slow layers are not separate measurements taken at depth. They are the same surface readings averaged over a longer time. In the T = 100 value for 15 August, a reading from early May, 100 days before, still carries about 37% of the weight of one from that day.
 
 ## How often the Serengeti is observed
 
@@ -121,8 +125,8 @@ The park boundary comes from the World Database on Protected and Conserved Areas
 ## What park managers can do with it
 
 - **Look up your own park.** Coverage is now global and the record goes back to January 2015, so a dry year can be set against the years before it.
-- **Use the surface product for where, the index for when.** The surface maps show fine patterns after rain, on the days a satellite passes. The index gives an unbroken daily line for any pixel.
-- **Compare a fast layer with a slow one.** When T = 2 is low and T = 100 is still high, the dry spell is recent. When both are low, it has lasted.
+- **Know what each product gives.** Both are maps. The surface product is the radar reading itself, with gaps on days and in places no satellite passed. The index covers every pixel every day, at the cost of blending in coarser data and a model.
+- **Compare a fast layer with a slow one.** A low T = 2 with a higher T = 100 means recent readings are drier than those of the past months. When both are low, the dry readings go back further.
 - **Check the pass dates before comparing two surface maps.** A difference between maps can come from the hour of the pass or from a seam between tracks.
 - **Treat it as context.** These are relative values from radar and a simple model. They add to rain gauges, river levels and field observation, and do not replace them.
 
@@ -130,7 +134,9 @@ The park boundary comes from the World Database on Protected and Conserved Areas
 
 - Copernicus Data Space Ecosystem (7 December 2026). [From the surface to the roots: Copernicus expands soil moisture monitoring worldwide](https://dataspace.copernicus.eu/news/2026-12-7-surface-roots-copernicus-expands-soil-moisture-monitoring-worldwide).
 - Copernicus Land Monitoring Service. [Product user manual: Soil Water Index 1 km, version 3](https://land.copernicus.eu/en/technical-library/product-user-manual-soil-water-index-version-3/@@download/file).
+- Copernicus Land Monitoring Service. [Validation report: Soil Water Index 1 km, version 1](https://land.copernicus.eu/en/technical-library/validation-report-soil-water-index-version-1/@@download/file), appendix on T values and soil depth.
 - Copernicus Land Monitoring Service. Surface Soil Moisture 1 km version 2 and Soil Water Index 1 km version 3, global, daily. Accessed through [Copernicus Browser](https://browser.dataspace.copernicus.eu) on 12 December 2026.
 - Copernicus SentiWiki. [Sentinel-1 mission](https://sentiwiki.copernicus.eu/web/s1-mission).
 - UNEP-WCMC and IUCN (2026). [Protected Planet](https://www.protectedplanet.net): The World Database on Protected and Conserved Areas (WDPCA), December 2026.
+- This article was prepared using European Union's Copernicus Land Monitoring Service information.
 - Code and result tables for the figures: [github.com/osgeokr/parkgeo](https://github.com/osgeokr/parkgeo/tree/main/analysis/soil-moisture-2026-12)

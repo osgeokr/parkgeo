@@ -2,7 +2,7 @@
 title: "QGIS 4.4 is out: LTR release date now set for 26 March 2027"
 slug: "qgis-4-4-long-term-release-march-2027"
 date: 2026-12-06T10:30:00-04:00
-lastmod: 2026-12-14T17:30:00-04:00
+lastmod: 2026-12-14T16:58:00-04:00
 categories: ["opensource"]
 summary: "QGIS 4.4 came out on 20 November 2026 but is not yet the long-term release (LTR). The road map sets that for 26 March 2027. Schedule, changes and what to test."
 author: "Byeong-Hyeok Yu"

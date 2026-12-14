@@ -1,9 +1,10 @@
 ---
-title: "QGIS 4.4 is out, but QGIS 3 stays the long-term release until March 2027"
+title: "QGIS 4.4 is out: LTR release date now set for 26 March 2027"
 slug: "qgis-4-4-long-term-release-march-2027"
 date: 2026-12-06T10:30:00-04:00
+lastmod: 2026-12-14T17:30:00-04:00
 categories: ["opensource"]
-summary: "The first long-term release of QGIS 4 has moved three times and is now set for 26 March 2027. For offices that rely on QGIS, the next three and a half months are a window to test, not to switch."
+summary: "QGIS 4.4 came out on 20 November 2026 but is not yet the long-term release (LTR). The road map now sets that for 26 March 2027. The release schedule, what changes, and what to test."
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/qgis-ltr-timeline.png"
 imageFit: "contain"   # chart image: show whole, do not crop
@@ -18,7 +19,7 @@ socialCredit: "Sources: QGIS road map, QGIS.org blog and changelogs. Later dates
 socialTags: "#QGIS #QGIS4 #opensource #GIS #FOSS4G #OSGeo #geospatial #mapping #protectedareas #conservationtech #opensourcegis #spatialdata"
 ---
 
-QGIS 4.4 was released on 20 November, three weeks behind schedule. It is the version meant to become the first long-term release of QGIS 4, but it does not hold that status yet.
+QGIS 4.4 was released on 20 November 2026, three weeks behind schedule. It is the version meant to become the first long-term release of QGIS 4, but it does not hold that status yet.
 
 Until 26 March 2027, the long-term release remains QGIS 3.44, according to the project's road map. That is the version aimed at users who need stability more than new features.
 
@@ -40,7 +41,7 @@ The rule they applied was simple. Any problem that appears in QGIS 4.4 but not i
 
 The release followed on 20 November. The road map now shows version 4.4.4 entering the long-term slot on 26 March 2027.
 
-## What the schedule says now
+## QGIS release schedule to March 2027
 
 | Date | Latest release | Long-term release |
 | :--- | :--- | :--- |

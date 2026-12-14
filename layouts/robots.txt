@@ -7,6 +7,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+# Cloudflare service paths (e-mail obfuscation links and the like) are not pages
+Disallow: /cdn-cgi/
 
 Sitemap: {{ "sitemap.xml" | absURL }}
 Sitemap: {{ "news-sitemap.xml" | absURL }}

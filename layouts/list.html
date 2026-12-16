@@ -4,12 +4,33 @@
 <div class="cols cols-list">
   <section class="river">
     <h1 class="rule">{{ .Title }}</h1>
+    {{- if eq .Kind "taxonomy" }}
+    {{- /* Categories index: one row per section, shown with the image of its latest article. */}}
+    {{- $tax := . }}
+    {{- range site.Params.categories }}
+    {{- with $tax.Data.Terms.Get . }}
+    {{- $sec := .Page }}
+    {{- $latest := index $sec.Pages.ByDate.Reverse 0 }}
+    {{- $n := len $sec.Pages }}
+    <article class="row cat-row">
+      <a class="row-img{{ if eq $latest.Params.imageFit "contain" }} fit{{ end }}" href="{{ $sec.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "thumb.html" $latest }}</a>
+      <div class="row-text">
+        <p class="kicker">{{ $n }} {{ if eq $n 1 }}{{ T "article" }}{{ else }}{{ T "articles" }}{{ end }}</p>
+        <h2><a href="{{ $sec.RelPermalink }}">{{ $sec.Title }}</a></h2>
+        <p class="dek"><span class="cat-latest">{{ T "latest" }}:</span> <a href="{{ $latest.RelPermalink }}">{{ $latest.Title }}</a></p>
+        <p class="meta"><time datetime="{{ $latest.Date.Format "2006-01-02" }}">{{ $latest.Date | time.Format ":date_long" }}</time></p>
+      </div>
+    </article>
+    {{- end }}
+    {{- end }}
+    {{- else }}
     {{- with .Pages }}
     {{- range . }}
     {{ partial "card.html" (dict "page" . "term" $term) }}
     {{- end }}
     {{- else }}
     <p class="empty">{{ T "emptySection" }}</p>
+    {{- end }}
     {{- end }}
   </section>
   {{ partial "side.html" . }}

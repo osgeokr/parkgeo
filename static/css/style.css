@@ -273,3 +273,11 @@ h1 a:hover, h3 a:hover { text-decoration: underline; text-decoration-color: var(
   .site-footer .copy { border: 0; color: #000; font-size: 8pt; padding: 8px 0 0; }
 }
 .body .fig img { height: auto; }
+
+/* Categories index */
+.cat-row h2 { margin: 0 0 6px; font: 700 23px/1.22 var(--display); letter-spacing: -0.025em; color: var(--ink); }
+.cat-row h2 a:hover { color: var(--park); }
+.cat-row .dek a { color: var(--ink); border-bottom: 1px solid var(--line); }
+.cat-row .dek a:hover { color: var(--park); border-bottom-color: var(--leaf); }
+.cat-latest { font: 700 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 860px) { .cat-row h2 { font-size: 18.5px; } .cat-row .dek { display: block; font-size: 14.5px; } }

@@ -7,8 +7,8 @@ summary: "Version 1.1 of GEM-15, Google's near-global 15 m elevation dataset, cu
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/gem15-bukhansan-dsm-dtm-hero.png"
 imageFit: "contain"   # map figure: show whole, do not crop
-imageAlt: "Three maps of the same 3.6 km by 2.4 km area at the western edge of Bukhansan National Park: a satellite image of apartment blocks and wooded hills, the GEM-15 surface model with the blocks standing out, and the GEM-15 terrain model where they are gone"
-imageCaption: "Eunpyeong, a district at the western edge of Bukhansan National Park, in a satellite image and in the two GEM-15 v1.1 models. Heights are coloured in a cycle that repeats every 100 m."
+imageAlt: "Four maps of the same 3.6 km by 2.4 km area at the western edge of Bukhansan National Park: a satellite image of apartment blocks and wooded hills, the GEM-15 surface model with the blocks standing out, the GEM-15 terrain model where they are gone, and a heightmap in which the blocks are the darkest green"
+imageCaption: "Eunpyeong, a district at the western edge of Bukhansan National Park, in a satellite image, in the two GEM-15 v1.1 models and in the heightmap, the surface model minus the terrain model. In the two models, colours repeat every 100 m of height."
 imageCredit: "Maps: ParkGeo. Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0); Esri World Imagery; Protected Planet, WDPCA December 2026"
 ---
 
@@ -75,11 +75,17 @@ The surface model file came to about 43 MB with its five bands, and the terrain 
 
 The difference between the two models shows best where a city meets the park. The lead figure shows Eunpyeong, a district at the western edge of Bukhansan, in a 3.6 km by 2.4 km window.
 
-In the surface model, each apartment block is a small patch of colour different from the ground around it. In the terrain model the patches are gone, and the valley floor runs smoothly between the hills. On the wooded hills both models look alike in shape, but the surface model sits higher by the height of the trees.
+In the surface model, each apartment block is a small patch of colour different from the ground around it. In the terrain model the patches are gone, and the valley floor runs smoothly between the hills. On the wooded hills both models look alike in shape.
 
-The colours repeat every 100 m, in the same cycle used by the GEM-15 Earth Engine app. QGIS has no cyclic colour ramp, so ParkGeo wrote a colour map file that repeats the cycle from 0 to 900 m.
+The colours of the two models repeat every 100 m, in the same cycle used by the GEM-15 Earth Engine app. QGIS has no cyclic colour ramp, so ParkGeo wrote a colour map file that repeats the cycle from 0 to 900 m.
 
-Along a 2.2 km line across the district, the surface model sits about 10 to 20 m above the terrain model over the apartment blocks, and about 15 to 20 m above it on the wooded hills. The apartments themselves are much taller than that. At 15 m, a cell mixes rooftops with the gaps between buildings, so the surface model is better read as the general height of the built-up and wooded cover than as the height of single buildings.
+Subtracting the terrain model from the surface model gives a heightmap: the height of whatever stands on the ground. The Earth Engine app shows the same layer, from 0 to 25 m. In the window above, half of the cells are under 6 m. The darkest cells, at 25 m or more and up to 52 m, sit almost all on the apartment blocks. They make up under 2% of the window. The wooded hills come out in lighter greens.
+
+A 15 m cell mixes rooftops with the gaps between buildings, and trees with clearings. The heightmap is better read as the general height of the built-up and wooded cover than as the height of single buildings or trees.
+
+In three dimensions the difference is plain. QGIS can drape a satellite image over either model in its built-in 3D map view, with no plugin.
+
+![QGIS 3D view of the GEM-15 surface model over Eunpyeong, with apartment blocks rising from the valley and the ridges of Bukhansan behind](/images/2026/12/gem15-eunpyeong-dsm-3d.jpg "The surface model in the QGIS 3D map view, with heights exaggerated 1.5 times. Apartment blocks rise as spikes, while the ridges of Bukhansan stand behind. The white patches are cells with no value. *(Figure: ParkGeo. Data: Google GEM-15 v1.1; Esri World Imagery; Protected Planet, WDPCA December 2026)*")
 
 ## Limits to keep in mind
 

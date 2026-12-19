@@ -3,18 +3,21 @@
 Code and colour map behind [Google GEM-15 v1.1: free 15 m surface and terrain heights, tested on Bukhansan National Park](https://parkgeo.org/2026/12/google-gem-15-v1-1-elevation-bukhansan/).
 
 - `GEM15_Cyclic_100m_ColorMap.txt`: QGIS colour map (Symbology, Singleband pseudocolor, load colour map from file). Ten colours, taken from the legend of the GEM-15 Earth Engine app, repeat every 100 m from 0 to 900 m. Heights above 900 m get the last colour.
-- `parkgeo_gem15_hero.py`: composes the lead figure from three map exports.
+- `parkgeo_gem15_hero.py`: draws the lead figure (satellite image, DSM, DTM and heightmap for a 3.6 km x 2.4 km window at Eunpyeong) and writes `results/eunpyeong_heightmap_stats.csv`.
+- `parkgeo_gem15_3d.py`: frames the QGIS 3D view used in the article.
+- `results/`: heightmap statistics for the window (DSM minus DTM, on the 15 m cells).
 - `figures/`: the figures as published, including the STAC Browser screenshot.
 
 ```
-python parkgeo_gem15_hero.py <inputs dir> ../oryx-2026-12/fonts figures
+python parkgeo_gem15_hero.py <data dir> <imagery png> ../oryx-2026-12/fonts figures
+python parkgeo_gem15_3d.py <3d image> ../oryx-2026-12/fonts figures
 ```
 
-The inputs are not included. They are three QGIS 3.44 map exports of the same window (EPSG:32652, x 315,100 to 318,700 m, y 4,166,700 to 4,169,100 m, 1200 x 800 px), each with the Bukhansan National Park boundary on top:
+The inputs are not included:
 
-- `work_eunpyeong_img.png`: Esri World Imagery
-- `work_eunpyeong_dsm.png`: GEM-15 v1.1 DSM (band 1) with the colour map, over the imagery
-- `work_eunpyeong_dtm.png`: GEM-15 v1.1 DTM with the colour map, over the imagery
+- `<data dir>`: `GEM15_DSM_Bukhansan.tif` and `GEM15_DTM_Bukhansan.tif` (the clipped files, see below) and the Bukhansan boundary shapefile in `wdpa/`.
+- `<imagery png>`: a QGIS 3.44 export of Esri World Imagery for the window (EPSG:32652, x 315,100 to 318,700 m, y 4,166,700 to 4,169,100 m, 1200 x 800 px) with the park boundary on top.
+- `<3d image>`: one 1600 x 1000 px frame exported from the QGIS 3D map view (terrain: the DSM, vertical scale 1.5, tile resolution 128 px; texture: Esri World Imagery and the park boundary).
 
 How the GEM-15 files were taken:
 

@@ -5,7 +5,7 @@ date: 2026-12-19T10:20:00-04:00
 categories: ["data"]
 summary: "Version 1.1 of GEM-15, Google's near-global 15 m elevation dataset, cuts the error of its bare-earth model from 6.40 m to 2.20 m. ParkGeo took the files for Bukhansan National Park in Korea straight into QGIS and compared surface and terrain heights over a district at the park edge."
 author: "Byeong-Hyeok Yu"
-image: "/images/2026/12/gem15-bukhansan-dsm-dtm-hero.png"
+image: "/images/2026/12/gem15-bukhansan-s2-dsm-dtm-hero.png"
 imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Four maps of the same 3.6 km by 2.4 km area at the western edge of Bukhansan National Park: a Sentinel-2 satellite mosaic of apartment blocks and wooded hills, the GEM-15 surface model with the blocks standing out, the GEM-15 terrain model where they are gone, and a heightmap in which the blocks are the darkest green"
 imageCaption: "Eunpyeong, a district at the western edge of Bukhansan National Park, in a Sentinel-2 mosaic, in the two GEM-15 v1.1 models and in the heightmap, the surface model minus the terrain model. In the two models, colours repeat every 100 m of height."

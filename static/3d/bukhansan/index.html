@@ -49,12 +49,17 @@
     <button id="toggle" type="button">Hide</button>
     <h1>GEM-15 in 2D and 3D: Bukhansan National Park</h1>
   </div>
-  <p class="lead">Google's free 15 m elevation models, version 1.1, in the colours of the Earth Engine app. The two maps move together.
+  <p class="lead">Google's free 15 m elevation models, version 1.1. The two maps move together.
   In 3D, right-drag (or two fingers) to turn and tilt.</p>
 
   <h2>Model</h2>
   <label><input type="radio" name="surf" value="dsm" checked> DSM: tops of buildings and trees</label>
   <label><input type="radio" name="surf" value="dtm"> DTM: bare ground</label>
+  <h2>Colours</h2>
+  <label><input type="radio" name="pal" value="h" checked> Elevation tints</label>
+  <div class="bar" id="tintbar"></div>
+  <div class="row"><span>0</span><span>425</span><span>850 m</span></div>
+  <label><input type="radio" name="pal" value="c"> GEM-15 app colours</label>
   <div class="bar" id="cycbar"></div>
   <div class="row"><span>0</span><span>50</span><span>100 m, then repeats</span></div>
   <label><input id="hm" type="checkbox"> Heightmap instead (DSM minus DTM)</label>
@@ -69,7 +74,7 @@
   <label><input id="bnd" type="checkbox" checked> Park boundary</label>
   <label><input id="img" type="checkbox"> Satellite imagery (Sentinel-2 cloudless 2025)</label>
   <div class="sub">
-    <div class="row"><span>GEM-15 colour opacity</span><span id="opv">100%</span></div>
+    <div class="row"><span>Colour opacity</span><span id="opv">100%</span></div>
     <input id="op" type="range" min="0" max="1" step="0.05" value="1">
   </div>
 
@@ -95,7 +100,10 @@ const CYC = ["#fc7ceb","#e94389","#bf1825","#c44e04","#d88707","#c5b246","#5d9a9
 const GEM = '<a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1">GEM-15 v1.1</a>: This dataset is produced by Google (CC BY 4.0)';
 const S2 = '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0';
 const WDPA = 'Boundary: <a href="https://www.protectedplanet.net/10932">Protected Planet</a>, WDPCA December 2026';
+const TINT = ["#5b8a52 0%","#a3b86c 11.8%","#e6d690 29.4%","#c9a26b 50%","#9c7356 75.3%","#d9cfc7 91.8%","#ffffff 100%"];
 document.getElementById("cycbar").style.background = "linear-gradient(90deg," + CYC.join(",") + ")";
+document.getElementById("tintbar").style.background = "linear-gradient(90deg," + TINT.join(",") + ")";
+if (new URLSearchParams(location.search).get("colours") === "gem15") document.querySelector('input[name=pal][value=c]').checked = true;
 
 const dem = (n, attr) => ({ type:"raster-dem", tiles:[`${T}/${n}/{z}/{x}/{y}.png`], tileSize:256, encoding:"terrarium",
   minzoom:9, maxzoom:13, bounds:B, ...(attr ? { attribution:GEM } : {}) });
@@ -106,7 +114,7 @@ function style(is3d) {
     s2: { type:"raster", tileSize:256, maxzoom:14, attribution:S2,
           tiles:["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg"] },
     sh_dsm: dem("dsm", true), sh_dtm: dem("dtm"),
-    dsmc: ras("dsmc"), dtmc: ras("dtmc"), hm: ras("hm"),
+    dsmc: ras("dsmc"), dtmc: ras("dtmc"), dsmh: ras("dsmh"), dtmh: ras("dtmh"), hm: ras("hm"),
     park: { type:"geojson", data:`${T}/boundary.geojson`, attribution:WDPA },
     mask: { type:"geojson", data:`${T}/mask.geojson` }
   };
@@ -114,13 +122,13 @@ function style(is3d) {
   const colour = id => ({ id, type:"raster", source:id, layout:{ visibility:"none" },
     paint:{ "raster-resampling":"nearest", "raster-fade-duration":0 } });
   const shade = id => ({ id, type:"hillshade", source:id, layout:{ visibility:"none" },
-    paint:{ "hillshade-exaggeration":0.35, "hillshade-shadow-color":"#000", "hillshade-highlight-color":"#fff" } });
+    paint:{ "hillshade-exaggeration":0.45, "hillshade-shadow-color":"#1f1a14", "hillshade-highlight-color":"#fffdf5" } });
   return {
     version: 8, sources,
     layers: [
       { id:"bg", type:"background", paint:{ "background-color":"#c9d0cc" } },
       { id:"s2", type:"raster", source:"s2", layout:{ visibility:"none" } },
-      colour("dsmc"), colour("dtmc"), colour("hm"),
+      colour("dsmc"), colour("dtmc"), colour("dsmh"), colour("dtmh"), colour("hm"),
       shade("sh_dsm"), shade("sh_dtm"),
       { id:"mask", type:"fill", source:"mask", paint:{ "fill-color":"#e4e9e6", "fill-opacity":1 } },
       { id:"park", type:"line", source:"park", paint:{ "line-color":"#ffffff", "line-width":3, "line-opacity":0.9 } },
@@ -159,15 +167,18 @@ let surf = "dsm";
 function vis(m, id, on) { m.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
 function apply() {
   const ex = +$("ex").value, op = +$("op").value, heat = $("hm").checked;
+  const pal = document.querySelector("input[name=pal]:checked").value;
   $("exv").textContent = ex.toFixed(1) + "×";
   $("opv").textContent = Math.round(op * 100) + "%";
   $("op").disabled = !$("img").checked;
   const opacity = $("img").checked ? op : 1;
   for (const m of [m2, m3]) {
     for (const s of ["dsm", "dtm"]) {
-      vis(m, s + "c", !heat && s === surf);
+      for (const k of ["c", "h"]) {
+        vis(m, s + k, !heat && s === surf && k === pal);
+        m.setPaintProperty(s + k, "raster-opacity", opacity);
+      }
       vis(m, "sh_" + s, s === surf);
-      m.setPaintProperty(s + "c", "raster-opacity", opacity);
     }
     vis(m, "hm", heat);
     m.setPaintProperty("hm", "raster-opacity", opacity);

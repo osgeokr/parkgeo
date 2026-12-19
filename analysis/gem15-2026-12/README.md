@@ -4,7 +4,7 @@ Code, colour map and map tiles behind [Google GEM-15 v1.1: free 15 m surface and
 
 - `GEM15_Cyclic_100m_ColorMap.txt`: QGIS colour map (Symbology, Singleband pseudocolor, load colour map from file). Ten colours, taken from the legend of the GEM-15 Earth Engine app, repeat every 100 m from 0 to 900 m. Heights above 900 m get the last colour.
 - `parkgeo_gem15_hero.py`: draws the lead figure (shaded relief of the DSM, DSM, DTM and heightmap for a 3.6 km x 2.4 km window at Eunpyeong) and writes `results/eunpyeong_heightmap_stats.csv`.
-- `parkgeo_gem15_3d_tiles.py`: makes the web map tiles for the [2D and 3D page](https://parkgeo.org/3d/bukhansan/) (`static/3d/bukhansan/`): DSM and DTM in Terrarium encoding for MapLibre terrain, the two models in the GEM-15 colours, the heightmap, the boundary and a mask outside the clip rectangle.
+- `parkgeo_gem15_3d_tiles.py`: makes the web map tiles for the [2D and 3D page](https://parkgeo.org/3d/bukhansan/) (`static/3d/bukhansan/`): DSM and DTM in Terrarium encoding for MapLibre terrain, the two models in elevation tints and in the GEM-15 colours, the heightmap, the boundary and a mask outside the clip rectangle.
 - `parkgeo_gem15_3d.py`: captures the page over Eunpyeong in 2D and 3D and frames it as the second figure of the article.
 - `results/`: heightmap statistics for the window (DSM minus DTM, on the 15 m cells).
 - `figures/`: the figures as published, including the STAC Browser screenshot.

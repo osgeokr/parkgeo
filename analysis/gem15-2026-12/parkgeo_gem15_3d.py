@@ -5,7 +5,7 @@ Usage: python parkgeo_gem15_3d.py <page url> <fonts dir> <out dir>
 
 <page url> is the 2D and 3D page (static/3d/bukhansan/ in this repository, served locally, for example
 http://localhost:8765/3d/bukhansan/). Its tiles come from parkgeo_gem15_3d_tiles.py. The script hides the page's
-panel and controls, puts both maps over Eunpyeong and captures them once the tiles have loaded. Only GEM-15
+panel and controls, opens it in the GEM-15 app colours (?colours=gem15), puts both maps over Eunpyeong and captures them once the tiles have loaded. Only GEM-15
 colours, GEM-15 shading and the park boundary are shown, with no imagery.
 Chrome needs software WebGL (SwiftShader) when run without a GPU.
 """
@@ -35,7 +35,7 @@ def capture():
         pg = b.new_page(viewport={"width": MW, "height": MH}, device_scale_factor=1.5)
         pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');"
                            f"s.textContent={json.dumps(HIDE)};document.head.appendChild(s)}})")
-        pg.goto(URL)
+        pg.goto(URL + ("&" if "?" in URL else "?") + "colours=gem15")
         pg.wait_for_function("window.gemReady===true", timeout=60000)
         pg.evaluate("c => { maps.m2.resize(); maps.m3.resize(); maps.m3.jumpTo(c); }", CAM)
         pg.wait_for_function("maps.m2.areTilesLoaded() && maps.m3.areTilesLoaded()", timeout=90000)

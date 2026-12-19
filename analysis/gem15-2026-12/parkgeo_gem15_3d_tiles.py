@@ -10,6 +10,7 @@ Inputs (same as parkgeo_gem15_hero.py):
 Outputs in <out dir>, web mercator XYZ tiles of 256 px, zoom 9 to 13 (z13 is about 15 m per px here):
   dsm/{z}/{x}/{y}.png, dtm/...    elevation in Terrarium encoding (MapLibre raster-dem)
   dsmc/, dtmc/                     the cyclic colours of the GEM-15 Earth Engine app, repeating every 100 m
+  dsmh/, dtmh/                     elevation tints, green to brown to white, one ramp from 0 to 850 m (page default)
   hm/                              heightmap, DSM minus DTM, 0 to 25 m (white to dark green, under 2 m transparent)
   boundary.geojson                 park boundary in WGS 84
   mask.geojson                     everything outside the clip rectangle, to grey out the edge-repeated terrain
@@ -85,6 +86,8 @@ def cycle_stops():
 
 CYC = cycle_stops()
 GREENS = [(0, (255, 255, 255)), (12.5, (116, 196, 118)), (25, (0, 68, 27))]
+TINTS = [(0, (91, 138, 82)), (100, (163, 184, 108)), (250, (230, 214, 144)), (425, (201, 162, 107)),
+         (640, (156, 115, 86)), (780, (217, 207, 199)), (850, (255, 255, 255))]
 
 
 def ramp(values, stops):
@@ -157,6 +160,7 @@ for z in range(ZMIN, ZMAX + 1):
                 e = sample(arr, r, c, 1)
                 alpha = (inside & ok[ri, ci]) * 255
                 save(rgba(ramp(np.mod(e, 100.0), CYC), alpha), name, z, x, y)
+                save(rgba(ramp(np.clip(e, 0, 850), TINTS), alpha), name[:3] + "h", z, x, y)
             h = hm[ri, ci]
             hv = np.nan_to_num(h, nan=0.0)
             alpha = (inside & np.isfinite(h) & (hv >= 2)) * 255

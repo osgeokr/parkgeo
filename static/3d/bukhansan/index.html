@@ -244,8 +244,10 @@ window.goTo = (v, animate = true) => {
   animate ? m3.flyTo(o) : m3.jumpTo(o);
 };
 document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => {
-  if (narrow && !$("panel").classList.contains("closed")) $("toggle").click();
-  goTo(b.dataset.v);
+  // On a phone the panel closes first. Closing it resizes the maps, and a resize stops a camera move,
+  // so the move starts only after the resize.
+  if (narrow && !$("panel").classList.contains("closed")) { $("toggle").click(); setTimeout(() => goTo(b.dataset.v), 150); }
+  else goTo(b.dataset.v);
 }));
 window.maps = { m2, m3 };
 

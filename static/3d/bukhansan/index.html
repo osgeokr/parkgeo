@@ -11,7 +11,7 @@
   :root { --ink:#0c2a20; --muted:#5b6b64; --park:#1a7f5a; --line:#d9e2dd; }
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; font-family:"Noto Sans","Segoe UI",Arial,sans-serif; color:var(--ink); }
-  body { display:grid; grid-template-columns:300px 1fr 1fr; height:100vh; }
+  body { display:grid; grid-template-columns:300px 1fr 1fr; height:100vh; height:100dvh; }
   #panel { overflow:auto; padding:16px 18px; font-size:13.5px; line-height:1.45; border-right:1px solid var(--line); background:#fff; }
   #panel h1 { font-size:18px; margin:0 0 6px; line-height:1.25; }
   #panel .lead { color:var(--muted); margin:0 0 6px; }
@@ -50,7 +50,7 @@
     <h1>GEM-15 in 2D and 3D: Bukhansan National Park</h1>
   </div>
   <p class="lead">Google's free 15 m elevation models, version 1.1. The two maps move together.
-  In 3D, right-drag (or two fingers) to turn and tilt.</p>
+  In 3D, right-drag to turn and tilt; on a phone, use two fingers.</p>
 
   <h2>Model</h2>
   <label><input type="radio" name="surf" value="dsm" checked> DSM: tops of buildings and trees</label>
@@ -139,8 +139,10 @@ function style(is3d) {
   };
 }
 
+const narrow = matchMedia("(max-width:900px)").matches;
+if (narrow) { document.getElementById("panel").classList.add("closed"); document.getElementById("toggle").textContent = "Show"; }
 const common = { maxBounds:[[126.70, 37.50], [127.28, 37.82]], minZoom:9.5, maxZoom:16.5,
-  center:[126.99, 37.66], zoom:11.2, fadeDuration:0 };
+  center:[126.99, 37.66], zoom: narrow ? 10.4 : 11.2, fadeDuration:0 };
 const m2 = new maplibregl.Map({ ...common, container:"m2", style:style(false), dragRotate:false, pitchWithRotate:false,
   touchPitch:false, maxPitch:0, attributionControl:false });
 const m3 = new maplibregl.Map({ ...common, container:"m3", style:style(true), pitch:60, bearing:-20, maxPitch:80,
@@ -149,7 +151,7 @@ m2.touchZoomRotate.disableRotation();
 m2.addControl(new maplibregl.NavigationControl({ showCompass:false }), "top-right");
 m2.addControl(new maplibregl.ScaleControl(), "bottom-left");
 m3.addControl(new maplibregl.NavigationControl({ visualizePitch:true }), "top-right");
-m3.addControl(new maplibregl.AttributionControl({ compact:false }), "bottom-right");
+m3.addControl(new maplibregl.AttributionControl({ compact: narrow }), "bottom-right");
 
 // Keep the two maps on the same place and scale; the 3D map keeps its own tilt and heading.
 let syncing = false;
@@ -197,11 +199,12 @@ for (const m of [m2, m3]) m.on("load", () => { if (++loaded === 2) {
     apply();
   }));
   apply();
+  if (narrow) document.querySelectorAll(".maplibregl-compact-show").forEach(e => e.classList.remove("maplibregl-compact-show"));
   window.gemReady = true;
 }});
 
 const VIEWS = {
-  park:      { center:[126.99, 37.66], zoom:11.2, pitch:60, bearing:-20 },
+  park:      { center:[126.99, 37.66], zoom: narrow ? 10.4 : 11.2, pitch:60, bearing:-20 },
   eunpyeong: { center:[126.9247, 37.6400], zoom:14.3, pitch:62, bearing:-70 },
   baegundae: { center:[126.9779, 37.6586], zoom:13.5, pitch:65, bearing:150 }
 };
@@ -209,7 +212,10 @@ window.goTo = (v, animate = true) => {
   const o = { ...VIEWS[v], duration: animate ? 2500 : 0, essential: true };
   animate ? m3.flyTo(o) : m3.jumpTo(o);
 };
-document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => goTo(b.dataset.v)));
+document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => {
+  if (narrow && !$("panel").classList.contains("closed")) $("toggle").click();
+  goTo(b.dataset.v);
+}));
 window.maps = { m2, m3 };
 
 $("toggle").addEventListener("click", () => {

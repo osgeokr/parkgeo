@@ -163,7 +163,6 @@ function apply() {
   $("opv").textContent = Math.round(op * 100) + "%";
   $("op").disabled = !$("img").checked;
   const opacity = $("img").checked ? op : 1;
-  m3.setTerrain({ source: surf, exaggeration: ex });
   for (const m of [m2, m3]) {
     for (const s of ["dsm", "dtm"]) {
       vis(m, s + "c", !heat && s === surf);
@@ -175,6 +174,10 @@ function apply() {
     vis(m, "s2", $("img").checked);
     vis(m, "park", $("bnd").checked); vis(m, "park2", $("bnd").checked);
   }
+  // The 3D view draws layers onto the terrain once and keeps the result; setting the terrain again
+  // makes it redraw them with the new layers and opacity.
+  m3.setTerrain(null);
+  m3.setTerrain({ source: surf, exaggeration: ex });
 }
 let loaded = 0;
 for (const m of [m2, m3]) m.on("load", () => { if (++loaded === 2) {

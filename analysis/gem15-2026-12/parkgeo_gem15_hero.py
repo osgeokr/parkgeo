@@ -1,16 +1,18 @@
 """ParkGeo article figure for the Google GEM-15 v1.1 story (English, logo on the figure).
 
-Usage: python parkgeo_gem15_hero.py <data dir> <fonts dir> <out dir>
+Usage: python parkgeo_gem15_hero.py <data dir> <imagery png> <fonts dir> <out dir>
 
 Inputs:
   <data dir>/GEM15_DSM_Bukhansan.tif    GEM-15 v1.1 DSM clipped to the Bukhansan rectangle (EPSG:32652, 15 m, band 1 = dsm)
   <data dir>/GEM15_DTM_Bukhansan.tif    GEM-15 v1.1 DTM, same grid
   <data dir>/wdpa/*-polygons.shp        Bukhansan National Park boundary (WDPCA, WDPA ID 10932)
+  <imagery png>                          EOxCloudless 2025 (Sentinel-2) for the window below, 1200 x 800 px,
+                                         from parkgeo_gem15_s2_window.py
 
 Window: EPSG:32652, x 315,100 to 318,700 m, y 4,166,700 to 4,169,100 m (3.6 km x 2.4 km), drawn at 3 m per px.
-The 15 m cells are drawn as squares (nearest neighbour), so nothing is smoothed. The first panel is a shaded
-relief of the DSM (sun from the northwest, 45 degrees up), from the DSM smoothed bilinearly onto the 3 m grid;
-it uses no imagery, so the figure carries only the GEM-15 licence.
+The 15 m cells are drawn as squares (nearest neighbour), so nothing is smoothed. The first panel is the 10 m
+EOxCloudless 2025 mosaic of Sentinel-2 (CC BY-NC-SA 4.0), so the figure is shared under that licence too.
+hillshade_window() is kept for a shaded relief of the DSM instead of the imagery.
 
 DSM and DTM use GEM15_Cyclic_100m_ColorMap.txt (next to this script): ten colours from the GEM-15 Earth Engine
 app that repeat every 100 m. The heightmap is DSM minus DTM, from 0 to 25 m, as in the same app.
@@ -25,7 +27,7 @@ import tifffile
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
-DATA, FONTS, OUT = (Path(a) for a in sys.argv[1:4])
+DATA, IMAGERY, FONTS, OUT = (Path(a) for a in sys.argv[1:5])
 OUT.mkdir(parents=True, exist_ok=True)
 HERE = Path(__file__).resolve().parent
 
@@ -35,8 +37,9 @@ W, H = (X1 - X0) // RES, (Y1 - Y0) // RES  # 1200 x 800
 INK, MUTED, PARK = "#0c2a20", "#5b6b64", "#1a7f5a"
 NODATA = (201, 208, 204)
 FONT = '"Noto Sans","Segoe UI",Arial,sans-serif'
-SRC = ("Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0). "
-       "Boundary: Protected Planet, WDPCA December 2026.")
+SRC = ("Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0). Imagery: EOxCloudless 2025 by "
+       "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025, CC BY-NC-SA 4.0). "
+       "Boundary: Protected Planet, WDPCA December 2026. Figure: CC BY-NC-SA 4.0.")
 GREENS = [(0, (255, 255, 255)), (12.5, (116, 196, 118)), (25, (0, 68, 27))]
 
 
@@ -133,7 +136,7 @@ dsm = read_window(DATA / "GEM15_DSM_Bukhansan.tif")
 dtm = read_window(DATA / "GEM15_DTM_Bukhansan.tif")
 cyc = cycle_stops()
 panels = [
-    ("Shaded relief", "of the DSM", draw_park(hillshade_window(DATA / "GEM15_DSM_Bukhansan.tif"))),
+    ("Sentinel-2", "cloudless 2025", draw_park(Image.open(IMAGERY).convert("RGB").resize((W, H)))),
     ("DSM", "surface, with buildings and trees", draw_park(colour(dsm, cyc, True))),
     ("DTM", "bare earth", draw_park(colour(dtm, cyc, True))),
     ("Heightmap", "DSM minus DTM", draw_park(colour(dsm - dtm, GREENS, False))),

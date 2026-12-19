@@ -1,7 +1,7 @@
 ---
 title: "Google GEM-15 v1.1: free 15 m surface and terrain heights, tested on Bukhansan National Park"
 slug: "google-gem-15-v1-1-elevation-bukhansan"
-date: 2026-12-19T12:00:00-04:00
+date: 2026-12-19T10:20:00-04:00
 categories: ["data"]
 summary: "Version 1.1 of GEM-15, Google's near-global 15 m elevation dataset, cuts the error of its bare-earth model from 6.40 m to 2.20 m. ParkGeo took the files for Bukhansan National Park in Korea straight into QGIS and compared surface and terrain heights over a district at the park edge."
 author: "Byeong-Hyeok Yu"

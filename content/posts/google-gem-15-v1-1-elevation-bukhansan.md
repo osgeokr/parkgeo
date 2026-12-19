@@ -65,19 +65,13 @@ The files are in the local UTM zone, at 15 m on a grid aligned to multiples of 1
 
 A COG can be read in part. A GIS reads only the pieces it needs from the cloud, so a cell does not have to be downloaded whole.
 
-Bukhansan National Park straddles 127°E, so it needs two cells, w126s37 and w127s37. In QGIS 3.44, ParkGeo added the four files (two cells, two models) as raster layers from their HTTPS addresses, joined each pair into a virtual raster, and clipped it to a rectangle around the park boundary from the World Database on Protected and Conserved Areas (WDPCA).
-
-The rectangle was set in UTM zone 52N coordinates, on whole kilometres: 27 km by 18 km, or 1,800 by 1,200 cells. Because its edges fall on the GEM-15 grid, the clip keeps every original value and needs no resampling.
-
-The surface model file came to about 43 MB with its five bands, and the terrain model to about 9 MB. Clipping the surface model took about 21 seconds.
+Bukhansan National Park straddles 127°E and needs two cells. In QGIS 3.44, ParkGeo opened the files from their HTTPS addresses, joined the two cells into a virtual raster, and clipped a 27 km by 18 km rectangle around the park boundary from the World Database on Protected and Conserved Areas (WDPCA). The two models came to about 50 MB together.
 
 ## Buildings stand out in one model and vanish in the other
 
 The difference between the two models shows best where a city meets the park. The lead figure shows Eunpyeong, a district at the western edge of Bukhansan, in a 3.6 km by 2.4 km window.
 
 In the surface model, each apartment block is a small patch of colour different from the ground around it. In the terrain model the patches are gone, and the valley floor runs smoothly between the hills. On the wooded hills both models look alike in shape.
-
-The colours of the two models repeat every 100 m, in the same cycle used by the GEM-15 Earth Engine app. QGIS has no cyclic colour ramp, so ParkGeo wrote a colour map file that repeats the cycle from 0 to 900 m.
 
 Subtracting the terrain model from the surface model gives a heightmap: the height of whatever stands on the ground. The Earth Engine app shows the same layer, from 0 to 25 m. In the window above, half of the cells are under 6 m. The darkest cells, at 25 m or more and up to 52 m, sit almost all on the apartment blocks. They make up under 2% of the window. The wooded hills come out in lighter greens.
 

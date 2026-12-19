@@ -6,6 +6,7 @@ Code, colour map and map tiles behind [Google GEM-15 v1.1: free 15 m surface and
 - `parkgeo_gem15_hero.py`: draws the lead figure (shaded relief of the DSM, DSM, DTM and heightmap for a 3.6 km x 2.4 km window at Eunpyeong) and writes `results/eunpyeong_heightmap_stats.csv`.
 - `parkgeo_gem15_3d_tiles.py`: makes the web map tiles for the [2D and 3D page](https://parkgeo.org/3d/bukhansan/) (`static/3d/bukhansan/`): DSM and DTM in Terrarium encoding for MapLibre terrain, the two models in elevation tints and in the GEM-15 colours, the heightmap, the boundary and a mask outside the clip rectangle.
 - `parkgeo_gem15_3d.py`: captures the page over Eunpyeong in 2D and 3D and frames it as the second figure of the article.
+- `parkgeo_gem15_card.py`, `parkgeo_gem15_story.py` and `parkgeo_gem15_social.py`: the Instagram card (1080 x 1350) and story clip (1080 x 1920, 10.5 s), made from the 3D view of the page in the GEM-15 app colours.
 - `results/`: heightmap statistics for the window (DSM minus DTM, on the 15 m cells).
 - `figures/`: the figures as published, including the STAC Browser screenshot.
 
@@ -14,6 +15,8 @@ python parkgeo_gem15_hero.py <data dir> ../oryx-2026-12/fonts figures
 python parkgeo_gem15_3d_tiles.py <data dir> ../../static/3d/bukhansan/tiles
 (cd ../../static && python -m http.server 8765)   # in another terminal
 python parkgeo_gem15_3d.py http://localhost:8765/3d/bukhansan/ ../oryx-2026-12/fonts figures
+python parkgeo_gem15_card.py http://localhost:8765/3d/bukhansan/ ../oryx-2026-12/fonts figures
+python parkgeo_gem15_story.py http://localhost:8765/3d/bukhansan/ ../oryx-2026-12/fonts figures
 ```
 
 The inputs are not included:

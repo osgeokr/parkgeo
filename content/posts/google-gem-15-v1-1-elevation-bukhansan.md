@@ -10,6 +10,12 @@ imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Four maps of the same 3.6 km by 2.4 km area at the western edge of Bukhansan National Park: a shaded relief of the GEM-15 surface model in which apartment blocks cast shadows, the same model in colour with the blocks standing out, the GEM-15 terrain model where they are gone, and a heightmap in which the blocks are the darkest green"
 imageCaption: "Eunpyeong, a district at the western edge of Bukhansan National Park, in a shaded relief of the surface model, in the two GEM-15 v1.1 models and in the heightmap, the surface model minus the terrain model. In the two models, colours repeat every 100 m of height."
 imageCredit: "Maps: ParkGeo. Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0); Protected Planet, WDPCA December 2026"
+socialImage: "/images/social/google-gem-15-v1-1-elevation-bukhansan.jpg"
+socialText:
+  - "Google GEM-15: free 15 m heights, with and without buildings."
+  - "Google's GEM-15 v1.1 gives a near-global surface model, with buildings and trees, and a terrain model of the bare ground, both at 15 m and free under CC BY 4.0. The terrain error fell from 6.4 m to 2.2 m in the new version. ParkGeo took both models for Bukhansan National Park in Seoul and put them in 2D and 3D, where the apartment blocks of Eunpyeong stand in one model and vanish in the other."
+socialCredit: "Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0); Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026"
+socialTags: "#GEM15 #GoogleEarthEngine #DEM #DSM #DTM #elevation #Bukhansan #protectedareas #remotesensing #earthobservation #opendata #GIS #3Dmapping #conservationtech #nationalparks"
 ---
 
 Google has released version 1.1 of GEM-15, its near-global elevation dataset at a 15 m grid. The update was added to the Earth Engine data catalog on 10 December, two months after version 1.0.

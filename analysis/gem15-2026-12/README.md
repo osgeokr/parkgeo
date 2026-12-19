@@ -29,4 +29,4 @@ How the GEM-15 files were taken:
 
 Sources: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0). Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026, Bukhansan National Park (WDPA ID 10932).
 
-The page itself uses MapLibre GL JS 5.24.2 (BSD 3-Clause, copied to `static/3d/lib/`). Its optional imagery layer loads EOxCloudless 2025 tiles from EOX in the reader's browser (EOxCloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2025, CC BY-NC-SA 4.0); the figures do not use it.
+The page itself uses MapLibre GL JS 5.24.2 (BSD 3-Clause, copied to `static/3d/lib/`).

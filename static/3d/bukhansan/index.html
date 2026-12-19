@@ -66,8 +66,9 @@
   .sub { margin-left:22px; }
   .map { position:relative; min-height:0; }
   .map + .map { border-left:2px solid var(--paper); }
-  .badge { position:absolute; top:10px; left:10px; z-index:2; background:var(--ink); color:var(--signal);
-           padding:4px 8px; font:700 11.5px/1.3 var(--mono); letter-spacing:0.04em; pointer-events:none; }
+  .badge { position:absolute; top:12px; left:12px; z-index:2; color:var(--ink); pointer-events:none;
+           font:700 11px/1.3 var(--mono); letter-spacing:0.08em; text-transform:uppercase;
+           text-shadow:0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
   .maplibregl-ctrl-attrib { font:11px/1.4 var(--sans); }
   .maplibregl-ctrl-scale { font:500 10.5px/1.3 var(--mono); }
   #toggle { display:none; }
@@ -111,18 +112,12 @@
   <label><input id="hm" type="checkbox"> Heightmap instead (DSM minus DTM)</label>
   <div class="bar" style="background:linear-gradient(90deg,#fff,#74c476,#00441b)"></div>
   <div class="row"><span>0</span><span>12.5</span><span>25 m or more</span></div>
+  <label><input id="bnd" type="checkbox" checked> Park boundary</label>
 
   <h2>3D</h2>
   <div class="row"><span>Height exaggeration</span><span id="exv">1.5×</span></div>
   <input id="ex" type="range" min="1" max="3" step="0.1" value="1.5">
 
-  <h2>Background</h2>
-  <label><input id="bnd" type="checkbox" checked> Park boundary</label>
-  <label><input id="img" type="checkbox"> Satellite imagery (Sentinel-2 cloudless 2025)</label>
-  <div class="sub">
-    <div class="row"><span>Colour opacity</span><span id="opv">100%</span></div>
-    <input id="op" type="range" min="0" max="1" step="0.05" value="1">
-  </div>
 
   <h2>Go to</h2>
   <div class="views">
@@ -131,12 +126,12 @@
     <button data-v="baegundae">Baegundae peak</button>
   </div>
   <p class="note">Grey patches inside the rectangle are cells where GEM-15 has no value. The 3D surface fills them from the DTM or the nearest cell.
-  Shading comes from the model shown. The imagery is 10 m and from a different year from the elevation data.</p>
+  Shading comes from the model shown.</p>
   <p class="links"><a href="/2026/12/google-gem-15-v1-1-elevation-bukhansan/">Read the story</a><br>
   <a href="https://github.com/osgeokr/parkgeo/tree/main/analysis/gem15-2026-12">How the tiles were made</a></p>
 </aside>
-<div class="map" id="m2"><div class="badge">2D: from above</div></div>
-<div class="map" id="m3"><div class="badge">3D</div></div>
+<div class="map" id="m2"><div class="badge">2D, from above</div></div>
+<div class="map" id="m3"><div class="badge">3D, tilted</div></div>
 
 <script src="/3d/lib/maplibre-gl-5.24.2/maplibre-gl.js"></script>
 <script>
@@ -144,7 +139,6 @@ const T = "/3d/bukhansan/tiles";
 const B = [126.8323, 37.5762, 127.1427, 37.7436];
 const CYC = ["#fc7ceb","#e94389","#bf1825","#c44e04","#d88707","#c5b246","#5d9a99","#0964e0","#4249fd","#9077f9","#e684fe","#fc7ceb"];
 const GEM = '<a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1">GEM-15 v1.1</a>: This dataset is produced by Google (CC BY 4.0)';
-const S2 = '<a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0';
 const WDPA = 'Boundary: <a href="https://www.protectedplanet.net/10932">Protected Planet</a>, WDPCA December 2026';
 const TINT = ["#5b8a52 0%","#a3b86c 11.8%","#e6d690 29.4%","#c9a26b 50%","#9c7356 75.3%","#d9cfc7 91.8%","#ffffff 100%"];
 document.getElementById("cycbar").style.background = "linear-gradient(90deg," + CYC.join(",") + ")";
@@ -157,8 +151,6 @@ const ras = n => ({ type:"raster", tiles:[`${T}/${n}/{z}/{x}/{y}.png`], tileSize
 
 function style(is3d) {
   const sources = {
-    s2: { type:"raster", tileSize:256, maxzoom:14, attribution:S2,
-          tiles:["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg"] },
     sh_dsm: dem("dsm", true), sh_dtm: dem("dtm"),
     dsmc: ras("dsmc"), dtmc: ras("dtmc"), dsmh: ras("dsmh"), dtmh: ras("dtmh"), hm: ras("hm"),
     park: { type:"geojson", data:`${T}/boundary.geojson`, attribution:WDPA },
@@ -173,7 +165,6 @@ function style(is3d) {
     version: 8, sources,
     layers: [
       { id:"bg", type:"background", paint:{ "background-color":"#c9d0cc" } },
-      { id:"s2", type:"raster", source:"s2", layout:{ visibility:"none" } },
       colour("dsmc"), colour("dtmc"), colour("dsmh"), colour("dtmh"), colour("hm"),
       shade("sh_dsm"), shade("sh_dtm"),
       { id:"mask", type:"fill", source:"mask", paint:{ "fill-color":"#e4e9e6", "fill-opacity":1 } },
@@ -214,23 +205,17 @@ const $ = id => document.getElementById(id);
 let surf = "dsm";
 function vis(m, id, on) { m.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
 function apply() {
-  const ex = +$("ex").value, op = +$("op").value, heat = $("hm").checked;
+  const ex = +$("ex").value, heat = $("hm").checked;
   const pal = document.querySelector("input[name=pal]:checked").value;
   $("exv").textContent = ex.toFixed(1) + "×";
-  $("opv").textContent = Math.round(op * 100) + "%";
-  $("op").disabled = !$("img").checked;
-  const opacity = $("img").checked ? op : 1;
   for (const m of [m2, m3]) {
     for (const s of ["dsm", "dtm"]) {
       for (const k of ["c", "h"]) {
         vis(m, s + k, !heat && s === surf && k === pal);
-        m.setPaintProperty(s + k, "raster-opacity", opacity);
       }
       vis(m, "sh_" + s, s === surf);
     }
     vis(m, "hm", heat);
-    m.setPaintProperty("hm", "raster-opacity", opacity);
-    vis(m, "s2", $("img").checked);
     vis(m, "park", $("bnd").checked); vis(m, "park2", $("bnd").checked);
   }
   // The 3D view draws layers onto the terrain once and keeps the result; setting the terrain again

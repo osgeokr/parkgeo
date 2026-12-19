@@ -1,23 +1,24 @@
 # Google GEM-15 v1.1 over Bukhansan National Park
 
-Code and colour map behind [Google GEM-15 v1.1: free 15 m surface and terrain heights, tested on Bukhansan National Park](https://parkgeo.org/2026/12/google-gem-15-v1-1-elevation-bukhansan/).
+Code, colour map and map tiles behind [Google GEM-15 v1.1: free 15 m surface and terrain heights, tested on Bukhansan National Park](https://parkgeo.org/2026/12/google-gem-15-v1-1-elevation-bukhansan/).
 
 - `GEM15_Cyclic_100m_ColorMap.txt`: QGIS colour map (Symbology, Singleband pseudocolor, load colour map from file). Ten colours, taken from the legend of the GEM-15 Earth Engine app, repeat every 100 m from 0 to 900 m. Heights above 900 m get the last colour.
-- `parkgeo_gem15_hero.py`: draws the lead figure (satellite image, DSM, DTM and heightmap for a 3.6 km x 2.4 km window at Eunpyeong) and writes `results/eunpyeong_heightmap_stats.csv`.
-- `parkgeo_gem15_3d.py`: frames the QGIS 3D view used in the article.
+- `parkgeo_gem15_hero.py`: draws the lead figure (shaded relief of the DSM, DSM, DTM and heightmap for a 3.6 km x 2.4 km window at Eunpyeong) and writes `results/eunpyeong_heightmap_stats.csv`.
+- `parkgeo_gem15_3d_tiles.py`: makes the web map tiles for the [2D and 3D page](https://parkgeo.org/3d/bukhansan/) (`static/3d/bukhansan/`): DSM and DTM in Terrarium encoding for MapLibre terrain, the two models in the GEM-15 colours, the heightmap, the boundary and a mask outside the clip rectangle.
+- `parkgeo_gem15_3d.py`: captures the page over Eunpyeong in 2D and 3D and frames it as the second figure of the article.
 - `results/`: heightmap statistics for the window (DSM minus DTM, on the 15 m cells).
 - `figures/`: the figures as published, including the STAC Browser screenshot.
 
 ```
-python parkgeo_gem15_hero.py <data dir> <imagery png> ../oryx-2026-12/fonts figures
-python parkgeo_gem15_3d.py <3d image> ../oryx-2026-12/fonts figures
+python parkgeo_gem15_hero.py <data dir> ../oryx-2026-12/fonts figures
+python parkgeo_gem15_3d_tiles.py <data dir> ../../static/3d/bukhansan/tiles
+(cd ../../static && python -m http.server 8765)   # in another terminal
+python parkgeo_gem15_3d.py http://localhost:8765/3d/bukhansan/ ../oryx-2026-12/fonts figures
 ```
 
 The inputs are not included:
 
 - `<data dir>`: `GEM15_DSM_Bukhansan.tif` and `GEM15_DTM_Bukhansan.tif` (the clipped files, see below) and the Bukhansan boundary shapefile in `wdpa/`.
-- `<imagery png>`: a QGIS 3.44 export of Esri World Imagery for the window (EPSG:32652, x 315,100 to 318,700 m, y 4,166,700 to 4,169,100 m, 1200 x 800 px) with the park boundary on top.
-- `<3d image>`: one 1600 x 1000 px frame exported from the QGIS 3D map view (terrain: the DSM, vertical scale 1.5, tile resolution 128 px; texture: Esri World Imagery and the park boundary).
 
 How the GEM-15 files were taken:
 
@@ -26,4 +27,6 @@ How the GEM-15 files were taken:
 3. Join the two cells of each model with Raster > Miscellaneous > Build Virtual Raster.
 4. Clip with Raster > Extraction > Clip Raster by Extent to x 309,000 to 336,000 m and y 4,161,000 to 4,179,000 m (EPSG:32652). The edges fall on the 15 m grid, so no resampling is needed.
 
-Sources: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0). Esri World Imagery (Esri, Maxar, Earthstar Geographics, and the GIS User Community). Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026, Bukhansan National Park (WDPA ID 10932).
+Sources: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0). Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026, Bukhansan National Park (WDPA ID 10932).
+
+The page itself uses MapLibre GL JS 5.24.2 (BSD 3-Clause, copied to `static/3d/lib/`). Its optional imagery layer loads EOxCloudless 2025 tiles from EOX in the reader's browser (EOxCloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2025, CC BY-NC-SA 4.0); the figures do not use it.

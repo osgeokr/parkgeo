@@ -1,16 +1,16 @@
 """ParkGeo article figure for the Google GEM-15 v1.1 story (English, logo on the figure).
 
-Usage: python parkgeo_gem15_hero.py <data dir> <imagery png> <fonts dir> <out dir>
+Usage: python parkgeo_gem15_hero.py <data dir> <fonts dir> <out dir>
 
 Inputs:
   <data dir>/GEM15_DSM_Bukhansan.tif    GEM-15 v1.1 DSM clipped to the Bukhansan rectangle (EPSG:32652, 15 m, band 1 = dsm)
   <data dir>/GEM15_DTM_Bukhansan.tif    GEM-15 v1.1 DTM, same grid
   <data dir>/wdpa/*-polygons.shp        Bukhansan National Park boundary (WDPCA, WDPA ID 10932)
-  <imagery png>                          QGIS 3.44 export of Esri World Imagery for the window below, 1200 x 800 px,
-                                         with the park boundary on top
 
 Window: EPSG:32652, x 315,100 to 318,700 m, y 4,166,700 to 4,169,100 m (3.6 km x 2.4 km), drawn at 3 m per px.
-The 15 m cells are drawn as squares (nearest neighbour), so nothing is smoothed.
+The 15 m cells are drawn as squares (nearest neighbour), so nothing is smoothed. The first panel is a shaded
+relief of the DSM (sun from the northwest, 45 degrees up), from the DSM smoothed bilinearly onto the 3 m grid;
+it uses no imagery, so the figure carries only the GEM-15 licence.
 
 DSM and DTM use GEM15_Cyclic_100m_ColorMap.txt (next to this script): ten colours from the GEM-15 Earth Engine
 app that repeat every 100 m. The heightmap is DSM minus DTM, from 0 to 25 m, as in the same app.
@@ -25,7 +25,7 @@ import tifffile
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
-DATA, IMAGERY, FONTS, OUT = (Path(a) for a in sys.argv[1:5])
+DATA, FONTS, OUT = (Path(a) for a in sys.argv[1:4])
 OUT.mkdir(parents=True, exist_ok=True)
 HERE = Path(__file__).resolve().parent
 
@@ -35,8 +35,8 @@ W, H = (X1 - X0) // RES, (Y1 - Y0) // RES  # 1200 x 800
 INK, MUTED, PARK = "#0c2a20", "#5b6b64", "#1a7f5a"
 NODATA = (201, 208, 204)
 FONT = '"Noto Sans","Segoe UI",Arial,sans-serif'
-SRC = ("Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0). Imagery: Esri, Maxar, "
-       "Earthstar Geographics, and the GIS User Community. Boundary: Protected Planet, WDPCA December 2026.")
+SRC = ("Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0). "
+       "Boundary: Protected Planet, WDPCA December 2026.")
 GREENS = [(0, (255, 255, 255)), (12.5, (116, 196, 118)), (25, (0, 68, 27))]
 
 
@@ -55,6 +55,32 @@ def read_window(path):
     cols = np.floor((xs - ox) / px).astype(int)
     rows = np.floor((oy - ys) / px).astype(int)
     return a[np.ix_(rows, cols)]
+
+
+def hillshade_window(path, az=315.0, alt=45.0):
+    """Shaded relief of band 1, sampled bilinearly onto the 3 m grid; empty cells take the nearest value."""
+    from scipy import ndimage
+    with tifffile.TiffFile(path) as tif:
+        page = tif.pages[0]
+        a = page.asarray().astype("float32")
+        tie = page.tags["ModelTiepointTag"].value
+        px = page.tags["ModelPixelScaleTag"].value[0]
+    if a.ndim == 3:
+        a = a[..., 0]
+    bad = ~np.isfinite(a)
+    if bad.any():
+        a = a[tuple(ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True))]
+    xs = X0 + (np.arange(W) + 0.5) * RES
+    ys = Y1 - (np.arange(H) + 0.5) * RES
+    C, Rr = np.meshgrid((xs - tie[3]) / px - 0.5, (tie[4] - ys) / px - 0.5)
+    z = ndimage.map_coordinates(a, [Rr, C], order=1)
+    gy, gx = np.gradient(z, RES)
+    slope = np.arctan(np.hypot(gx, gy))
+    aspect = np.arctan2(-gx, gy)
+    zen, azr = np.radians(90 - alt), np.radians(az)
+    hs = np.cos(zen) * np.cos(slope) + np.sin(zen) * np.sin(slope) * np.cos(azr - aspect)
+    g = np.clip(40 + 215 * hs, 0, 255).astype("uint8")
+    return Image.fromarray(np.dstack([g, g, g]))
 
 
 def cycle_stops():
@@ -107,7 +133,7 @@ dsm = read_window(DATA / "GEM15_DSM_Bukhansan.tif")
 dtm = read_window(DATA / "GEM15_DTM_Bukhansan.tif")
 cyc = cycle_stops()
 panels = [
-    ("Satellite image", "", Image.open(IMAGERY).convert("RGB").resize((W, H))),
+    ("Shaded relief", "of the DSM", draw_park(hillshade_window(DATA / "GEM15_DSM_Bukhansan.tif"))),
     ("DSM", "surface, with buildings and trees", draw_park(colour(dsm, cyc, True))),
     ("DTM", "bare earth", draw_park(colour(dtm, cyc, True))),
     ("Heightmap", "DSM minus DTM", draw_park(colour(dsm - dtm, GREENS, False))),

@@ -7,9 +7,9 @@ summary: "Version 1.1 of GEM-15, Google's near-global 15 m elevation dataset, cu
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/gem15-bukhansan-dsm-dtm-hero.png"
 imageFit: "contain"   # map figure: show whole, do not crop
-imageAlt: "Four maps of the same 3.6 km by 2.4 km area at the western edge of Bukhansan National Park: a satellite image of apartment blocks and wooded hills, the GEM-15 surface model with the blocks standing out, the GEM-15 terrain model where they are gone, and a heightmap in which the blocks are the darkest green"
-imageCaption: "Eunpyeong, a district at the western edge of Bukhansan National Park, in a satellite image, in the two GEM-15 v1.1 models and in the heightmap, the surface model minus the terrain model. In the two models, colours repeat every 100 m of height."
-imageCredit: "Maps: ParkGeo. Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0); Esri World Imagery; Protected Planet, WDPCA December 2026"
+imageAlt: "Four maps of the same 3.6 km by 2.4 km area at the western edge of Bukhansan National Park: a shaded relief of the GEM-15 surface model in which apartment blocks cast shadows, the same model in colour with the blocks standing out, the GEM-15 terrain model where they are gone, and a heightmap in which the blocks are the darkest green"
+imageCaption: "Eunpyeong, a district at the western edge of Bukhansan National Park, in a shaded relief of the surface model, in the two GEM-15 v1.1 models and in the heightmap, the surface model minus the terrain model. In the two models, colours repeat every 100 m of height."
+imageCredit: "Maps: ParkGeo. Data: Google GEM-15 v1.1 (This dataset is produced by Google, CC BY 4.0); Protected Planet, WDPCA December 2026"
 ---
 
 Google has released version 1.1 of GEM-15, its near-global elevation dataset at a 15 m grid. The update was added to the Earth Engine data catalog on 10 December, two months after version 1.0.
@@ -77,9 +77,9 @@ Subtracting the terrain model from the surface model gives a heightmap: the heig
 
 A 15 m cell mixes rooftops with the gaps between buildings, and trees with clearings. The heightmap is better read as the general height of the built-up and wooded cover than as the height of single buildings or trees.
 
-In three dimensions the difference is plain. QGIS can drape a satellite image over either model in its built-in 3D map view, with no plugin.
+In three dimensions the difference is plain. ParkGeo has put the two models on [a page that shows them in 2D and 3D side by side](/3d/bukhansan/), in the colours of the Earth Engine app. The two maps move together, and readers can switch between the surface model, the terrain model and the heightmap.
 
-![QGIS 3D view of the GEM-15 surface model over Eunpyeong, with apartment blocks rising from the valley and the ridges of Bukhansan behind](/images/2026/12/gem15-eunpyeong-dsm-3d.jpg "The surface model in the QGIS 3D map view, with heights exaggerated 1.5 times. Apartment blocks rise as spikes, while the ridges of Bukhansan stand behind. The white patches are cells with no value. *(Figure: ParkGeo. Data: Google GEM-15 v1.1; Esri World Imagery; Protected Planet, WDPCA December 2026)*")
+![The GEM-15 surface model over Eunpyeong in two views: from above on the left, and in 3D looking east on the right, with apartment blocks rising from the valley and the ridges of Bukhansan behind](/images/2026/12/gem15-eunpyeong-dsm-2d-3d.jpg "The surface model over Eunpyeong from above and in 3D, with heights exaggerated 1.5 times. Apartment blocks rise as spikes, while the ridges of Bukhansan stand behind. *(Figure: ParkGeo, from the 2D and 3D page. Data: Google GEM-15 v1.1; Protected Planet, WDPCA December 2026)*")
 
 ## Limits to keep in mind
 
@@ -104,7 +104,7 @@ In three dimensions the difference is plain. QGIS can drape a satellite image ov
 - GEM-15 v1.1 [STAC catalog](https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/stac/catalog.json), opened in [STAC Browser](https://radiantearth.github.io/stac-browser/).
 - Batchu, V. V., Neumann, M., Li, T., Allen, B., Zhang, J., and Van Arsdale, C. (2026). GEM-15: Global surface and terrain elevation models (15 meters) from sub-meter optical stereo imagery. EarthArXiv preprint. [doi:10.31223/X55N75](https://doi.org/10.31223/X55N75).
 - Elkhrachy, I. (2026). Inherited reference artefacts in Google's GEM-15. EarthArXiv preprint. [doi:10.31223/X5DV5N](https://doi.org/10.31223/X5DV5N).
-- Esri. [World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9). Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community.
 - UNEP-WCMC and IUCN (2026). [Protected Planet](https://www.protectedplanet.net): The World Database on Protected and Conserved Areas (WDPCA), December 2026. Bukhansan National Park, WDPA ID 10932.
 - Step-by-step guides in Korean: [about GEM-15](https://foss4g.tistory.com/2161) and [downloading it in QGIS](https://foss4g.tistory.com/2162) (in Korean).
-- Code, colour map and figures: [github.com/osgeokr/parkgeo](https://github.com/osgeokr/parkgeo/tree/main/analysis/gem15-2026-12)
+- ParkGeo. [GEM-15 in 2D and 3D: Bukhansan National Park](/3d/bukhansan/), interactive page made with [MapLibre GL JS](https://maplibre.org/).
+- Code, colour map, map tiles and figures: [github.com/osgeokr/parkgeo](https://github.com/osgeokr/parkgeo/tree/main/analysis/gem15-2026-12)

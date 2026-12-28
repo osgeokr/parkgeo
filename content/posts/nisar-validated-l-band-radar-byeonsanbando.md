@@ -57,7 +57,7 @@ NASA and ISRO agreed on a free and open data policy for NISAR. The data were rel
 
 The validated products start with data acquired from 21 October 2026.
 
-On 27 December, ParkGeo counted 135 validated scenes of one product type, GCOV, that touch mainland Korea. Each orbit track had five to seven passes, 12 days apart.
+On 27 December, ParkGeo counted 135 validated scenes of one product type, GCOV, inside a rectangle drawn around South Korea. Each orbit track had five to seven passes, 12 days apart.
 
 ## GCOV, the product that opens as a map
 
@@ -73,7 +73,7 @@ The grid spacing depends on the bandwidth of the radar mode:
 | 20 MHz | 20 m |
 | 5 MHz | 80 m |
 
-The scenes over Korea that ParkGeo looked at were mostly in the 40 MHz mode. They hold two polarizations, HH and HV, on a 10 m grid.
+Most of those scenes were taken in the 40 MHz mode. The scene ParkGeo used is one of them. It holds two polarizations, HH and HV, on a 10 m grid.
 
 ## Finding the scene in Vertex
 
@@ -124,7 +124,7 @@ Set beside the clear optical image, the pattern is easy to read. The wooded hill
 - **Radar images are grainy.** The noise, called speckle, is part of how radar images form. Averaging cells reduces it at the cost of detail.
 - **Dark does not always mean water.** The handbook notes that calm open water, bare ground and tidal flats can all return a low signal.
 - **The colours are not natural colours.** They show how the surface scatters radio waves, not what the eye would see.
-- **Files are large.** One scene over Korea is several gigabytes, with more than 30,000 cells on each side.
+- **Files are large.** The scene ParkGeo used is 5.59 GB, with more than 30,000 cells on each side.
 - **Check the frame edge.** A park at the edge of a frame may need the neighbouring frame, or a pass from another track.
 - **One scene is one moment.** This test looked at a single date. It did not measure change.
 

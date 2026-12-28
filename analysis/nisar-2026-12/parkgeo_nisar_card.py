@@ -98,7 +98,7 @@ h1{{font:700 58px/1.07 "Space Grotesk",sans-serif;letter-spacing:-0.02em;margin-
 <div class="stats">
   <div class="stat"><span class="big">24 cm</span>L-band radar wavelength,<br>sees through cloud</div>
   <div class="stat"><span class="big">12 days</span>between passes over<br>the same place</div>
-  <div class="stat"><span class="big">10 m</span>map-ready grid in the<br>scenes over Korea</div>
+  <div class="stat"><span class="big">10 m</span>map-ready grid in the<br>scene ParkGeo used</div>
 </div>
 <div class="foot"><div class="cta">READ THE TEST AT PARKGEO.ORG</div>
 <div class="cred">Data: NISAR L2 GCOV, NASA and ISRO, via ASF DAAC; contains modified<br>Copernicus Sentinel data 2026; Protected Planet, WDPCA</div></div>

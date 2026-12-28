@@ -10,6 +10,12 @@ imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Two satellite views of Byeonsanbando National Park on the west coast of Korea on the same day, with the park boundary in red: on the left a Sentinel-2 image in which cloud covers almost all of the park, on the right a NISAR radar image in which the wooded hills, a reservoir, farmland and the sea are all visible"
 imageCaption: "Byeonsanbando National Park on 14 December 2026 (UTC). Sentinel-2A, an optical satellite, saw mostly cloud. NISAR's L-band radar, 18 hours later and before sunrise, saw the whole park. The radar image combines the HH and HV polarizations."
 imageCredit: "Maps: ParkGeo. Data: NISAR L2 GCOV, NASA and ISRO, distributed by the Alaska Satellite Facility DAAC; contains modified Copernicus Sentinel data 2026; Protected Planet, WDPCA (WDPA ID 30712)"
+socialImage: "/images/social/nisar-validated-l-band-radar-byeonsanbando.jpg"
+socialText:
+  - "NISAR's validated radar data are free to download."
+  - "Validated L-band radar data from NISAR, the joint satellite of NASA and ISRO, have been open to everyone since 6 November. The radar sees through cloud, returns to the same place every 12 days and comes on a map-ready grid. ParkGeo downloaded one scene over Byeonsanbando National Park in Korea and set it beside a Sentinel-2 image of the same day, when cloud hid the park from the optical satellite."
+socialCredit: "Data: NISAR L2 GCOV, NASA and ISRO, via ASF DAAC; contains modified Copernicus Sentinel data 2026; Protected Planet (UNEP-WCMC and IUCN), WDPCA"
+socialTags: "#NISAR #SAR #radar #Lband #NASA #ISRO #Sentinel2 #remotesensing #earthobservation #opendata #GIS #Byeonsanbando #protectedareas #conservationtech #nationalparks"
 ---
 
 Validated data from NISAR, the radar satellite built by NASA and the Indian Space Research Organisation (ISRO), are now free for anyone to download. The Alaska Satellite Facility (ASF), which archives the data for NASA, opened the validated L-band products on 6 November.

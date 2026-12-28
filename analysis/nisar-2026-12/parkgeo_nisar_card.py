@@ -5,8 +5,9 @@ Usage: python parkgeo_nisar_card.py <panels png> <brand fonts dir> <Noto Sans di
 <panels png> is the two-panel figure from parkgeo_nisar_panels.py before the logo is added
 (2756 x 1550: Sentinel-2 on the left, NISAR on the right, a 170 px footer strip under each map).
 The card shows one map window. In the moving version the cloudy Sentinel-2 image is wiped away
-from left to right and the NISAR radar image of the same day appears under it (8 s, 30 fps, no sound).
-The still shows the wipe halfway.
+from left to right until the NISAR radar image of the same day covers the whole window, then the wipe
+line comes back to the middle and stays there, with both images in view (9 s, 30 fps, no sound).
+The still is that last frame.
 Requires: pillow, numpy, playwright (Chrome), ffmpeg
 """
 import base64, io, subprocess, sys
@@ -20,8 +21,10 @@ panels, BRAND, NOTO, OUT = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), Pa
 SLUG = "nisar-validated-l-band-radar-byeonsanbando"
 INK, MUTED, GRID, GREEN = "#0c2a20", "#5b6b64", "#dfe6e2", "#0f6b43"
 FONT = '"Noto Sans","Segoe UI",Arial,sans-serif'
-FPS, DURATION = 30, 8.0
-T_HOLD_A, T_WIPE = 1.3, 3.0            # seconds: optical image alone, then the wipe
+FPS = 30
+# seconds: optical image alone, wipe to all radar, radar alone, back to the middle, both in view
+T_HOLD_A, T_WIPE, T_HOLD_B, T_BACK, T_HOLD_MID = 1.0, 3.0, 1.2, 1.6, 2.2
+DURATION = T_HOLD_A + T_WIPE + T_HOLD_B + T_BACK + T_HOLD_MID
 MAP_W, MAP_H = 968, 700                # map window on the card, CSS px
 
 # ---- the two maps, cut from the panel figure on the same window
@@ -128,16 +131,32 @@ def frame(k):
     out[y0:y0 + h, x0:x] = B[y0:y0 + h, x0:x]
     if 0 < k < 1:
         out[y0:y0 + h, max(x0, x - 3):min(x0 + w, x + 3)] = 255      # the wipe line
+        if x0 + 30 < x < x0 + w - 30:                                # and its handle
+            im = Image.fromarray(out)
+            d = ImageDraw.Draw(im)
+            cy = y0 + h // 2
+            d.ellipse([x - 26, cy - 26, x + 26, cy + 26], fill=(255, 255, 255), outline=(12, 42, 32), width=3)
+            d.polygon([(x - 15, cy), (x - 5, cy - 9), (x - 5, cy + 9)], fill=(12, 42, 32))
+            d.polygon([(x + 15, cy), (x + 5, cy - 9), (x + 5, cy + 9)], fill=(12, 42, 32))
+            out = np.asarray(im)
     return out
 
 
-still = Image.fromarray(frame(0.5))
-d = ImageDraw.Draw(still)
-cx, cy = x0 + w // 2, y0 + h // 2
-d.ellipse([cx - 26, cy - 26, cx + 26, cy + 26], fill=(255, 255, 255), outline=(12, 42, 32), width=3)
-d.polygon([(cx - 15, cy), (cx - 5, cy - 9), (cx - 5, cy + 9)], fill=(12, 42, 32))
-d.polygon([(cx + 15, cy), (cx + 5, cy - 9), (cx + 5, cy + 9)], fill=(12, 42, 32))
-still.save(OUT / f"{SLUG}.jpg", quality=92)
+def ease(u):
+    u = min(max(u, 0), 1)
+    return u * u * (3 - 2 * u)
+
+
+def position(t):
+    """Where the wipe line is at time t: 0 at the left edge, 1 at the right edge."""
+    t1 = T_HOLD_A + T_WIPE
+    t2 = t1 + T_HOLD_B
+    if t < t2:
+        return ease((t - T_HOLD_A) / T_WIPE)
+    return 1 - 0.5 * ease((t - t2) / T_BACK)
+
+
+Image.fromarray(frame(0.5)).save(OUT / f"{SLUG}.jpg", quality=92)
 
 n = round(FPS * DURATION)
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1350",
@@ -145,9 +164,6 @@ ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "
                        "-preset", "medium", "-movflags", "+faststart", str(OUT / f"{SLUG}-card.mp4")],
                       stdin=subprocess.PIPE)
 for i in range(n):
-    t = i / FPS
-    u = min(max((t - T_HOLD_A) / T_WIPE, 0), 1)
-    k = u * u * (3 - 2 * u)                                          # ease in and out
-    ff.stdin.write(frame(k).tobytes())
+    ff.stdin.write(frame(position(i / FPS)).tobytes())
 ff.stdin.close(); ff.wait()
 print("card ok", (x0, y0, w, h))

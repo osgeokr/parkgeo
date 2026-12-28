@@ -5,7 +5,7 @@ Code and figures behind [NISAR's validated radar data are free to download: a fi
 - `parkgeo_nisar_gcov_park.py`: reads one or more NISAR L2 GCOV files (HDF5), cuts a rectangle around the park, converts HH and HV backscatter from linear power to decibels, writes a two-band GeoTIFF and an HH, HV and ratio composite (R = HH from -17 to -2 dB, G = HV from -24 to -9 dB, B = HH/HV ratio, averaged 2 x 2 to 20 m).
 - `parkgeo_nisar_panels.py`: draws two maps on the same extent side by side (a Sentinel-2 true colour image and the NISAR composite), with the park boundary, a scale bar and a north arrow.
 - `parkgeo_nisar_logo.py`: puts the ParkGeo logo on the two-panel figure.
-- `parkgeo_nisar_card.py`: the Instagram card as a still (1080 x 1350) and as a moving version (MP4, 8 s), in which the cloudy Sentinel-2 image is wiped away and the NISAR image appears under it.
+- `parkgeo_nisar_card.py`: the Instagram card as a still (1080 x 1350) and as a moving version (MP4, 9 s), in which the cloudy Sentinel-2 image is wiped away, the NISAR image covers the window, and the wipe line comes back to the middle.
 - `figures/`: the figures as published, including the ASF Vertex screenshot.
 
 ```

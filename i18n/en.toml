@@ -1,5 +1,7 @@
 tagline = "Protected Area Tech News"
 siteDescription = "ParkGeo is an independent, non-commercial publication covering geospatial data, open-source tools and field technology for protected area management. Each article explains what a technology is, how to get started with it, and how it can be used in protected areas."
+siteDescriptionShort = "Independent news on geospatial data, open-source tools and field technology for protected areas."
+latestIn = "Latest in"
 edition = "Weekly edition"
 sections = "Sections"
 skip = "Skip to content"

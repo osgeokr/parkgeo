@@ -7,8 +7,16 @@
 <title>{{ if .IsHome }}{{ site.Title }}: {{ T "tagline" }}{{ else }}{{ .Title }} | {{ site.Title }}: {{ T "tagline" }}{{ end }}</title>
 {{- $desc := T "siteDescription" -}}
 {{- if not .IsHome -}}{{- $desc = .Params.summary | default .Summary | default $desc | plainify | truncate 160 -}}{{- end }}
-<meta name="description" content="{{ $desc }}">
-<meta name="robots" content="max-image-preview:large">
+{{- /* Search description: the front page and the section pages lead with their newest article. */}}
+{{- $metaDesc := $desc }}
+{{- if .IsHome }}
+{{- with where site.RegularPages "Section" "posts" }}{{ $metaDesc = printf "%s: %s. %s" (T "latest") (index . 0).Title (T "siteDescriptionShort") }}{{ end }}
+{{- else if eq .Kind "term" }}
+{{- with .Pages.ByDate.Reverse }}{{ $metaDesc = printf "%s %s: %s. %s" (T "latestIn") $.Title (index . 0).Title (T "siteDescriptionShort") }}{{ end }}
+{{- end }}
+<meta name="description" content="{{ $metaDesc }}">
+{{- /* /posts/ repeats the front page and /categories/ is only an index: keep both out of search results. */}}
+<meta name="robots" content="{{ if in (slice "section" "taxonomy") .Kind }}noindex, follow{{ else }}max-image-preview:large{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}: {{ T "tagline" }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}: {{ T "tagline" }}{{ else }}{{ .Title }}{{ end }}">
@@ -45,6 +53,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
 <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+{{- if .IsHome }}
+{{- /* Site name shown in Google results */}}
+{{- $site := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "alternateName" (slice (printf "%s: %s" site.Title (T "tagline")) "parkgeo.org") "url" .Permalink }}
+<script type="application/ld+json">{{ $site | jsonify | safeJS }}</script>
+{{- end }}
 {{- if and .IsPage (eq .Section "posts") }}
 {{- $name := .Params.author | default site.Params.author }}
 {{- $author := dict "@type" "Person" "name" $name }}

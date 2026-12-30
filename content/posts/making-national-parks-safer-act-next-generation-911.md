@@ -54,7 +54,11 @@ Two federal reports give part of the picture, and they do not line up neatly.
 
 GAO counted 41 Park Service call centers in a report of September 2024. That figure covers centers that receive 911 calls directly or by transfer. At the time, the agency did not plan to implement NG911. Its officials told GAO that a few centers had more advanced equipment than the others.
 
-The second report comes from the Emergency Communications Preparedness Center, a federal interagency group, and covers 2023. It says most Park Service dispatch centers are secondary answering points, without 911 trunk lines of their own. Six had such lines, and five of those six had already moved to NG911.
+The Interior Department, which oversees the Park Service, has since backed the bill. In a statement to a House subcommittee in March 2026 it said it supports H.R. 7031.
+
+Its testimony on the Senate version, in December 2025, also gives a sense of scale. The 41 dispatch centers serve more than 125 park sites, as well as partner agencies. The department warned that the change needs major investment, may take several years and depends in part on each state's own 911 laws and plans.
+
+The second federal report comes from the Emergency Communications Preparedness Center, a federal interagency group, and covers 2023. It says most Park Service dispatch centers are secondary answering points, without 911 trunk lines of their own. Six had such lines, and five of those six had already moved to NG911.
 
 So a small group appears to be well ahead while most have not started. The assessment would replace that patchwork with a center-by-center list.
 
@@ -62,7 +66,7 @@ So a small group appears to be well ahead while most have not started. The asses
 
 GAO looked at one park in detail. Yosemite's call center runs day and night and takes about 4,000 calls a year, most of them medical. It serves about 1,800 permanent residents and 3.9 million visitors a year.
 
-It was still using older equipment when GAO reviewed it. NG911-ready equipment had been installed, however, and was waiting for tests to finish.
+It was still using older equipment when GAO reviewed it. NG911-ready equipment had been installed, however, and was waiting for tests to finish. In the House debate on 9 December this year, Yosemite was named as one of the few parks that now have NG911 infrastructure.
 
 The state paid for it. California's Office of Emergency Services supports NG911 at 14 federal centers, three of them run by the Park Service, mainly so that they can keep working with the local centers around them.
 
@@ -83,8 +87,11 @@ The bill is American, but its questions work for any protected area. These are P
 
 ## Sources
 
-- US Congress. [H.R. 7031, Making National Parks Safer Act](https://www.govinfo.gov/content/pkg/BILLS-119hr7031eh/xhtml/BILLS-119hr7031eh.html), text passed by the House on 9 December 2026 and by the Senate without amendment on 16 December.
+- US Congress. [H.R. 7031, Making National Parks Safer Act](https://www.govinfo.gov/app/details/BILLS-119hr7031enr), final text as passed by both chambers, 22 December 2026.
 - US Congress. [Bill status record for H.R. 7031](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7031.xml), read on 30 December 2026.
+- US Congress. [Congressional Record, House debate on H.R. 7031](https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6707.htm), 9 December 2026.
+- Department of the Interior (18 March 2026). [Statement for the record on H.R. 7031](https://edit.doi.gov/ocl/pending-legislation-116).
+- Department of the Interior (9 December 2025). [Testimony on S. 290, the Senate version of the bill](https://www.doi.gov/sites/default/files/documents/2026-02/final-testimony-dec-9-senr-np-legislative-hearing-1.pdf).
 - Congressional Budget Office (23 November 2026). [Cost estimate for H.R. 7031](https://www.cbo.gov/publication/62928).
 - Government Accountability Office (September 2024). [Next Generation 911: Some Federal Agencies Have Begun Planning, but Few Have Upgraded Their Call Centers](https://www.gao.gov/products/gao-24-106783), GAO-24-106783.
 - Emergency Communications Preparedness Center (December 2024). [Annual Strategic Assessment, calendar year 2023](https://www.govinfo.gov/content/pkg/CMR-HS2-00193188/pdf/CMR-HS2-00193188.pdf), page 32.

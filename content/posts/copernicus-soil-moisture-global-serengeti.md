@@ -86,6 +86,8 @@ No single pass covers the whole park. The pass on 5 March left out the western t
 
 Where the two passes overlap, the later one is lower by 5.3 points in March and 1.6 points in August. They were taken three days apart and at different times of day, so the seam is not a like-for-like join.
 
+{{< related "posts/nisar-validated-l-band-radar-byeonsanbando" >}}
+
 ## Limits to keep in mind
 
 - **The values are relative.** A reading of 40% in sandy soil and 40% in clay are not the same amount of water.

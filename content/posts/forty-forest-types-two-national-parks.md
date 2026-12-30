@@ -69,6 +69,8 @@ And in both parks the mix of classes changes sharply at the boundary. Around Jir
 
 Valle Nuevo's other land also needs a field check. The class includes grassland and sparse woodland as well as cropland, so the 197 km² cannot be read as farmland. It is probably a mix of highland grassland, burned areas and fields.
 
+{{< related "posts/google-gem-15-v1-1-elevation-bukhansan" >}}
+
 ## How to run it on another park
 
 The data is free under a CC BY 4.0 licence. It is available in Google Earth Engine as `projects/nature-trace/assets/forest_typology/forest_typology_2020_v1_0_collection` and as downloadable tiles on Figshare, grouped by grid zone.

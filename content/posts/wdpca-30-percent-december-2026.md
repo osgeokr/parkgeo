@@ -1,5 +1,5 @@
 ---
-title: "Only 13 of 247 countries and territories top 30% protection on both land and sea"
+title: "30x30: only 13 of 247 countries and territories protect 30% of both land and sea"
 slug: "wdpca-30-percent-december-2026"
 date: 2026-12-05T22:00:00-04:00
 categories: ["policy"]
@@ -54,6 +54,8 @@ Algeria goes from 4.66% of land to 54.41%, and Morocco from 2.14% to 33.75%. The
 Ghana, Guernsey, Uruguay and Colombia also gain more than seven percentage points on land, and Colombia and Canada gain the most at sea.
 
 Elsewhere the effect is small. Globally, OECMs add 1.17 percentage points on land and 0.28 at sea.
+
+{{< related "posts/arabian-oryx-range-protected-areas" >}}
 
 ## How to collect the figures
 

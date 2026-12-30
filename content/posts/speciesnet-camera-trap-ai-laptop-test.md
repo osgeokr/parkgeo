@@ -1,5 +1,5 @@
 ---
-title: "Google's free camera trap AI runs on an ordinary laptop, and one country code can change its answers"
+title: "SpeciesNet tested: Google's free camera trap AI runs on an ordinary laptop"
 slug: "speciesnet-camera-trap-ai-laptop-test"
 date: 2026-12-06T13:55:00-04:00
 categories: ["fieldtech"]

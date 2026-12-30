@@ -2,7 +2,8 @@
 title: "QGIS 4.4 is out: LTR release date now set for 26 March 2027"
 slug: "qgis-4-4-long-term-release-march-2027"
 date: 2026-12-06T10:30:00-04:00
-lastmod: 2026-12-14T16:58:00-04:00
+lastmod: 2026-12-29T20:10:00-04:00
+updateNote: "Updated on 29 December 2026: the release schedule now comes first and includes versions 4.4.1 and 3.44.17."
 categories: ["opensource"]
 summary: "QGIS 4.4 came out on 20 November 2026 but is not yet the long-term release (LTR). The road map sets that for 26 March 2027. Schedule, changes and what to test."
 author: "Byeong-Hyeok Yu"
@@ -25,6 +26,22 @@ Until 26 March 2027, the long-term release remains QGIS 3.44, according to the p
 
 For protected area offices that depend on the free mapping software, the message is to stay where they are for now and use the time to prepare.
 
+## QGIS release schedule to March 2027
+
+| Date | Latest release | Long-term release |
+| :--- | :--- | :--- |
+| 20 November 2026 (released) | 4.4.0 | 3.44.16 |
+| 18 December 2026 (released) | 4.4.1 | 3.44.17 |
+| 15 January 2027 | 4.4.2 | 3.44.18 |
+| 12 February 2027 | 4.4.3 | 3.44.19 |
+| 26 March 2027 | 4.6.0 | 4.4.4 |
+
+QGIS 3.44 is the last version of the 3.x series. Its final scheduled update, 3.44.19, is due on 12 February. After 26 March it will still run, but no further fixes are planned.
+
+QGIS 4.4 then receives fixes until October 2027. The next long-term release, QGIS 4.8, is due to take its place on 19 November 2027.
+
+These are plans, not promises. The dates have already moved, and the project has said it would rather delay than release with blocking problems.
+
 ## The long-term release has moved three times
 
 QGIS publishes a new version every four months. Every third one becomes a long-term release, which receives fixes for about a year and is the one aimed at organisations that cannot change software often.
@@ -41,20 +58,6 @@ The rule they applied was simple. Any problem that appears in QGIS 4.4 but not i
 
 The release followed on 20 November. The road map now shows version 4.4.4 entering the long-term slot on 26 March 2027.
 
-## QGIS release schedule to March 2027
-
-| Date | Latest release | Long-term release |
-| :--- | :--- | :--- |
-| 20 November 2026 | 4.4.0 | 3.44.16 |
-| 18 December 2026 | 4.4.1 | 3.44.17 |
-| 15 January 2027 | 4.4.2 | 3.44.18 |
-| 12 February 2027 | 4.4.3 | 3.44.19 |
-| 26 March 2027 | 4.6.0 | 4.4.4 |
-
-QGIS 3.44 is the last version of the 3.x series. Its final scheduled update, 3.44.19, is due on 12 February. After 26 March it will still run, but no further fixes are planned.
-
-These are plans, not promises. The dates have already moved, and the project has said it would rather delay than release with blocking problems.
-
 ## What changes in QGIS 4
 
 The interface looks much the same. The differences that matter to an office are mostly under the surface.
@@ -64,6 +67,8 @@ The interface looks much the same. The differences that matter to an office are 
 - **DB Manager.** The database tool that shipped with QGIS for years is no longer included in 4.4. A notice points users to a community plugin that replaces it.
 
 QGIS 4.4 also adds features of its own. One is useful in the field: a tool that writes map tiles into a single GeoPackage file, which makes it easier to carry a background map on a tablet without a connection. Several terrain and water-flow tools that used to need the separate SAGA program are now built in.
+
+{{< related "posts/orfeo-toolbox-10-nisar-pleiades-neo" >}}
 
 ## How to test without risk
 
@@ -79,7 +84,7 @@ The separate settings folder means QGIS 3.44 and QGIS 4.4 can sit on the same co
 ## What park offices should do
 
 - **Do not switch production work yet.** The project itself does not call 4.4 a long-term release. Training materials, field workflows and shared projects should stay on 3.44 until 4.4.4 arrives.
-- **List your plugins now.** Field data tools, connectors and in-house scripts are where an upgrade usually breaks. Three and a half months is enough to find out which ones are ready.
+- **List your plugins now.** Field data tools, connectors and in-house scripts are where an upgrade usually breaks. There is time until late March to find out which ones are ready.
 - **Check who uses DB Manager.** Staff who load data into PostGIS or GeoPackage with it will need the community plugin.
 - **Plan the change for April or later.** QGIS 3.44 keeps working after its last update, so there is no need to change on the day.
 - **Watch the road map.** The date has moved three times. It may move again.
@@ -88,7 +93,8 @@ The separate settings folder means QGIS 3.44 and QGIS 4.4 can sit on the same co
 
 ## Sources
 
-- QGIS.org. [Road map](https://www.qgis.org/resources/roadmap/), read on 6 December 2026.
+- QGIS.org. [Road map](https://www.qgis.org/resources/roadmap/), read on 29 December 2026.
+- QGIS on GitHub. [Releases 4.4.1 and 3.44.17](https://github.com/qgis/QGIS/releases), 18 December 2026.
 - QGIS.org. [Changelog for QGIS 4.4](https://qgis.org/project/visual-changelogs/visualchangelog44/), 20 November 2026.
 - QGIS.org blog (4 November 2026). [Where is QGIS 4.4.0?](https://blog.qgis.org/2026/11/04/where-is-qgis-4.4.0/)
 - QGIS.org blog (3 October 2026). [Release schedule changes for next QGIS LTR](https://blog.qgis.org/2026/10/03/release-schedule-changes-for-next-qgis-ltr/).

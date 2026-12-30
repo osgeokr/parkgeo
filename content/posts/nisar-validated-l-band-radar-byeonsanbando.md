@@ -119,6 +119,8 @@ In the radar image, red is the HH polarization, green is HV, and blue is the rat
 
 Set beside the clear optical image, the pattern is easy to read. The wooded hills are bright in both polarizations. The sea and the reservoir inside the park send almost nothing back and stay dark. On the plain east of the park, field boundaries show as a grid.
 
+{{< related "posts/orfeo-toolbox-10-nisar-pleiades-neo" >}}
+
 ## Limits to keep in mind
 
 - **Radar images are grainy.** The noise, called speckle, is part of how radar images form. Averaging cells reduces it at the cost of detail.

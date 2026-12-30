@@ -43,6 +43,8 @@ The release announcement lists four additions that users will notice.
 
 The announcement gives one line for each of these and does not say how far the support goes, for example which NISAR product levels can be read. The full list of changes is in the release notes in the project's repository.
 
+{{< related "posts/nisar-validated-l-band-radar-byeonsanbando" >}}
+
 ## What breaks, and for whom
 
 The announcement describes version 10 as a major release with "many breaking changes". It names three.

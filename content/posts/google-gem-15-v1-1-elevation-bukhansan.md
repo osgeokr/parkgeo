@@ -36,6 +36,8 @@ The data cover latitudes from 60°S to 84°N. Russia, China, Mongolia, Greenland
 
 The catalog labels the dataset experimental and under review.
 
+{{< related "posts/nisar-validated-l-band-radar-byeonsanbando" >}}
+
 ## How much better version 1.1 is
 
 The catalog page compares each model with a common free alternative: Copernicus GLO-30 for the surface model and FABDEM for the terrain model. The figures below are root mean square errors against aerial lidar, across nine datasets.

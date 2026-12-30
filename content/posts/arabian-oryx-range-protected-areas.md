@@ -66,6 +66,8 @@ Protected areas cover far more of the oryx's former range than the oryx does. Th
 
 That figure is not a count of places ready for oryx. A protected area on the map may be mountain, coast or grazed land, and the WDPCA does not record whether a site is fenced, patrolled or suitable. It does suggest that land set aside in law is not what limits the species.
 
+{{< related "posts/wdpca-30-percent-december-2026" >}}
+
 ## How to run it on another species
 
 The range data is free for non-commercial use from the species page on the Red List website, under Download, Spatial data. It requires a free account and a short description of the intended use. The raw files may not be redistributed.

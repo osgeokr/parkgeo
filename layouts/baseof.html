@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="de320d29f542156c3ea74137f821f86785cbe642">
-<title>{{ if .IsHome }}{{ site.Title }}: {{ T "tagline" }}{{ else }}{{ .Title }} | {{ site.Title }}: {{ T "tagline" }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}: {{ T "tagline" }}{{ else if and .IsPage (eq .Section "posts") }}{{ .Title }} | {{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}: {{ T "tagline" }}{{ end }}</title>
 {{- $desc := T "siteDescription" -}}
 {{- if not .IsHome -}}{{- $desc = .Params.summary | default .Summary | default $desc | plainify | truncate 160 -}}{{- end }}
 {{- /* Search description: the front page and the section pages lead with their newest article. */}}

@@ -1,8 +1,10 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 {{- $cutoff := now.AddDate 0 0 -2 }}
+{{- $count := 0 }}
 {{- range where site.RegularPages "Section" "posts" }}
 {{- if and (.Date.After $cutoff) (not .Params.sample) }}
+{{- $count = add $count 1 }}
   <url>
     <loc>{{ .Permalink }}</loc>
     <news:news>
@@ -13,6 +15,15 @@
       <news:publication_date>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</news:publication_date>
       <news:title>{{ .Title }}</news:title>
     </news:news>
+  </url>
+{{- end }}
+{{- end }}
+{{- /* An empty file is reported as an error, so with no article from the last two days the newest one is listed
+     as a plain URL. Google asks for the news tags to be left off articles older than two days. */}}
+{{- if eq $count 0 }}
+{{- range first 1 (where site.RegularPages "Section" "posts") }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
   </url>
 {{- end }}
 {{- end }}

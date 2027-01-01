@@ -9,7 +9,7 @@ image: "/images/2026/12/galapagos-sst-el-nino-hero.png"
 imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Two sea surface temperature maps of the Galápagos Marine Reserve for 1 to 12 December: the 1991-2020 average, mostly blue, 23.5°C, and 2026, entirely red, 29.4°C. Below, a chart from June to December in which the 2026 line stays far above the average and rises from late August"
 imageCaption: "Sea surface temperature in and around the Galápagos Marine Reserve (white outline) on 1-12 December, the 1991-2020 average and 2026. The figures are averages inside the reserve. The chart follows both from 1 June, with 1-12 December shaded. Satellite images of the islands are from 2016-2017 and are there for orientation only."
-imageCredit: "Maps: ParkGeo. Data: ESA SST CCI and C3S, Copernicus Marine Service; Protected Planet, WDPCA December 2026 (WDPA ID 11753); Sentinel-2 cloudless 2016 by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017"
+imageCredit: "Maps: ParkGeo. Data: ESA SST CCI Analysis v3, Copernicus Marine Service; Protected Planet, WDPCA December 2026 (WDPA ID 11753); Sentinel-2 cloudless 2016 by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017"
 ---
 
 The sea around the Galápagos Islands has been warmer than on the same date in any other year since 1980, every day from 31 August to 12 December. That makes 104 days in a row, up to the last day in the data ParkGeo analysed.
@@ -30,7 +30,7 @@ The islands sit near the eastern end of that warming. In November, the sea off E
 
 ParkGeo mapped the reserve on every second day from 1 June to 12 December. Press play, or drag along the chart to pick a date. The buttons swap the map on the left between the 1991-2020 average and three strong El Niño years.
 
-{{< interactive src="/interactive/galapagos-sst/" title="Interactive map: sea surface temperature in the Galápagos Marine Reserve, 1 June to 12 December, 2026 compared with the 1991-2020 average, 1982, 1997 and 2015" caption="Sea surface temperature on every second day, 1 June to 12 December. Figures and lines are averages inside the Galápagos Marine Reserve." credit="Map: ParkGeo. Data: ESA SST CCI and C3S, Copernicus Marine Service; Protected Planet, WDPCA; Sentinel-2 cloudless 2016 by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017" >}}
+{{< interactive src="/interactive/galapagos-sst/" title="Interactive map: sea surface temperature in the Galápagos Marine Reserve, 1 June to 12 December, 2026 compared with the 1991-2020 average, 1982, 1997 and 2015" caption="Sea surface temperature on every second day, 1 June to 12 December. Figures and lines are averages inside the Galápagos Marine Reserve." credit="Map: ParkGeo. Data: ESA SST CCI Analysis v3, Copernicus Marine Service; Protected Planet, WDPCA; Sentinel-2 cloudless 2016 by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017" >}}
 
 In a normal year the water west of Isabela, the largest island, is the coldest in the reserve. Cold, nutrient-rich water wells up there from below. On the average map for early December it shows as a dark blue patch near 20°C. On the 2026 map the patch is gone.
 
@@ -44,7 +44,7 @@ Choose 1997 and the two years run close together until the end of August. Then t
 | November | 28.8 | 27.1 | 26.0 | 26.0 | 23.2 |
 | 1-12 Dec | 29.4 | 27.6 | 26.8 | 26.6 | 23.5 |
 
-Averages inside the reserve. Normal is the 1991-2020 average. Source: ParkGeo, from ESA SST CCI and C3S data.
+Averages inside the reserve. Normal is the 1991-2020 average. Source: ParkGeo, from ESA SST CCI Analysis v3 data.
 
 In early December 2026 the reserve was 5.9°C above its average and 1.8°C warmer than in 1997.
 
@@ -54,7 +54,7 @@ December is not when the sea around the Galápagos is warmest. In an average yea
 
 The two strongest El Niño events in the record followed the same calendar. In 1982-83 the reserve peaked on 20 April, at 30.3°C. In 1997-98 it peaked on 10 March, at 30.2°C.
 
-![Daily sea surface temperature averaged over the Galápagos Marine Reserve from June to May. The 2026-27 line reaches 29.7°C on 12 December, above every other year at that date. The 1997-98 and 1982-83 lines reach about 30.2 to 30.3°C in March and April. The 2015-16 line peaks at 28.6°C in March](/images/2026/12/galapagos-sst-daily-el-nino-years.png "Daily sea surface temperature averaged over the Galápagos Marine Reserve, June to May. *(Chart: ParkGeo. Data: ESA SST CCI and C3S, Copernicus Marine Service; Protected Planet, WDPCA)*")
+![Daily sea surface temperature averaged over the Galápagos Marine Reserve from June to May. The 2026-27 line reaches 29.7°C on 12 December, above every other year at that date. The 1997-98 and 1982-83 lines reach about 30.2 to 30.3°C in March and April. The 2015-16 line peaks at 28.6°C in March](/images/2026/12/galapagos-sst-daily-el-nino-years.png "Daily sea surface temperature averaged over the Galápagos Marine Reserve, June to May. *(Chart: ParkGeo. Data: ESA SST CCI Analysis v3, Copernicus Marine Service; Protected Planet, WDPCA)*")
 
 On 12 December 2026 the average stood at 29.7°C, about half a degree below the 1983 record, with the warm season only beginning.
 
@@ -78,7 +78,7 @@ These are risks drawn from past events. How the animals have fared this time wil
 
 ## Where the numbers come from
 
-The data are the European Space Agency's sea surface temperature climate record, ESA SST CCI, in its version 3 analysis, continued to the present by the Copernicus Climate Change Service (C3S). The Copernicus Marine Service distributes it free of charge, after registration.
+The data are the European Space Agency's sea surface temperature climate record, ESA SST CCI, in its version 3 analysis. The record proper runs from 1980 to 2021. An interim extension made with the same methods carries it to the present, funded by the Copernicus Climate Change Service (C3S) in 2022 and again from 2025, and by two UK programmes in between. The Copernicus Marine Service distributes the data free of charge, after registration.
 
 It combines measurements from many satellites into one map a day, without gaps, on a grid of 0.05 degrees, about 5.5 km. Each value estimates the average temperature of that day at a depth of 20 cm.
 
@@ -105,7 +105,7 @@ ParkGeo took the reserve boundary from the December 2026 edition of the World Da
 - NOAA Climate Prediction Center. [El Niño/Southern Oscillation Diagnostic Discussion](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml), 10 December 2026. The next update is due on 14 January 2027.
 - Charles Darwin Foundation. [El Niño 2026 in Galápagos](https://www.darwinfoundation.org/en/news/all-news-stories/el-nino-2026-in-galapagos/), 4 September 2026.
 - Charles Darwin Foundation. [2026 Year End Campaign](https://www.darwinfoundation.org/en/get-involved/2026-year-end-campaign/), for the observations of water temperature, upwelling and sharks.
-- Copernicus Marine Service. [ESA SST CCI and C3S reprocessed sea surface temperature analyses](https://doi.org/10.48670/moi-00169), product SST_GLO_SST_L4_REP_OBSERVATIONS_010_024, daily data from 1 January 1980 to 12 December 2026.
+- Copernicus Marine Service. [ESA SST CCI and C3S reprocessed sea surface temperature analyses](https://doi.org/10.48670/moi-00169), product SST_GLO_SST_L4_REP_OBSERVATIONS_010_024, dataset ESACCI-GLO-SST-L4-REP-OBS-SST (ESA SST CCI Analysis v3), daily data from 1 January 1980 to 12 December 2026.
 - Embury, O. et al. (2024). [Satellite-based time-series of sea-surface temperature since 1980 for climate applications](https://doi.org/10.1038/s41597-024-03147-w). Scientific Data 11, 326.
 - UNEP-WCMC and IUCN (2026). [Protected Planet](https://www.protectedplanet.net): The World Database on Protected and Conserved Areas (WDPCA), December 2026. Galápagos Marine Reserve, WDPA ID 11753.
 - EOX IT Services GmbH. [Sentinel-2 cloudless 2016](https://s2maps.eu) (contains modified Copernicus Sentinel data 2016 and 2017), CC BY 4.0, used for the islands.

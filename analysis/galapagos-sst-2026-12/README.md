@@ -18,8 +18,8 @@ python galapagos_interactive.py results fonts out
 
 The inputs are not included:
 
-- ESA SST CCI and C3S analysis, product `SST_GLO_SST_L4_REP_OBSERVATIONS_010_024`, from the [Copernicus Marine Service](https://doi.org/10.48670/moi-00169) (free account).
+- ESA SST CCI Analysis v3, product `SST_GLO_SST_L4_REP_OBSERVATIONS_010_024`, dataset `ESACCI-GLO-SST-L4-REP-OBS-SST`, from the [Copernicus Marine Service](https://doi.org/10.48670/moi-00169) (free account).
 - The reserve boundary from the World Database on Protected and Conserved Areas (WDPCA), December 2026, WDPA ID 11753. The drawing scripts read it as `results/galapagos_mr_boundary.json`, a list of polygons in GeoJSON coordinate order.
 - Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0), cut to 92.8734-88.4466 W and 2.34 S-2.64 N.
 
-Sources: ESA SST CCI and C3S, Copernicus Marine Service. Protected Planet (UNEP-WCMC and IUCN), WDPCA, Galápagos Marine Reserve. Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017).
+Sources: ESA SST CCI Analysis v3, Copernicus Marine Service. Protected Planet (UNEP-WCMC and IUCN), WDPCA, Galápagos Marine Reserve. Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017).

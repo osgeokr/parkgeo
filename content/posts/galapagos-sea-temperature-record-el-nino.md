@@ -28,7 +28,7 @@ The islands sit near the eastern end of that warming. In November, the sea off E
 
 ## Watch the sea warm up, day by day
 
-ParkGeo mapped the reserve on every second day from 1 June to 12 December. Press play, or drag the white handle under the chart to pick a date. The arrows move it two days at a time. The buttons swap the map on the left between the 1991-2020 average and three strong El Niño years.
+ParkGeo mapped the reserve on every second day from 1 June to 12 December. Press play, or drag the white bar across the chart to pick a date. The buttons swap the map on the left between the 1991-2020 average and three strong El Niño years.
 
 {{< interactive src="/interactive/galapagos-sst/" title="Interactive map: sea surface temperature in the Galápagos Marine Reserve, 1 June to 12 December, 2026 compared with the 1991-2020 average, 1982, 1997 and 2015" caption="Sea surface temperature on every second day, 1 June to 12 December. Figures and lines are averages inside the Galápagos Marine Reserve." credit="Map: ParkGeo. Data: ESA SST CCI Analysis v3, Copernicus Marine Service; Protected Planet, WDPCA; Sentinel-2 cloudless 2016 by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017" >}}
 

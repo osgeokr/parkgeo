@@ -283,9 +283,8 @@ h1 a:hover, h3 a:hover { text-decoration: underline; text-decoration-color: var(
 @media (max-width: 860px) { .cat-row h2 { font-size: 17.5px; } .cat-row .dek { display: block; font-size: 14.5px; } }
 
 /* interactive figures (shortcode: interactive) */
-.interactive { margin: 26px 0; container-type: inline-size; }
-.interactive iframe { display: block; width: 100%; border: 0; background: #04070b; aspect-ratio: var(--ratio); }
-@container (max-width: 559.9px) { .interactive iframe { aspect-ratio: var(--ratio-phone); } }
+.interactive { margin: 26px 0; }
+.interactive iframe { display: block; width: 100%; border: 0; background: #04070b; }
 @media print { .interactive iframe { display: none; } }
 
 /* phones: wide tables scroll inside the column, long file names wrap */

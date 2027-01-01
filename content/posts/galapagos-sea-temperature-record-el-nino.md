@@ -1,7 +1,7 @@
 ---
 title: "El Niño has kept Galápagos waters at record warmth for the time of year for 104 days in a row"
 slug: "galapagos-sea-temperature-record-el-nino"
-date: 2026-12-31T21:00:00-04:00
+date: 2026-12-31T22:26:00-04:00
 categories: ["data"]
 summary: "Satellite-based data show the Galápagos Marine Reserve averaging 29.4°C in early December, 5.9°C above normal and 1.8°C warmer than at the same point of the great El Niño of 1997. An interactive map follows the sea day by day from June, and past events suggest the warmest weeks may still lie ahead."
 author: "Byeong-Hyeok Yu"

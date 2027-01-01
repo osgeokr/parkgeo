@@ -6,6 +6,7 @@ Code and figures behind [El Niño has kept Galápagos waters at record warmth fo
 - `galapagos_daily_maps.py`: daily maps, 1 June to 12 December, for the 1991-2020 average and 1982, 1997, 2015 and 2026.
 - `parkgeo_galapagos_figures.py`: the June to May curves, and helpers shared with the next script.
 - `galapagos_interactive.py` with `galapagos_template.html`: the interactive map, the 1600 x 900 still and an MP4. The small locator map on the still uses `neighbours_50m.json` (Natural Earth 1:50m, public domain, cut from the world-atlas package).
+- `galapagos_videos.py`: the news card (JPEG and MP4, 1080 x 1350) and the LinkedIn video (1920 x 1080), made from the interactive page.
 - `results/daily_sst_Galapagos.csv`: daily mean (°C) and mean cell uncertainty (K) for the reserve, 1 January 1980 to 12 December 2026.
 - `figures/`: the figures as published.
 
@@ -14,6 +15,7 @@ python sst_protected_areas.py
 python galapagos_daily_maps.py
 python parkgeo_galapagos_figures.py results fonts out
 python galapagos_interactive.py results fonts out
+python galapagos_videos.py out/galapagos-sea-temperature.html results out
 ```
 
 The inputs are not included:

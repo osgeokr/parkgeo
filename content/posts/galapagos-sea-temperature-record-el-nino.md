@@ -10,6 +10,12 @@ imageFit: "contain"   # map figure: show whole, do not crop
 imageAlt: "Two sea surface temperature maps of the Galápagos Marine Reserve for 1 to 12 December: the 1991-2020 average, mostly blue, 23.5°C, and 2026, entirely red, 29.4°C. A small map shows the islands in the Pacific, west of mainland Ecuador"
 imageCaption: "Sea surface temperature in and around the Galápagos Marine Reserve (white outline) on 1-12 December, the 1991-2020 average and 2026. The figures are averages inside the reserve. The box on the small map marks the area shown. Satellite images of the islands are from 2016-2017 and are there for orientation only."
 imageCredit: "Maps: ParkGeo. Data: ESA SST CCI Analysis v3, Copernicus Marine Service; Protected Planet, WDPCA December 2026 (WDPA ID 11753); Sentinel-2 cloudless 2016 by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017"
+socialImage: "/images/social/galapagos-sea-temperature-record-el-nino.jpg"
+socialText:
+  - "El Niño keeps Galápagos waters at record warmth for the time of year."
+  - "From 31 August to 12 December 2026, the sea in the Galápagos Marine Reserve was warmer than on the same date in any other year since 1980: 104 days in a row. In early December it averaged 29.4°C, 5.9°C above the 1991-2020 average and 1.8°C warmer than in 1997. It is not an all-time high. That came in April 1983, at 30.3°C. ParkGeo's interactive map follows the sea day by day from June."
+socialCredit: "Data: ESA SST CCI Analysis v3, Copernicus Marine Service; Protected Planet (UNEP-WCMC and IUCN), WDPCA, December 2026; Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)"
+socialTags: "#Galapagos #ElNino #ElNino2026 #SeaSurfaceTemperature #MarineReserve #Ecuador #Copernicus #ESA #remotesensing #earthobservation #opendata #GIS #protectedareas #conservationtech #ocean"
 ---
 
 The sea around the Galápagos Islands has been warmer than on the same date in any other year since 1980, every day from 31 August to 12 December. That makes 104 days in a row, up to the last day in the data ParkGeo analysed.

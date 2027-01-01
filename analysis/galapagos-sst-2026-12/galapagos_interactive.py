@@ -47,7 +47,7 @@ page = OUT/'galapagos-sea-temperature.html'; page.write_text(h, encoding='utf-8'
 
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p, tempfile.TemporaryDirectory() as t:
-    b = p.chromium.launch(); g = b.new_page(viewport={'width': 1600, 'height': 900}, device_scale_factor=2); g.goto(page.resolve().as_uri()+'?still'); g.evaluate('window.ready'); g.evaluate("show('mean')"); g.wait_for_timeout(400); g.screenshot(path=str(OUT/'galapagos-sst-hero.png'))
+    b = p.chromium.launch(); g = b.new_page(viewport={'width': 1600, 'height': 900}, device_scale_factor=2); g.goto(page.resolve().as_uri()+'?still'); g.evaluate('window.ready'); g.evaluate("document.documentElement.classList.add('plain');show('mean')"); g.wait_for_timeout(400); g.screenshot(path=str(OUT/'galapagos-sst-hero.png'))
     if '--novideo' not in sys.argv:
         g = b.new_page(viewport={'width': 1600, 'height': 900}, device_scale_factor=1.2); g.goto(page.resolve().as_uri()+'?still'); g.evaluate('window.ready'); g.wait_for_timeout(300)
         for n in range(len(FR)): g.evaluate(f'show({n})'); g.screenshot(path=f'{t}/{n:03d}.png')

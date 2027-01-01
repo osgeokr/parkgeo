@@ -7,8 +7,8 @@ summary: "Satellite-based data show the Galápagos Marine Reserve averaging 29.4
 author: "Byeong-Hyeok Yu"
 image: "/images/2026/12/galapagos-sst-el-nino-hero.png"
 imageFit: "contain"   # map figure: show whole, do not crop
-imageAlt: "Two sea surface temperature maps of the Galápagos Marine Reserve for 1 to 12 December: the 1991-2020 average, mostly blue, 23.5°C, and 2026, entirely red, 29.4°C. Below, a chart from June to December in which the 2026 line stays far above the average and rises from late August"
-imageCaption: "Sea surface temperature in and around the Galápagos Marine Reserve (white outline) on 1-12 December, the 1991-2020 average and 2026. The figures are averages inside the reserve. The chart follows both from 1 June, with 1-12 December shaded. Satellite images of the islands are from 2016-2017 and are there for orientation only."
+imageAlt: "Two sea surface temperature maps of the Galápagos Marine Reserve for 1 to 12 December: the 1991-2020 average, mostly blue, 23.5°C, and 2026, entirely red, 29.4°C"
+imageCaption: "Sea surface temperature in and around the Galápagos Marine Reserve (white outline) on 1-12 December, the 1991-2020 average and 2026. The figures are averages inside the reserve. Satellite images of the islands are from 2016-2017 and are there for orientation only."
 imageCredit: "Maps: ParkGeo. Data: ESA SST CCI Analysis v3, Copernicus Marine Service; Protected Planet, WDPCA December 2026 (WDPA ID 11753); Sentinel-2 cloudless 2016 by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017"
 ---
 

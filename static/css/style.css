@@ -281,3 +281,11 @@ h1 a:hover, h3 a:hover { text-decoration: underline; text-decoration-color: var(
 .cat-row .dek a:hover { color: var(--park); border-bottom-color: var(--leaf); }
 .cat-latest { font: 700 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 860px) { .cat-row h2 { font-size: 17.5px; } .cat-row .dek { display: block; font-size: 14.5px; } }
+
+/* interactive figures (shortcode: interactive) */
+.interactive { margin: 26px 0; }
+.interactive iframe { display: block; width: 100%; border: 0; background: #04070b; }
+@media print { .interactive iframe { display: none; } }
+
+/* phones: wide tables scroll inside the column, long file names wrap */
+@media (max-width: 600px) { .body { overflow-wrap: break-word; } .body table { display: block; overflow-x: auto; } .body table th, .body table td { padding-left: 7px; padding-right: 7px; } .body code { overflow-wrap: anywhere; } }

@@ -42,7 +42,7 @@ lut = [int(c) for i in range(255*4+1) for c in np.round(np.array(CMAP(i/(255*4))
 data = dict(n=len(KEYS), w=W, h=W, nf=len(FR), keys=KEYS, daily=DAILY, mean=MEAN, lut=lut, z=base64.b64encode(z).decode())
 h = (Path(__file__).with_name('galapagos_template.html')).read_text(encoding='utf-8')
 fonts = CSS[:CSS.index('\n')]+face('noto-sans-latin-500-normal.woff2', 'Noto Sans PG', 500)+face('noto-sans-latin-700-normal.woff2', 'Noto Sans PG', 700)
-for a, b in dict(LANG='en', TITLE='Galápagos sea surface temperature, June to December', FONTS=fonts, RAMP=','.join(to_hex(CMAP(i/28)) for i in range(29)), OVER=overlay(), H1='Galápagos Marine Reserve, Ecuador', TICKS=''.join(f'<span style="left:{(t-V0)/(V1-V0)*100:.2f}%">{t}°C</span>' for t in range(18, 33, 2)), PLAY='Play', DATELABEL='Date', COMPARE='Compare 2026 with', SST='Sea surface temperature', DATA=json.dumps(data, separators=(',', ':')), STR=json.dumps(STR, ensure_ascii=False)).items(): h = h.replace(f'__{a}__', b)
+for a, b in dict(LANG='en', TITLE='Galápagos sea surface temperature, June to December', FONTS=fonts, RAMP=','.join(to_hex(CMAP(i/28)) for i in range(29)), OVER=overlay(), H1='Galápagos Marine Reserve, Ecuador', TICKS=''.join(f'<span style="left:{(t-V0)/(V1-V0)*100:.2f}%">{t}</span>' for t in range(18, 33, 2)), PLAY='Play', DATELABEL='Date', PREV='Two days earlier', NEXT='Two days later', COMPARE='Compare 2026 with', SST='Sea surface temperature (°C)', DATA=json.dumps(data, separators=(',', ':')), STR=json.dumps(STR, ensure_ascii=False)).items(): h = h.replace(f'__{a}__', b)
 page = OUT/'galapagos-sea-temperature.html'; page.write_text(h, encoding='utf-8'); print('html MB', round(len(h)/1e6, 2))
 
 from playwright.sync_api import sync_playwright

@@ -67,7 +67,7 @@ def curve():
     for y, n, c, dy in ((1997, '1997-98', '#c9760f', 0), (1982, '1982-83', '#2f7dbd', 0), (2015, '2015-16', '#7a6bb0', 0)):
         x.text(369, allv[y][-1]+dy, n, color=c, fontsize=21, fontweight='bold', va='center'); q = np.nanargmax(allv[y]); print(n, 'peak', span[q].strftime('%d %b'), round(allv[y][q], 2))
     x.text(369, cs[-1], '1991-2020\naverage', color=INK, fontsize=19, va='center', linespacing=1.15)
-    m = [(i, d.strftime('%b')) for i, d in enumerate(span) if d.day == 1]; x.set_xticks([i for i, _ in m], [n for _, n in m]); x.set_xlim(0, 364); x.set_ylim(17.6, 32); x.set_yticks(range(18, 32, 2), [f'{t}°C' for t in range(18, 32, 2)])
+    m = [(i, d.strftime('%b')) for i, d in enumerate(span) if d.day == 1]; x.set_xticks([i for i, _ in m], [n for _, n in m]); x.set_xlim(0, 364); x.set_ylim(17.6, 32); x.set_yticks(range(18, 32, 2), [f'{t}°C' if t == 30 else f'{t}' for t in range(18, 32, 2)])
     x.tick_params(labelsize=20, length=0, pad=9, colors=INK); x.grid(axis='y', color='#e6eae8'); x.set_axisbelow(True); x.spines[['top', 'right', 'left']].set_visible(False); x.spines['bottom'].set_color('#9aa6a0')
     b = io.BytesIO(); f.savefig(b, dpi=200); plt.close(f)
     shot(f'<meta charset="utf-8"><style>{CSS}</style><div style="position:relative;width:1600px;height:900px"><img width="1600" height="900" src="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"><div style="position:absolute;right:44px;bottom:34px">{LOGO}</div><div class="src" style="position:absolute;left:99px;bottom:36px;font-size:17px">Daily sea surface temperature averaged over the Galápagos Marine Reserve. Grey: every other year since 1980.</div></div>', 'galapagos-sst-daily-el-nino-years.png', 1600, 900)

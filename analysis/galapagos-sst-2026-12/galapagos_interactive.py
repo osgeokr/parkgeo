@@ -38,11 +38,11 @@ def overlay(px=690):
 
 def inset(w=216, h=168):
     """Small locator map for the still: Ecuador highlighted, box on the area of the main maps. Land: Natural Earth 50m (world-atlas)."""
-    f = plt.figure(figsize=(w/100, h/100), dpi=400, facecolor='#0d2133'); x = f.add_axes([0, 0, 1, 1]); x.axis('off'); W0 = 27.; x.set_xlim(-95.5, -95.5+W0); x.set_ylim(-11, -11+W0*h/w)
-    for n, r in json.load(open(Path(__file__).with_name('neighbours_50m.json'))): x.fill(*np.array(r).T, fc='#ffd166' if n == 'Ecuador' else '#8798a5', ec='#0d2133', lw=.45)
-    x.add_patch(plt.Rectangle((BOX[0], BOX[2]), BOX[1]-BOX[0], BOX[3]-BOX[2], fc='none', ec='#fff', lw=1.3, zorder=4))
-    for n, a, b, c in (('Ecuador', -82.1, -3.4, '#ffd166'), ('Colombia', -73.1, 3.6, '#0d2133'), ('Peru', -76.8, -7.4, '#0d2133')): x.text(a, b, n, ha='right' if n == 'Ecuador' else 'center', va='center', fontsize=8.6, fontweight='bold', color=c, zorder=5)
-    b = io.BytesIO(); f.savefig(b, dpi=400, facecolor='#0d2133'); plt.close(f); return base64.b64encode(b.getvalue()).decode()
+    f = plt.figure(figsize=(w/100, h/100), dpi=400, facecolor='#dce8ef'); x = f.add_axes([0, 0, 1, 1]); x.axis('off'); W0 = 27.; x.set_xlim(-95.5, -95.5+W0); x.set_ylim(-11, -11+W0*h/w)
+    for n, r in json.load(open(Path(__file__).with_name('neighbours_50m.json'))): x.fill(*np.array(r).T, fc='#18794e' if n == 'Ecuador' else '#aab6bd', ec='#18794e' if n == 'Ecuador' and max(q[0] for q in r) < -85 else '#fff', lw=.5)
+    x.add_patch(plt.Rectangle((BOX[0], BOX[2]), BOX[1]-BOX[0], BOX[3]-BOX[2], fc='none', ec='#c4161f', lw=1.5, zorder=4))
+    for n, a, b, c in (('Ecuador', -82.1, -3.4, '#18794e'), ('Colombia', -73.1, 3.6, '#22333d'), ('Peru', -76.8, -7.4, '#22333d')): x.text(a, b, n, ha='right' if n == 'Ecuador' else 'center', va='center', fontsize=8.6, fontweight='bold', color=c, zorder=5)
+    b = io.BytesIO(); f.savefig(b, dpi=400, facecolor='#dce8ef'); plt.close(f); return base64.b64encode(b.getvalue()).decode()
 
 d8 = lambda d: f'{d.day} {d:%B}'
 STR = dict(name=dict(clim='1991-2020 average', y1982='1982', y1997='1997', y2015='2015', y2026='2026'), suf=dict(clim=', 1991-2020 average', y1982=' 1982', y1997=' 1997', y2015=' 2015', y2026=' 2026'), dates=[d8(DAYS[n]) for n in FR], mean='1-12 December', play='Play', pause='Pause', months=[[DAYS.index(dt.date(2026, m, 1))/STEP, dt.date(2026, m, 1).strftime('%b')] for m in range(6, 13)])

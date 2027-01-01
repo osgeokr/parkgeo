@@ -36,6 +36,22 @@ def overlay(px=690):
     from PIL import Image
     o = io.BytesIO(); Image.open(b).quantize(256, method=Image.Quantize.FASTOCTREE).save(o, 'PNG', optimize=True); return base64.b64encode(o.getvalue()).decode()
 
+def globe(px=300):
+    """Small orthographic locator for the still: Ecuador highlighted, ring on the reserve. Land: Natural Earth 110m (world-atlas)."""
+    T = json.load(open(Path(__file__).with_name('countries-110m.json'))); sc, tr = T['transform']['scale'], T['transform']['translate']
+    arcs = [np.cumsum(np.array(a), 0)*sc+tr for a in T['arcs']]; ring = lambda ids: np.vstack([(arcs[i] if i >= 0 else arcs[~i][::-1]) for i in ids]); c0, p0 = np.radians(-84), np.radians(2)
+    def proj(a):
+        l, p = np.radians(a[:, 0])-c0, np.radians(a[:, 1]); z = np.sin(p0)*np.sin(p)+np.cos(p0)*np.cos(p)*np.cos(l)
+        X, Y = np.cos(p)*np.sin(l), np.cos(p0)*np.sin(p)-np.sin(p0)*np.cos(p)*np.cos(l); k = np.where(z < 0, 1/(np.hypot(X, Y)+1e-9), 1); return X*k, Y*k, z
+    f = plt.figure(figsize=(px/200, px/200), dpi=400); x = f.add_axes([0, 0, 1, 1]); x.axis('off'); x.set_xlim(-1.03, 1.03); x.set_ylim(-1.03, 1.03)
+    disc = plt.Circle((0, 0), 1, fc='#0d2133', ec='#fff', lw=1.3); x.add_patch(disc)
+    for g in T['objects']['countries']['geometries']:
+        for p in ([g['arcs']] if g['type'] == 'Polygon' else g.get('arcs', [])):
+            X, Y, z = proj(ring(p[0])); ec = str(g.get('id')) == '218'
+            if (z > 0).any(): t, = x.fill(X, Y, fc='#ffd166' if ec else '#8798a5', ec='#0d2133', lw=.3, zorder=3 if ec else 2); t.set_clip_path(disc)
+    X, Y, _ = proj(np.array([[-90.6, -.3]])); x.plot(X, Y, 'o', ms=9, mfc='none', mec='#fff', mew=1.6, zorder=5); x.plot(X, Y, 'o', ms=2.6, color='#fff', zorder=5)
+    b = io.BytesIO(); f.savefig(b, dpi=400, transparent=True); plt.close(f); return base64.b64encode(b.getvalue()).decode()
+
 d8 = lambda d: f'{d.day} {d:%B}'
 STR = dict(name=dict(clim='1991-2020 average', y1982='1982', y1997='1997', y2015='2015', y2026='2026'), suf=dict(clim=', 1991-2020 average', y1982=' 1982', y1997=' 1997', y2015=' 2015', y2026=' 2026'), dates=[d8(DAYS[n]) for n in FR], mean='1-12 December', play='Play', pause='Pause', months=[[DAYS.index(dt.date(2026, m, 1))/STEP, dt.date(2026, m, 1).strftime('%b')] for m in range(6, 13)])
 lut = [int(c) for i in range(255*4+1) for c in np.round(np.array(CMAP(i/(255*4))[:3])*255)]
@@ -47,7 +63,7 @@ page = OUT/'galapagos-sea-temperature.html'; page.write_text(h, encoding='utf-8'
 
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p, tempfile.TemporaryDirectory() as t:
-    b = p.chromium.launch(); g = b.new_page(viewport={'width': 1600, 'height': 900}, device_scale_factor=2); g.goto(page.resolve().as_uri()+'?still'); g.evaluate('window.ready'); g.evaluate("document.documentElement.classList.add('plain');show('mean')"); g.wait_for_timeout(400); g.screenshot(path=str(OUT/'galapagos-sst-hero.png'))
+    b = p.chromium.launch(); g = b.new_page(viewport={'width': 1600, 'height': 900}, device_scale_factor=2); g.goto(page.resolve().as_uri()+'?still'); g.evaluate('window.ready'); g.evaluate("u => {document.documentElement.classList.add('plain'); show('mean'); const m = new Image(); m.className = 'globe'; m.src = u; document.querySelector('#mb').append(m); return m.decode()}", 'data:image/png;base64,'+globe()); g.wait_for_timeout(400); g.screenshot(path=str(OUT/'galapagos-sst-hero.png'))
     if '--novideo' not in sys.argv:
         g = b.new_page(viewport={'width': 1600, 'height': 900}, device_scale_factor=1.2); g.goto(page.resolve().as_uri()+'?still'); g.evaluate('window.ready'); g.wait_for_timeout(300)
         for n in range(len(FR)): g.evaluate(f'show({n})'); g.screenshot(path=f'{t}/{n:03d}.png')

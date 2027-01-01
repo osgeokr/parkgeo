@@ -5,7 +5,7 @@ Code and figures behind [El Niño has kept Galápagos waters at record warmth fo
 - `sst_protected_areas.py`: daily mean sea surface temperature inside protected area boundaries. Each sea cell is weighted by the share of the cell inside the boundary and by cos(latitude).
 - `galapagos_daily_maps.py`: daily maps, 1 June to 12 December, for the 1991-2020 average and 1982, 1997, 2015 and 2026.
 - `parkgeo_galapagos_figures.py`: the June to May curves, and helpers shared with the next script.
-- `galapagos_interactive.py` with `galapagos_template.html`: the interactive map, the 1600 x 900 still and an MP4. The small globe on the still uses `countries-110m.json` (Natural Earth, public domain, from the world-atlas package).
+- `galapagos_interactive.py` with `galapagos_template.html`: the interactive map, the 1600 x 900 still and an MP4. The small locator map on the still uses `neighbours_50m.json` (Natural Earth 1:50m, public domain, cut from the world-atlas package).
 - `results/daily_sst_Galapagos.csv`: daily mean (°C) and mean cell uncertainty (K) for the reserve, 1 January 1980 to 12 December 2026.
 - `figures/`: the figures as published.
 

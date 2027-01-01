@@ -1,6 +1,6 @@
-{{- /* Self-contained interactive page from static/, sized to its content.
-       Usage: {{< interactive src="/interactive/name/" title="..." caption="..." credit="..." >}} */ -}}
+{{- /* Self-contained interactive page from static/, scaled like an image (the page draws one fixed frame and fits it to its width).
+       Usage: {{< interactive src="/interactive/name/" title="..." caption="..." credit="..." ratio="1600/1150" >}} */ -}}
 <figure class="fig interactive">
-  <iframe src="{{ .Get "src" | relURL }}" title="{{ .Get "title" }}" width="720" height="784" loading="lazy" onload="const f=this,a=f.contentDocument.querySelector('.app');if(a)f.contentDocument.documentElement.style.overflow='hidden',new ResizeObserver(()=>{f.style.height=Math.ceil(a.getBoundingClientRect().height)+'px'}).observe(a)"></iframe>
+  <iframe src="{{ .Get "src" | relURL }}" title="{{ .Get "title" }}" loading="lazy" style="aspect-ratio: {{ .Get "ratio" | default "16/9" | safeCSS }}"></iframe>
   <figcaption>{{ .Get "caption" }} {{ with .Get "credit" }}<em>({{ . }})</em>{{ end }}</figcaption>
 </figure>

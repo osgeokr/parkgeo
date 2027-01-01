@@ -35,6 +35,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid #47545f;backgr
 .fit .cmp{justify-content:center;gap:22px;font-size:25px}.fit .cmp button{position:relative;font-size:25px;padding:12px 26px;border-width:2px}.fit .cmp button::after{content:'';position:absolute;inset:-20px -11px}.fit #play{position:relative}.fit #play::after{content:'';position:absolute;inset:-26px -14px}
 .fit .leg{margin:0;justify-content:center;flex-wrap:nowrap}.fit .scale{flex:0 0 700px;max-width:none;font-size:20px;line-height:1;text-align:center}.fit .ramp{height:15px;margin:6px 0}
 .fit .brand{position:absolute;right:28px;bottom:26px}.fit .lw{font-size:40px}.fit .ls{font-size:12px}
+/* phones: the same frame drawn 900 wide, so everything is 1.8 times larger */
+.fit.ph .app{width:900px;height:940px;padding:16px 24px 0;grid-template-columns:416px 416px;grid-template-rows:48px 416px 88px 250px 62px;gap:10px 20px}
+.fit.ph .num{display:block}.fit.ph .v{line-height:50px}.fit.ph .a{line-height:32px;font-size:23.5px;letter-spacing:-.01em}.fit.ph .a::before{width:20px;margin-right:8px}
+.fit.ph .ctl{grid-template-columns:72px 1fr;gap:10px 22px}.fit.ph .cmp{gap:10px;justify-content:space-between;flex-wrap:nowrap;white-space:nowrap}.fit.ph .cmp,.fit.ph .cmp button{font-size:24px}.fit.ph .cmp button{padding:16px 17px}.fit.ph .cmp button::after{inset:-16px -5px}
+.fit.ph .leg{justify-content:flex-start}.fit.ph .scale{flex-basis:600px}.fit.ph .brand{right:24px;bottom:20px}
 </style></head><body>
 <div class="app">
 <h1>__H1__</h1>
@@ -63,7 +68,7 @@ function chart(){const y=v=>100-(v-21)/(30.5-21)*100,l=(k,c,w)=>'<polyline fill=
 const IC={p:'<svg viewBox="0 0 18 18"><path d="M3 1l14 8-14 8z"/></svg>',s:'<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>'};
 function stop(){clearInterval(timer);timer=0;$('play').innerHTML=IC.p;$('play').setAttribute('aria-label',S.play)}
 function play(){if(i>=D.nf-1)show(0);$('play').innerHTML=IC.s;$('play').setAttribute('aria-label',S.pause);timer=setInterval(()=>{if(i>=D.nf-1)return stop();show(i+1)},90)}
-const still=new URLSearchParams(location.search).has('still')||window.STILL;if(still)document.documentElement.classList.add('still');else{document.documentElement.classList.add('fit');const fit=()=>{document.querySelector('.app').style.transform='scale('+document.documentElement.clientWidth/1600+')'};fit();addEventListener('resize',fit)}
+const still=new URLSearchParams(location.search).has('still')||window.STILL;if(still)document.documentElement.classList.add('still');else{document.documentElement.classList.add('fit');const fit=()=>{const w=document.documentElement.clientWidth,m=w<560;document.documentElement.classList.toggle('ph',m);document.querySelector('.app').style.transform='scale('+w/(m?900:1600)+')'};fit();addEventListener('resize',fit)}
 window.ready=load().then(()=>{$('sl').max=D.nf-1;
  D.keys.filter(k=>k!=='y2026').forEach(k=>{const b=document.createElement('button');b.textContent=S.name[k];b.setAttribute('aria-pressed',k===cmp);b.onclick=()=>{cmp=k;[...$('cmp').querySelectorAll('button')].forEach(e=>e.setAttribute('aria-pressed',e===b));chart();show(i)};$('cmp').append(b)});
  S.months.forEach(([n,t])=>{const s=document.createElement('span');s.textContent=t;s.style.left=n/(D.nf-1)*100+'%';$('mo').append(s)});

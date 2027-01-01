@@ -1,6 +1,7 @@
 {{- /* Self-contained interactive page from static/, scaled like an image (the page draws one fixed frame and fits it to its width).
-       Usage: {{< interactive src="/interactive/name/" title="..." caption="..." credit="..." ratio="1600/1150" >}} */ -}}
+       Usage: {{< interactive src="/interactive/name/" title="..." caption="..." credit="..." ratio="1600/1150" ratioPhone="900/940" >}}
+       ratioPhone applies when the figure is narrower than 560 px. */ -}}
 <figure class="fig interactive">
-  <iframe src="{{ .Get "src" | relURL }}" title="{{ .Get "title" }}" loading="lazy" style="aspect-ratio: {{ .Get "ratio" | default "16/9" | safeCSS }}"></iframe>
+  <iframe src="{{ .Get "src" | relURL }}" title="{{ .Get "title" }}" loading="lazy" style="--ratio: {{ .Get "ratio" | default "16/9" | safeCSS }}; --ratio-phone: {{ .Get "ratioPhone" | default (.Get "ratio") | default "16/9" | safeCSS }}"></iframe>
   <figcaption>{{ .Get "caption" }} {{ with .Get "credit" }}<em>({{ . }})</em>{{ end }}</figcaption>
 </figure>
